@@ -1,0 +1,21 @@
+//@import 'shared/styles/palette';
+
+.footer {
+    height: 100px;
+    width: 100%;
+
+    &__content {
+        display: flex;
+        margin: auto;
+        height: 54px;
+        //background-color: $orange-light-3;
+    }
+
+    &__logo {
+        margin-left: auto;
+
+        .logo {
+            width: 95px;
+        }
+    }
+}

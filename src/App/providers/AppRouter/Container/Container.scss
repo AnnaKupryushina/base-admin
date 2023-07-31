@@ -1,0 +1,10 @@
+.base-admin {
+    min-height: 100vh;
+
+    &__content {
+        display: flex;
+        max-width: 1280px;
+        min-height: calc(100vh - 202px);
+        margin: 0 auto;
+    }
+}
