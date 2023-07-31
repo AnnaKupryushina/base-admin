@@ -39,7 +39,7 @@ export const useTheme = (): useThemeResult => {
 
         setTheme(newTheme);
         localStorage.setItem('theme', newTheme);
-    }, []);
+    }, [theme]);
 
     return { toggleTheme, theme }
 }
