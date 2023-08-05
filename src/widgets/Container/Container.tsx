@@ -4,7 +4,6 @@ import cn from 'classnames';
 import { useTheme } from 'App/providers/ThemeProvider/ui/ThemeProvider';
 
 import { Header } from './Header/Header';
-import { Footer } from './Footer/Footer';
 import { SideBar } from './SideBar/SideBar';
 
 import './Container.scss';

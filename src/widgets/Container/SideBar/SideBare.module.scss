@@ -4,12 +4,9 @@
     flex-shrink: 0;
     padding: 10px;
     gap: 10px;
-
     display: flex;
     flex-direction: column;
-
     background: var(--light-color);
-    
     transition: width .3s;
 }
 

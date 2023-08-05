@@ -14,7 +14,7 @@ export const ThemeSwitcher = ({ className }: ThemeSwitcherProps) => {
 	return (
 		<button 
 			onClick={toggleTheme}
-			className={cn(cls.themeSwitcher, className)}
+			className={cn(cls['theme-switcher'], className)}
 		>
 			{theme === Theme.Dark ? 'Dark theme' : 'Light theme'}
 		</button>
