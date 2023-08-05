@@ -1,4 +1,4 @@
-import { Loader } from "../../shared/components/Loader";
+import { Loader } from "../../../shared/components/Loader";
 
 export const Main = () => {
     return (
