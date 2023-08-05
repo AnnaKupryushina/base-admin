@@ -6,7 +6,7 @@ import './Footer.scss';
 
 export const Footer = () => {
     return (
-        <div className='footer'>
+        <footer className='footer'>
             <div className='container'>
                 <div className='footer__content'>
                     <Link to={Route.Main} className='footer__logo'>
@@ -14,6 +14,6 @@ export const Footer = () => {
                     </Link>
                 </div>
             </div>
-        </div>
+        </footer>
     );
 };

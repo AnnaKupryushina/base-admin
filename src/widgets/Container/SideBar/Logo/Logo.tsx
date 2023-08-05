@@ -2,13 +2,14 @@ import { Link } from 'react-router-dom';
 
 import { Route } from 'shared/configs/routes';
 
-import './Logo.scss';
+import cls from './Logo.module.scss';
 
 export const Logo = () => {
     return (
-        <div className='header__logo' onClick={() => {  }}>
+        <div className={cls.logo} onClick={() => {  }}>
             <Link to={Route.Main}>
                 <img className='logo' src='/logo.svg' />
+                Base Admin
             </Link>
         </div>
     );

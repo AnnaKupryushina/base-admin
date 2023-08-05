@@ -5,6 +5,7 @@ import { useTheme } from 'App/providers/ThemeProvider/ui/ThemeProvider';
 
 import { Header } from './Header/Header';
 import { Footer } from './Footer/Footer';
+import { SideBar } from './SideBar/SideBar';
 
 import './Container.scss';
 
@@ -13,11 +14,12 @@ export const Container = () => {
 
     return (
         <div className={cn('base-admin', theme)}>
-            <Header />
-            <div className='base-admin__content'>
+            <SideBar/>
+            <div className='content-page'>
+                <Header />
                 <Outlet />
+                {/* <Footer /> */}
             </div>
-            <Footer />
         </div>
     );
 };
