@@ -1,4 +1,13 @@
-import { useState, createContext, useMemo, PropsWithChildren, Dispatch, SetStateAction, useContext, useCallback } from "react";
+import { 
+	useState, 
+	createContext, 
+	useMemo, 
+	PropsWithChildren, 
+	Dispatch, 
+	SetStateAction, 
+	useContext, 
+	useCallback, 
+} from 'react';
 
 export enum Theme {
     Light = 'light',
@@ -15,16 +24,16 @@ export const ThemeContext = createContext<ThemeContextProps>({});
 const defaultTheme = localStorage.getItem('theme') as unknown as Theme || Theme.Light;
 
 export const ThemeProvider = ({ children }: PropsWithChildren) => {
-    const [theme, setTheme] = useState<Theme>(defaultTheme);
+	const [theme, setTheme] = useState<Theme>(defaultTheme);
 
-    const value = useMemo(() => ({ theme, setTheme }), [theme]);
+	const value = useMemo(() => ({ theme, setTheme }), [theme]);
 
-    return (
-        <ThemeContext.Provider value={value}>
-            {children}
-        </ThemeContext.Provider>
-    );
-}
+	return (
+		<ThemeContext.Provider value={value}>
+			{children}
+		</ThemeContext.Provider>
+	);
+};
 
 interface useThemeResult {
     toggleTheme: () => void;
@@ -32,14 +41,14 @@ interface useThemeResult {
 }
 
 export const useTheme = (): useThemeResult => {
-    const { theme, setTheme } = useContext(ThemeContext);
+	const { theme, setTheme } = useContext(ThemeContext);
 
-    const toggleTheme = useCallback(() => {
-        const newTheme = theme === Theme.Dark ? Theme.Light : Theme.Dark;
+	const toggleTheme = useCallback(() => {
+		const newTheme = theme === Theme.Dark ? Theme.Light : Theme.Dark;
 
-        setTheme(newTheme);
-        localStorage.setItem('theme', newTheme);
-    }, [theme]);
+		setTheme(newTheme);
+		localStorage.setItem('theme', newTheme);
+	}, [theme]);
 
-    return { toggleTheme, theme }
-}
+	return { toggleTheme, theme };
+};

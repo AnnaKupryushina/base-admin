@@ -10,9 +10,9 @@ interface NavBarProps {
 }
 
 export const Navbar = ({ className }: NavBarProps) => {
-    return (
-        <div className={cn(cls.navbar, className)}>
-            <Link to={Route.Main}></Link>
-        </div>
-    );
-}
+	return (
+		<div className={cn(cls.navbar, className)}>
+			<Link to={Route.Main}></Link>
+		</div>
+	);
+};

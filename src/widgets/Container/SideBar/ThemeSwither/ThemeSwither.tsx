@@ -9,14 +9,14 @@ interface ThemeSwitcherProps {
 }
 
 export const ThemeSwitcher = ({ className }: ThemeSwitcherProps) => {
-    const { theme, toggleTheme } = useTheme();
+	const { theme, toggleTheme } = useTheme();
 
-    return (
-        <button 
-            onClick={toggleTheme}
-            className={cn(cls.themeSwitcher, className)}
-        >
-            {theme === Theme.Dark ? 'Dark theme' : 'Light theme'}
-        </button>
-    );
-}
+	return (
+		<button 
+			onClick={toggleTheme}
+			className={cn(cls.themeSwitcher, className)}
+		>
+			{theme === Theme.Dark ? 'Dark theme' : 'Light theme'}
+		</button>
+	);
+};

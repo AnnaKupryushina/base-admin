@@ -1,5 +1,5 @@
-import cn from "classnames";
-import { ButtonHTMLAttributes, PropsWithChildren } from "react";
+import cn from 'classnames';
+import { ButtonHTMLAttributes, PropsWithChildren } from 'react';
 
 import cls from './Button.module.scss';
 
@@ -13,17 +13,17 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 export const Button = ({ 
-    className, 
-    theme, 
-    children, 
-    ...otherProps
+	className, 
+	theme, 
+	children, 
+	...otherProps
 }: PropsWithChildren<ButtonProps>) => {
-    return (
-        <button
-            {...otherProps}
-            className={cn(cls.button, className, theme)}
-        >
-            {children}
-        </button>
-    );
-}
+	return (
+		<button
+			{...otherProps}
+			className={cn(cls.button, className, theme)}
+		>
+			{children}
+		</button>
+	);
+};

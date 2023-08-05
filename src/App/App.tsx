@@ -6,12 +6,12 @@ import { ThemeProvider } from './providers/ThemeProvider/ui/ThemeProvider';
 //import 'react-notifications-component/dist/theme.css';
 
 export const App = () => {
-    return (
-        <>
-            <ReactNotifications />
-            <ThemeProvider>
-                <AppRouter />
-            </ThemeProvider>
-        </>
-    );
+	return (
+		<>
+			<ReactNotifications />
+			<ThemeProvider>
+				<AppRouter />
+			</ThemeProvider>
+		</>
+	);
 };

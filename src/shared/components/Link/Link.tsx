@@ -17,18 +17,18 @@ interface AppLinkProps extends LinkProps {
 }
 
 export const AppLink = ({ 
-    className, 
-    theme = AppLinkTheme.Primary, 
-    children, 
-    ...otherProps
+	className, 
+	theme = AppLinkTheme.Primary, 
+	children, 
+	...otherProps
 }: PropsWithChildren<AppLinkProps>) => {
-    return (
-        <Link 
-            {...otherProps} 
-            className={cn(className, cls.applink, cls[theme])} 
-            to={Route.Main} 
-        >
-            {children}
-        </Link>
-    );
-}
+	return (
+		<Link 
+			{...otherProps} 
+			className={cn(className, cls.applink, cls[theme])} 
+			to={Route.Main} 
+		>
+			{children}
+		</Link>
+	);
+};

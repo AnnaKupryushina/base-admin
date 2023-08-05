@@ -7,7 +7,7 @@ interface LoaderProps {
 }
 
 export const Loader = ({ containerClassName }: LoaderProps) => (
-    <div className={cn('loader', containerClassName)}>
-        <div className='loader__content' />
-    </div>
+	<div className={cn('loader', containerClassName)}>
+		<div className='loader__content' />
+	</div>
 );

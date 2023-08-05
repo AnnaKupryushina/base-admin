@@ -10,16 +10,16 @@ import { SideBar } from './SideBar/SideBar';
 import './Container.scss';
 
 export const Container = () => {
-    const { theme } = useTheme();
+	const { theme } = useTheme();
 
-    return (
-        <div className={cn('base-admin', theme)}>
-            <SideBar/>
-            <div className='content-page'>
-                <Header />
-                <Outlet />
-                {/* <Footer /> */}
-            </div>
-        </div>
-    );
+	return (
+		<div className={cn('base-admin', theme)}>
+			<SideBar/>
+			<div className='content-page'>
+				<Header />
+				<Outlet />
+				{/* <Footer /> */}
+			</div>
+		</div>
+	);
 };
