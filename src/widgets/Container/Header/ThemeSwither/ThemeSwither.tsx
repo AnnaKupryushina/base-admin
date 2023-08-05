@@ -1,4 +1,4 @@
-import { useTheme } from '../../../App/providers/ThemeProvider/ThemeProvider';
+import { useTheme } from 'App/providers/ThemeProvider/ui/ThemeProvider';
 
 export const ThemeSwitcher = () => {
     const { toggleTheme } = useTheme();

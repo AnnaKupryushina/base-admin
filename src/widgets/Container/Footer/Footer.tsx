@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 
-import { Route } from '../../shared/configs/routes';
+import { Route } from 'shared/configs/routes';
 
 import './Footer.scss';
 

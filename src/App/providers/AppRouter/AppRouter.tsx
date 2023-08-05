@@ -1,10 +1,10 @@
 import { Suspense } from 'react';
 import { Routes, Route, BrowserRouter } from 'react-router-dom';
 
-import { Loader } from '../../../shared/components/Loader';
+import { Loader } from 'shared/components/Loader';
+import { Container } from 'widgets/Container';
 
 import { routes } from './routerConfig';
-import { Container } from './Container/Container';
 
 export const AppRouter = () => {
     return (
