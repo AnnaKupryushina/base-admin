@@ -1,27 +1,38 @@
-import cn from 'classnames';
 import { ButtonHTMLAttributes, PropsWithChildren } from 'react';
+import cn from 'classnames';
 
 import cls from './Button.module.scss';
 
-enum ThemeButton {
+export enum ButtonTheme {
     Clear = 'clear',
+	Outlined = 'outlined',
+	Contained = 'contained',
+	ContainedInverted = 'containedInverted',
+}
+
+export enum ButtonSize {
+	L = 'size_l',
+	M = 'size_m',
+	S = 'size_s'
 }
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
-    className: string;
-    theme: ThemeButton;
+    className?: string;
+    theme?: ButtonTheme;
+	size?: ButtonSize;
 }
 
 export const Button = ({ 
 	className, 
-	theme, 
+	theme = ButtonTheme.Clear, 
+	size = ButtonSize.M,
 	children, 
 	...otherProps
 }: PropsWithChildren<ButtonProps>) => {
 	return (
 		<button
 			{...otherProps}
-			className={cn(cls.button, className, theme)}
+			className={cn(cls.button, className, cls[theme], cls[size])}
 		>
 			{children}
 		</button>

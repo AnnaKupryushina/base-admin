@@ -1,3 +1,13 @@
 .logo {
     width: 94px;
+
+    transition: .2 opacity;
+}
+
+.text {
+    opacity: 1;
+}
+
+.text.collapsed {
+    opacity: 0;
 }

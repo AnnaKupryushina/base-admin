@@ -2,7 +2,7 @@ import { PropsWithChildren } from 'react';
 import { Link, LinkProps } from 'react-router-dom';
 import cn from 'classnames';
 
-import { Route } from 'shared/configs/routes';
+//import { Route } from 'shared/configs/routes';
 
 import cls from './Link.module.scss';
 
@@ -12,8 +12,8 @@ export enum AppLinkTheme {
 }
 
 interface AppLinkProps extends LinkProps {
-    className: string;
-    theme: AppLinkTheme;
+    className?: string;
+    theme?: AppLinkTheme;
 }
 
 export const AppLink = ({ 
@@ -26,7 +26,7 @@ export const AppLink = ({
 		<Link 
 			{...otherProps} 
 			className={cn(className, cls.applink, cls[theme])} 
-			to={Route.Main} 
+			//to={Route.Main} 
 		>
 			{children}
 		</Link>
