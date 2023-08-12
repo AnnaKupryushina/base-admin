@@ -1,1 +1,1 @@
-export { Loader } from './Loader';
+export { AlignedLoader as Loader } from './ui/AlignedLoader/AlignedLoader';
