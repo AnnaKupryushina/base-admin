@@ -1,13 +1,13 @@
 import cn from 'classnames';
 
-import './Loader.scss';
+import cls from './Loader.module.scss';
 
 interface LoaderProps {
-    containerClassName?: string;
+    className?: string;
 }
 
-export const Loader = ({ containerClassName }: LoaderProps) => (
-	<div className={cn('loader', containerClassName)}>
-		<div className='loader__content' />
+export const Loader = ({ className }: LoaderProps) => (
+	<div className={cn(cls.loader, className)}>
+		<div className={cls.content} />
 	</div>
 );
