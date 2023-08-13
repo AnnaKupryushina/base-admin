@@ -14,5 +14,5 @@ export function useCloseByOutsideClick(
 		document.body.addEventListener('mousedown', handleOutsideClick);
 
 		return () => document.body.removeEventListener('mousedown', handleOutsideClick);
-	}, []);
+	}, [ref, setOpen]);
 }

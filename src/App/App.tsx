@@ -7,8 +7,6 @@ import { ErrorBoundary } from './providers/ErrorBoundary';
 //import 'react-notifications-component/dist/theme.css';
 
 export const App = () => {
-
-
 	return (
 		<>
 			<ReactNotifications />

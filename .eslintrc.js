@@ -28,7 +28,8 @@ module.exports = {
 	},
 	'plugins': [
 		'@typescript-eslint',
-		'react'
+		'react',
+		'react-hooks'
 	],
 	'rules': {
 		'indent': [
@@ -51,6 +52,8 @@ module.exports = {
 		'react/jsx-uses-react': 'off',
 		'react/display-name': 'off',
 		'no-unused-vars': 'warn',
-		'react/require-default-props': 'off'
+		'react/require-default-props': 'off',
+		'react-hooks/rules-of-hooks': 'error',
+		'react-hooks/exhaustive-deps': 'error'
 	}
 };

@@ -6,15 +6,15 @@ import { useTheme } from 'App/providers/ThemeProvider/ui/ThemeProvider';
 import { Header } from './Header/Header';
 import { SideBar } from './SideBar/SideBar';
 
-import './Container.scss';
+import cls from './Container.module.scss';
 
 export const Container = () => {
 	const { theme } = useTheme();
 
 	return (
-		<div className={cn('base-admin', theme)}>
+		<div className={cn(cls.baseAdmin, theme)}>
 			<SideBar/>
-			<div className='content-page'>
+			<div className={cls.contentPage}>
 				<Header />
 				<Outlet />
 				{/* <Footer /> */}

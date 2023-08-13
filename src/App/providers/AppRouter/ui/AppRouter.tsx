@@ -1,7 +1,7 @@
 import { Suspense } from 'react';
 import { Routes, Route, BrowserRouter } from 'react-router-dom';
 
-import { Loader } from 'shared/components/Loader';
+import { Loader } from 'shared/ui/Loader';
 import { routes } from 'shared/configs/routes';
 import { Container } from 'widgets/Container';
 

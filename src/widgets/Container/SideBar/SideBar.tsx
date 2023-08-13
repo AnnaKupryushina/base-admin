@@ -1,14 +1,15 @@
 import { useState } from 'react';
 import cn from 'classnames';
 
-import { Button, ButtonSize } from 'shared/components/Button/Button';
-import { AppLink } from 'shared/components/Link/Link';
+import { Button, ButtonSize } from 'shared/ui/Button/Button';
+import { AppLink } from 'shared/ui/Link/Link';
 import { Route } from 'shared/configs/routes';
 import Home from 'shared/assets/icons/home.svg';
 
-import cls from './SideBare.module.scss';
 import { Logo } from './Logo/Logo';
 import { ThemeSwitcher } from './ThemeSwither';
+
+import cls from './SideBare.module.scss';
 
 const items = [
 	{ icon: Home, title: 'Рабочий стол', route: Route.Main },
