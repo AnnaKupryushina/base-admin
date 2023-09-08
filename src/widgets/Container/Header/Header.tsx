@@ -1,6 +1,8 @@
 import { memo } from 'react';
 import cn from 'classnames';
 
+import { Navbar } from './Navbar/Navbar';
+
 import './Header.scss';
 
 export const Header = memo(() => {
@@ -10,6 +12,7 @@ export const Header = memo(() => {
 				<div className='header__menu'>
                     
 				</div>
+				<Navbar className={''} />
 			</div>
 		</header>
 	);

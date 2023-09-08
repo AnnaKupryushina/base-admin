@@ -5,6 +5,7 @@ import cls from './Button.module.scss';
 
 export enum ButtonTheme {
     Clear = 'clear',
+	ClearInverted = 'clearInverted',
 	Outlined = 'outlined',
 	Contained = 'contained',
 	ContainedInverted = 'containedInverted',
