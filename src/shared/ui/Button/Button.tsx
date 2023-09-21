@@ -21,19 +21,22 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
     className?: string;
     theme?: ButtonTheme;
 	size?: ButtonSize;
+	disabled?: boolean;
 }
 
 export const Button = ({ 
 	className, 
 	theme = ButtonTheme.Clear, 
 	size = ButtonSize.M,
+	disabled,
 	children, 
 	...otherProps
 }: PropsWithChildren<ButtonProps>) => {
 	return (
 		<button
 			{...otherProps}
-			className={cn(cls.button, className, cls[theme], cls[size])}
+			className={cn(cls.button, className, cls[theme], cls[size], { [cls.disabled]: disabled })}
+			disabled={disabled}
 		>
 			{children}
 		</button>

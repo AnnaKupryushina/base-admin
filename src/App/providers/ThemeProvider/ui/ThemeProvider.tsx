@@ -10,8 +10,8 @@ import {
 } from 'react';
 
 export enum Theme {
-    Light = 'light',
-    Dark = 'dark'
+    Light = 'app_light_theme',
+    Dark = 'app_dark_theme'
 }
 
 interface ThemeContextProps {
@@ -47,6 +47,7 @@ export const useTheme = (): useThemeResult => {
 		const newTheme = theme === Theme.Dark ? Theme.Light : Theme.Dark;
 
 		setTheme(newTheme);
+		document.body.className = newTheme;
 		localStorage.setItem('theme', newTheme);
 	}, [setTheme, theme]);
 

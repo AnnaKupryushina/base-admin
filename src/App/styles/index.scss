@@ -3,9 +3,12 @@
 @import './themes/dark';
 @import './themes/light';
 
-.base-admin {
+body {
     font: var(--font-m);
+    min-height: 100vh;
+}
+
+.base-admin {
     background: var(--light-color);
     color: var(--middle-color);
-    min-height: 100vh;
 }
