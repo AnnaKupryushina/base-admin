@@ -3,6 +3,8 @@ import { lazy, ComponentType } from 'react';
 export enum Route {
     Main = 'main',
     NotFound = '*',
+    TemplatesPage = 'templates',
+    TemplatePage = 'template/:id',
 }
 
 // export const RoutePath: Record<Route, string> = {
@@ -17,8 +19,12 @@ export interface Module {
 
 const Main = lazy(() => import('pages/Main'));
 const NotFound = lazy(() => import('pages/NotFound'));
+const TemplatesPage = lazy(() => import('pages/TemplatesPage'));
+const TemplatePage = lazy(() => import('pages/TemplatePage'));
 
 export const routes: Module[] = [
 	{ path: Route.Main, component: Main },
 	{ path: Route.NotFound, component: NotFound },
+	{ path: Route.TemplatesPage, component: TemplatesPage },
+	{ path: Route.TemplatePage, component: TemplatePage },
 ];
