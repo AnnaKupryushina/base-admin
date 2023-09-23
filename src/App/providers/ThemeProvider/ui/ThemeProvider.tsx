@@ -1,5 +1,6 @@
 import { 
 	useState, 
+	useEffect,
 	createContext, 
 	useMemo, 
 	PropsWithChildren, 
@@ -43,12 +44,13 @@ interface useThemeResult {
 export const useTheme = (): useThemeResult => {
 	const { theme, setTheme } = useContext(ThemeContext);
 
-	const toggleTheme = useCallback(() => {
-		const newTheme = theme === Theme.Dark ? Theme.Light : Theme.Dark;
+	useEffect(() => {
+		document.body.className = theme;
+		localStorage.setItem('theme', theme);
+	}, [theme]);
 
-		setTheme(newTheme);
-		document.body.className = newTheme;
-		localStorage.setItem('theme', newTheme);
+	const toggleTheme = useCallback(() => {
+		setTheme(theme === Theme.Dark ? Theme.Light : Theme.Dark);
 	}, [setTheme, theme]);
 
 	return { toggleTheme, theme };

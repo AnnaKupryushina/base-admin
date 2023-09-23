@@ -11,9 +11,15 @@ export function createReduxStore(initialState?: StateSchema) {
 		loginForm: loginReducer,
 	};
 
-	return configureStore<StateSchema>({
+	const store = configureStore<StateSchema>({
 		reducer: rootReducers,
 		devTools: true, //__IS_DEV__
 		preloadedState: initialState,
 	});
+
+	//store.reducerManager = reducerManager;
+
+	return store;
 }
+
+export type AppDispatch = ReturnType<typeof createReduxStore>['dispatch'];

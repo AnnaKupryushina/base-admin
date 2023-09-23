@@ -1,7 +1,8 @@
 import { PayloadAction, createSlice } from '@reduxjs/toolkit';
 
-import { User, UserSchema } from '../types/user';
 import { USER_LOCAL_STORAGE_KEY } from 'shared/const/localstorage';
+
+import { User, UserSchema } from '../types/user';
 
 const initialState: UserSchema = {};
 

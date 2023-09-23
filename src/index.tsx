@@ -1,9 +1,9 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 
-import { App } from 'App';
+import { App } from 'app';
 
-import './App/styles/index.scss';
+import './app/styles/index.scss';
 
 const container = document.getElementById('root');
 const root = createRoot(container!);

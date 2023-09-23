@@ -5,7 +5,7 @@ export function useToggle(initialState: boolean) {
 
 	const toggle = useCallback(() => {
 		setToggleStatus(toggleStatus => !toggleStatus);
-	}, [toggleStatus]);
+	}, []);
 
 	return [toggleStatus, toggle, setToggleStatus] as const;
 }

@@ -1,11 +1,12 @@
 import { memo, useCallback } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
+import { useSelector } from 'react-redux';
 import { AnyAction } from '@reduxjs/toolkit';
 import cn from 'classnames';
 
 import { Button, ButtonTheme } from 'shared/ui/Button/Button';
 import { Input } from 'shared/ui/Input/Input';
 import { Text } from 'shared/ui/Text/Text';
+import { useAppDispatch } from 'shared/lib/hooks/useAppDispatch';
 
 import { loginByUsername } from '../../model/services/loginByUsername/loginByUsername';
 import { loginActions } from '../../model/slice/loginSlice';
@@ -15,12 +16,14 @@ import cls from './LoginForm.module.scss';
 
 interface LoginFormProps {
     className?: string;
+	onSuccess: () => void;
 }
 
 export const LoginForm = memo(({ 
 	className,
+	onSuccess,
 }: LoginFormProps) => {
-	const dispatch = useDispatch();
+	const dispatch = useAppDispatch();
 	const { userName, password, isLoading, error } = useSelector(getLoginState);
 
 	const onChangeUsername = useCallback((value: string) => {
@@ -32,31 +35,35 @@ export const LoginForm = memo(({
 	}, [dispatch]);
 
 	const onLoginClick = useCallback(() => {
-		dispatch(loginByUsername({ userName, password }) as unknown as AnyAction);
+		const result = dispatch(loginByUsername({ userName, password }) as unknown as AnyAction);
+
+		// if (result.meta.requestStatus === 'fulfilled') {
+		// 	onSuccess();
+		// }
 	}, [dispatch, password, userName]);
 
 	return (
 		<div className={cn(cls.LoginForm, className)}>
 			{error && <Text text={error} />}
 			<Input 
-				placeholder='Login'
+				placeholder='Логин'
 				className={cls.input} 
 				onChange={onChangeUsername} 
 				value={userName}
 			/>
 			<Input 
-				placeholder='Password' 
+				placeholder='Пароль' 
 				className={cls.input} 
 				onChange={onChangePassword} 
 				value={password}
 			/>
 			<Button  
 				className={cls.loginBtn} 
-				theme={ButtonTheme.Outlined}
+				theme={ButtonTheme.Contained}
 				onClick={onLoginClick}
 				disabled={isLoading}
 			>
-				Login
+				Войти
 			</Button>
 		</div>
 	);

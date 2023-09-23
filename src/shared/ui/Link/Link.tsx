@@ -26,7 +26,6 @@ export const AppLink = ({
 		<Link 
 			{...otherProps} 
 			className={cn(className, cls.applink, cls[theme])} 
-			//to={Route.Main} 
 		>
 			{children}
 		</Link>

@@ -22,13 +22,12 @@ export const Input = memo(({
 	};
 
 	return (
-		<div className={cn(cls.Input, className)}>
-			<input
-				{ ...otherProps }
-				type={type} 
-				value={value} 
-				onChange={onChangeHandler} 
-			/>
-		</div>
+		<input
+			{ ...otherProps }
+			type={type} 
+			value={value} 
+			onChange={onChangeHandler} 
+			className={cn(cls.input, className)}
+		/>
 	);
 });

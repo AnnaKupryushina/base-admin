@@ -1,6 +1,11 @@
 .button {
     cursor: pointer;
     //padding: 6px 15px;
+    border-radius: var(--border-radius);
+
+    &:hover {
+        transition: color .15s ease-in-out,background-color .15s ease-in-out,border-color .15s ease-in-out,box-shadow .15s ease-in-out;
+    }
 }
 
 .clear, 
@@ -13,18 +18,23 @@
 }
 
 .clearInverted {
-    color: var(--dark-color);
+    color: var(--middle-dark-color);
 }
 
 .outlined {
-    color: var(--dark-color);
-    border: 1px solid var(--dark-color);
+    color: var(--accent-color);
+    border: 1px solid var(--accent-color);
     background: none;
+
+    &:hover {
+        background-color: var(--middle-dark-color);
+        color: var(--light-color);
+    }
 }
 
 .contained {
-    background: var(--light-color);
-    color: var(--dark-color);
+    background: var(--accent-color);
+    color: var(--light-color);
     border: none;
 }
 

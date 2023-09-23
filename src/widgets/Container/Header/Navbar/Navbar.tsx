@@ -36,7 +36,7 @@ export const Navbar = ({ className }: NavBarProps) => {
 			<div className={cn(cls.navbar, className)}>
 				<Button 
 					className={cls.links} 
-					theme={ButtonTheme.ClearInverted} 
+					theme={ButtonTheme.Outlined} 
 					onClick={onLogOut}
 				>
 					Logout
@@ -53,10 +53,10 @@ export const Navbar = ({ className }: NavBarProps) => {
 		<div className={cn(cls.navbar, className)}>
 			<Button 
 				className={cls.links} 
-				theme={ButtonTheme.ClearInverted} 
+				theme={ButtonTheme.Outlined} 
 				onClick={onShowModal}
 			>
-				Login
+				Войти
 			</Button>
 			<LoginModal 
 				isOpen={isAuthModal} 

@@ -23,7 +23,7 @@ export const LoginModal = ({
 			isOpen={isOpen} 
 			onClose={onClose}
 		>
-			<LoginForm />
+			<LoginForm onSuccess={onClose} />
 		</Modal>
 	);
 };

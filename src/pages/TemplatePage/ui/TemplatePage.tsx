@@ -1,6 +1,7 @@
 import cn from 'classnames';
 
 import cls from './Template.module.scss';
+import { Template } from 'entities/Template';
 
 const template = {
 	id: '1',
@@ -21,6 +22,7 @@ export const TemplatePage = ({ className }: TemplatePageProps) => {
 	return (
 		<div className={cn(cls.Template, className)}>
 			{template.title}
+			<Template />
 		</div>
 	);
 };

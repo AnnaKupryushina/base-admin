@@ -2,10 +2,10 @@ import { useEffect, Suspense } from 'react';
 import { Routes, Route, BrowserRouter } from 'react-router-dom';
 import { useDispatch } from 'react-redux';
 
-import { Loader } from 'shared/ui/Loader';
 import { routes } from 'shared/configs/routes';
 import { userActions } from 'entities/User';
 import { Container } from 'widgets/Container';
+import { Loader } from 'shared/ui/Loader';
 
 export const AppRouter = () => {
 	const dispatch = useDispatch();

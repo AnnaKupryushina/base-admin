@@ -8,6 +8,7 @@
 
     opacity: 0;
     pointer-events: none;
+    
 }
 
 .overlay {
@@ -22,7 +23,7 @@
 .content {
     padding: 20px;
     border-radius: 7px;
-    background: var(--background-color);
+    background: var(--middle-light-color);
     max-width: 60%;
 
     transition: .3s transform;

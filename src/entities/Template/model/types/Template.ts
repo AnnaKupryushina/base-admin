@@ -93,7 +93,7 @@ export type Block =
     SelectBlock | 
     DateTimeBlock | 
     DateBlock | 
-    CheckBoxBlock | 
+    CheckBoxBlock |   
     RadioButtonBlock | 
     NumberBlock | 
     UserBlock |

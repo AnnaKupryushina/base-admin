@@ -1,6 +1,6 @@
 import cn from 'classnames';
 
-import { useTheme, Theme } from 'App/providers/ThemeProvider/ui/ThemeProvider';
+import { useTheme, Theme } from 'app/providers/ThemeProvider/ui/ThemeProvider';
 import { Button, ButtonSize, ButtonTheme } from 'shared/ui/Button/Button';
 
 import cls from './ThemeSwitcher.module.scss';
