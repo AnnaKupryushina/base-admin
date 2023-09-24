@@ -1,1 +1,1 @@
-export { Main as default } from './ui/Main';
+export { MainPage as default } from './ui/Main';

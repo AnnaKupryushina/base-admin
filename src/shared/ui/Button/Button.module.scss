@@ -1,7 +1,7 @@
 .button {
     cursor: pointer;
     //padding: 6px 15px;
-    border-radius: var(--border-radius);
+    border-radius: var(--border-radius-min);
 
     &:hover {
         transition: color .15s ease-in-out,background-color .15s ease-in-out,border-color .15s ease-in-out,box-shadow .15s ease-in-out;
@@ -52,7 +52,7 @@
 
     &_m {
         font-size: var(--font-size-m);
-        padding: 6px 15px;
+        padding: var(--padding-top-bottom) var(--padding-left-right);
     }
 
     &_s {

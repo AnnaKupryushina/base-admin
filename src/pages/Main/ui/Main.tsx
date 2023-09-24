@@ -1,9 +1,15 @@
-//import { Loader } from 'shared/ui/Loader';
+import cn from 'classnames';
 
-export const Main = () => {
+import cls from './Main.module.scss';
 
+interface MainPageProps {
+	className: string;
+}
+
+export const MainPage = ({ className }: MainPageProps) => {
 	return (
-		<>
-		</>
+		<div className={cn(cls.Main, className)}>
+			Main
+		</div>
 	);
 };

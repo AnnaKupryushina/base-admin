@@ -5,6 +5,7 @@ import { useTheme } from 'app/providers/ThemeProvider';
 
 import { Header } from './Header/Header';
 import { SideBar } from './SideBar/SideBar';
+import { Container as OutletWrapper } from './Container/Container';
 
 import cls from './Container.module.scss';
 
@@ -16,7 +17,9 @@ export const Container = () => {
 			<SideBar/>
 			<div className={cls.contentPage}>
 				<Header />
-				<Outlet />
+				<OutletWrapper>
+					<Outlet />
+				</OutletWrapper>
 				{/* <Footer /> */}
 			</div>
 		</div>
