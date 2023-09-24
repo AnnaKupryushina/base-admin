@@ -1,7 +1,7 @@
 import { lazy, ComponentType } from 'react';
 
 export enum Route {
-    Main = 'main',
+    Main = '',
     NotFound = '*',
     Templates = 'templates',
     Template = 'templates/:id',
