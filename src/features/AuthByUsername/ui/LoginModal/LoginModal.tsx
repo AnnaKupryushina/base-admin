@@ -1,30 +1,40 @@
+import { useCallback } from 'react';
+import { useDispatch } from 'react-redux';
 import cn from 'classnames';
 
 import { Modal } from 'shared/ui/Modal/Modal';
 
 import { LoginForm } from '../LoginForm/LoginForm';
+import { loginActions } from '../../model/slice/loginSlice';
 
 import cls from './LoginModal.module.scss';
 
 interface LoginModalProps {
     className?: string;
 	isOpen: boolean;
-	onClose: () => void;
+	setIsAuthModal: (open: boolean) => void;
 }
 
 export const LoginModal = ({ 
 	className, 
 	isOpen, 
-	onClose,
+	setIsAuthModal,
 }: LoginModalProps) => {
+	const dispatch = useDispatch();
+
+	const onCloseModal = useCallback(() => {
+		setIsAuthModal(false);
+		dispatch(loginActions.resetError());
+	}, [dispatch, setIsAuthModal]);
+
 	return (
 		<Modal 
 			className={cn(cls.LoginForm, className)} 
 			isOpen={isOpen} 
-			onClose={onClose}
+			onClose={onCloseModal}
 		>
 			<LoginForm 
-				//onSuccess={onClose} 
+				onSuccess={onCloseModal} 
 			/>
 		</Modal>
 	);

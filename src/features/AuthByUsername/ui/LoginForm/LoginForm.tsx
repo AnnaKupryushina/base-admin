@@ -5,7 +5,7 @@ import cn from 'classnames';
 
 import { Button, ButtonTheme } from 'shared/ui/Button/Button';
 import { Input } from 'shared/ui/Input/Input';
-import { Text } from 'shared/ui/Text/Text';
+import { Text, TextTheme } from 'shared/ui/Text/Text';
 import { useAppDispatch } from 'shared/lib/hooks/useAppDispatch';
 
 import { loginByUsername } from '../../model/services/loginByUsername/loginByUsername';
@@ -16,12 +16,12 @@ import cls from './LoginForm.module.scss';
 
 interface LoginFormProps {
     className?: string;
-	//onSuccess: () => void;
+	onSuccess: () => void;
 }
 
 export const LoginForm = memo(({ 
 	className,
-	//onSuccess,
+	onSuccess,
 }: LoginFormProps) => {
 	const dispatch = useAppDispatch();
 	const { userName, password, isLoading, error } = useSelector(getLoginState);
@@ -37,14 +37,19 @@ export const LoginForm = memo(({
 	const onLoginClick = useCallback(() => {
 		const result = dispatch(loginByUsername({ userName, password }) as unknown as AnyAction);
 
-		// if (result.meta.requestStatus === 'fulfilled') {
-		// 	onSuccess();
-		// }
-	}, [dispatch, password, userName]);
+		if (result.meta?.requestStatus === 'fulfilled') {
+			onSuccess();
+		}
+	}, [dispatch, onSuccess, password, userName]);
 
 	return (
 		<div className={cn(cls.LoginForm, className)}>
-			{error && <Text text={error} />}
+			{error && 
+				<Text 
+					text={error} 
+					theme={TextTheme.Error} 
+				/>
+			}
 			<Input 
 				placeholder='Логин'
 				className={cls.input} 

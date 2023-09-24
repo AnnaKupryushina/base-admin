@@ -19,10 +19,6 @@ export const Navbar = ({ className }: NavBarProps) => {
 	const authData = useSelector(getUserAuthData);
 	const dispatch = useDispatch();
 
-	const onCloseModal = () => {
-		setIsAuthModal(false);
-	};
-
 	const onShowModal = () => {
 		setIsAuthModal(true);
 	};
@@ -31,37 +27,30 @@ export const Navbar = ({ className }: NavBarProps) => {
 		dispatch(userActions.logout());
 	};
 
-	if (authData) {
-		return (
-			<div className={cn(cls.navbar, className)}>
-				<Button 
+	return (
+		<div className={cn(cls.navbar, className)}>
+			{authData
+				?  <Button 
 					className={cls.links} 
 					theme={ButtonTheme.Outlined} 
 					onClick={onLogOut}
 				>
 					Logout
 				</Button>
-				<LoginModal 
-					isOpen={isAuthModal} 
-					onClose={onCloseModal}
-				/>
-			</div>
-		);
-	}
-
-	return (
-		<div className={cn(cls.navbar, className)}>
-			<Button 
-				className={cls.links} 
-				theme={ButtonTheme.Outlined} 
-				onClick={onShowModal}
-			>
-				Войти
-			</Button>
-			<LoginModal 
-				isOpen={isAuthModal} 
-				onClose={onCloseModal}
-			/>
+				: <>
+					<Button 
+						className={cls.links} 
+						theme={ButtonTheme.Outlined} 
+						onClick={onShowModal}
+					>
+					Войти
+					</Button>
+					<LoginModal 
+						isOpen={isAuthModal} 
+						setIsAuthModal={setIsAuthModal}
+					/>
+				</>
+			}
 		</div>
 	);
 };

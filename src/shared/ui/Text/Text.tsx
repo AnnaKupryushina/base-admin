@@ -20,11 +20,10 @@ export const Text = ({
 	text,
 	theme = TextTheme.Default,
 }: TextProps) => {
-
 	return (
 		<div className={cn(cls.Text, className, cls[theme])}>
-			{title && <div className={cls.title}></div>}
-			{text && <div className={cls.text}></div>}
+			{title && <div className={cls.title}>{title}</div>}
+			{text && <div className={cls.text}>{text}</div>}
 		</div>
 	);
 };
