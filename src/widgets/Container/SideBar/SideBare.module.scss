@@ -3,12 +3,18 @@
     height: 100vh;
     width: var(--sidebar-width);
     flex-shrink: 0;
-    padding: 10px;
-    gap: 10px;
+    padding: 0 10px 10px;
     display: flex;
     flex-direction: column;
     background: var(--middle-light-color);
     transition: width .3s;
+}
+
+.logoContainer {
+    height: var(--header-height);
+    width: 100%;
+    display: flex;
+    align-items: center;
 }
 
 .item {
@@ -22,7 +28,7 @@
 
 .link {  
     margin-left: 10px;
-    transition: .5 display;
+    transition: display .5 ease-in-out;
 }
 
 .collapsed {

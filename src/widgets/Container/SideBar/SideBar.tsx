@@ -5,8 +5,7 @@ import { Button, ButtonSize } from 'shared/ui/Button/Button';
 import { AppLink } from 'shared/ui/Link/Link';
 import { Route } from 'shared/configs/routes';
 import Home from 'shared/assets/icons/home.svg';
-
-import { Logo } from './Logo/Logo';
+import { Logo } from 'shared/ui/Logo/Logo';
 
 import cls from './SideBare.module.scss';
 
@@ -34,17 +33,19 @@ export const SideBar = ({ className }: SidebarProps) => {
 
 	return (
 		<div className={cn(cls.sidebar, className, { [cls.collapsed]: collapsed })}>
-			<Logo collapsed={collapsed} />
-			{items.map(item => (
-				<AppLink 
-					key={item.title} 
-					to={item.route}
-					className={cls.item}
-				>
-					<item.icon className={cls.icon} />
-					<span className={cls.link}>{item.title}</span>
-				</AppLink>
-			))}
+			<Logo collapsed={collapsed} className={cls.logoContainer} />
+			<div className={cls.menu}>
+				{items.map(item => (
+					<AppLink 
+						key={item.title} 
+						to={item.route}
+						className={cls.item}
+					>
+						<item.icon className={cls.icon} />
+						<span className={cls.link}>{item.title}</span>
+					</AppLink>
+				))}
+			</div>
 			<Button 
 				onClick={onToggle}
 				className={cls.collapsedBtn}

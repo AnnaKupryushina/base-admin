@@ -5,7 +5,7 @@ import { useTheme } from 'app/providers/ThemeProvider';
 
 import { Header } from './Header/Header';
 import { SideBar } from './SideBar/SideBar';
-import { Container as OutletWrapper } from './Container/Container';
+import { OutletWrapper } from './OutletWrapper/OutletWrapper';
 
 import cls from './Container.module.scss';
 
