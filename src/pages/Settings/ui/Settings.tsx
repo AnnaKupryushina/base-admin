@@ -16,7 +16,10 @@ export const SettingsPage = ({ className }: SettingsPageProps) => {
 				buttonText='Редактировать'
 			/>
 			<Content>
-				<ThemeSwitcher />
+				<div className={cls.item}>
+					<div>Переключить тему:</div>
+					<ThemeSwitcher />
+				</div>
 			</Content>
 		</div>
 	);

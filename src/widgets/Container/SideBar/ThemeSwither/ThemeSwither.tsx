@@ -16,11 +16,11 @@ export const ThemeSwitcher = ({ className }: ThemeSwitcherProps) => {
 		<Button 
 			onClick={toggleTheme}
 			className={cn(cls['theme-switcher'], className)}
-			theme={ButtonTheme.Outlined}
+			theme={ButtonTheme.Clear}
 			size={ButtonSize.M}
-			
+				
 		>
 			{theme === Theme.Dark ? 'Dark theme' : 'Light theme'}
-		</Button >
+		</Button>
 	);
 };
