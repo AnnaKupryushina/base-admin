@@ -7,7 +7,6 @@ import { Route } from 'shared/configs/routes';
 import Home from 'shared/assets/icons/home.svg';
 
 import { Logo } from './Logo/Logo';
-import { ThemeSwitcher } from './ThemeSwither';
 
 import cls from './SideBare.module.scss';
 
@@ -21,7 +20,7 @@ const items = [
 	// { icon: Home, title: 'Бизнес процессы', route: '' },
 	// { icon: Home, title: 'Настройки', route: '' },
 	{ icon: Home, title: 'Профиль', route: Route.Profile },
-	{ icon: Home, title: 'Настройки', route: Route.Profile },
+	{ icon: Home, title: 'Настройки', route: Route.Settings },
 ];
 
 interface SidebarProps {
@@ -46,7 +45,6 @@ export const SideBar = ({ className }: SidebarProps) => {
 					<span className={cls.link}>{item.title}</span>
 				</AppLink>
 			))}
-			<ThemeSwitcher />
 			<Button 
 				onClick={onToggle}
 				className={cls.collapsedBtn}
