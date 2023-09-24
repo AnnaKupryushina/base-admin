@@ -1,11 +1,9 @@
 import cn from 'classnames';
 
 import { ThemeSwitcher } from 'widgets/Container/SideBar/ThemeSwither';
+import { ContentHeader, Content } from 'shared/ui/Content';
 
 import cls from './Settings.module.scss';
-import { ContentHeader } from 'shared/ui/Content/ContentHeader/ContentHeader';
-
-
 interface SettingsPageProps {
 	className: string;	
 }
@@ -17,7 +15,9 @@ export const SettingsPage = ({ className }: SettingsPageProps) => {
 				title='Настройки'
 				buttonText='Редактировать'
 			/>
-			<ThemeSwitcher />
+			<Content>
+				<ThemeSwitcher />
+			</Content>
 		</div>
 	);
 };

@@ -1,7 +1,8 @@
 import cn from 'classnames';
 
+import { ContentHeader, Content } from 'shared/ui/Content';
+
 import cls from './Templates.module.scss';
-import { ContentHeader } from 'shared/ui/Content/ContentHeader/ContentHeader';
 
 const templates = [
 	{ id: '1', title: '1', createdAt: '', type: '' },
@@ -20,11 +21,15 @@ export const TemplatesPage = ({ className }: TemplatesPageProps) => {
 				title='Шаблоны'
 				buttonText='Добавить шаблон'
 			/>
-			{templates.map(element => (
-				<div key={element.id}>
-					{element.title}
+			<Content>
+				<div>
+					{templates.map(element => (
+						<div key={element.id}>
+							{element.title}
+						</div>
+					))}
 				</div>
-			))}
+			</Content>
 		</div>
 	);
 };

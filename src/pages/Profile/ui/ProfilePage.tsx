@@ -1,7 +1,6 @@
 import cn from 'classnames';
 
 //import { Profile } from 'entities/Profile';
-
 import { Content, ContentHeader } from 'shared/ui/Content';
 
 import cls from './Profile.module.scss';
@@ -28,7 +27,9 @@ export const TemplatePage = ({ className }: ProfilePageProps) => {
 				title='Профиль'
 				buttonText='Редактировать'
 			/>
-			<Content />
+			<Content>
+				
+			</Content>
 		</div>
 	);
 };
