@@ -1,6 +1,7 @@
 import cn from 'classnames';
 
 import cls from './Templates.module.scss';
+import { ContainerHeader } from 'shared/ui/ContainerHeader/ContainerHeader';
 
 const templates = [
 	{ id: '1', title: '1', createdAt: '', type: '' },
@@ -15,6 +16,10 @@ interface TemplatesPageProps {
 export const TemplatesPage = ({ className }: TemplatesPageProps) => {
 	return (
 		<div className={cn(cls.Templates, className)}>
+			<ContainerHeader 
+				title='Шаблоны'
+				buttonText='Добавить шаблон'
+			/>
 			{templates.map(element => (
 				<div key={element.id}>
 					{element.title}
