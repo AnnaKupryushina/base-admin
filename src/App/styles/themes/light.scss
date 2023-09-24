@@ -1,9 +1,16 @@
 .app_light_theme {
-    --light-color: #fff;
-    --middle-light-color: #f0f3f7;
-    //--middle-light-color: ;
-    --middle-color: #45ADA8; //?
-    --middle-dark-color: #605bff80;
-    --accent-color: #605bff;
-    --dark-color: #313d5b;   //#626f93  
+    --light-color: rgb(255, 255, 255);
+    --light-color-transparent: 255, 255, 255;
+
+    --middle-light-color: rgb(240, 243, 247);
+    --middle-light-color-transparent: 240, 243, 247;
+
+    //--middle-color: #f0f3f7; //?
+    //--middle-dark-color: rgba(96, 91, 255, 0.502);
+
+    --accent-color: rgb(96, 91, 255);
+    --accent-color-transparent: 96, 91, 255;
+
+    --dark-color: rgb(49, 61, 91);   //#626f93  
+    --dark-color-transparent: 49, 61, 91;   //#626f93  
 }
