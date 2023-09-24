@@ -5,12 +5,16 @@ import { BundleAnalyzerPlugin } from 'webpack-bundle-analyzer';
 
 import { BuildOptions } from './types/config';
 
-export function buildPlugins({ paths }: BuildOptions): webpack.WebpackPluginInstance[] {
+export function buildPlugins({ paths, isDev, apiUrl }: BuildOptions): webpack.WebpackPluginInstance[] {
 	return [
 		new HtmlWebpackPlugin({
 			template: paths.html,
 		}),
 		new webpack.ProgressPlugin(),
+		new webpack.DefinePlugin({
+			__IS_DEV__: JSON.stringify(isDev),
+			__API__: JSON.stringify(apiUrl),
+		}),
 		new webpack.HotModuleReplacementPlugin({
 			filename: 'css/[name].[contenthash:8].css',
 		}),

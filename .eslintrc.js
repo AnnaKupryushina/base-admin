@@ -56,6 +56,10 @@ module.exports = {
 		'react-hooks/exhaustive-deps': 'error',
 		'@typescript-eslint/no-unused-vars': 'warn',
 	},
+	globals: {
+		__IS_DEV__: true,
+		__API__: true,
+	},
 	// 'settings': {
 	// 	'import/resolver': {
 	// 		'alias': [
