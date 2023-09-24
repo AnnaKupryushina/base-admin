@@ -1,8 +1,10 @@
 .ContentHeader {
     display: flex;
     justify-content: space-between;
-    padding: 30px 40px 10px;
+    align-items: flex-end;
+    padding: 20px 40px;
 }
+    
 
 .title {
     font: var(--font-l);
