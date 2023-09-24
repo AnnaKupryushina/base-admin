@@ -3,9 +3,10 @@ import { lazy, ComponentType } from 'react';
 export enum Route {
     Main = 'main',
     NotFound = '*',
-    TemplatesPage = 'templates',
-    TemplatePage = 'templates/:id',
-    ProfilePage = 'profile',
+    Templates = 'templates',
+    Template = 'templates/:id',
+    Profile = 'profile',
+    Settings = 'settings',
 }
 
 // export const RoutePath: Record<Route, string> = {
@@ -27,7 +28,7 @@ const ProfilePage = lazy(() => import('pages/Profile'));
 export const routes: Module[] = [
 	{ path: Route.Main, component: Main },
 	{ path: Route.NotFound, component: NotFound },
-	{ path: Route.TemplatesPage, component: TemplatesPage },
-	{ path: Route.TemplatePage, component: TemplatePage },
-	{ path: Route.ProfilePage, component: ProfilePage },
+	{ path: Route.Templates, component: TemplatesPage },
+	{ path: Route.Template, component: TemplatePage },
+	{ path: Route.Profile, component: ProfilePage },
 ];

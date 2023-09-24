@@ -13,14 +13,15 @@ import cls from './SideBare.module.scss';
 
 const items = [
 	{ icon: Home, title: 'Рабочий стол', route: Route.Main },
-	{ icon: Home, title: 'Проекты', route: Route.TemplatesPage },
-	{ icon: Home, title: 'Создать темплейт', route: `${Route.TemplatesPage}/0` },
+	{ icon: Home, title: 'Проекты', route: Route.Templates },
+	{ icon: Home, title: 'Создать темплейт', route: `${Route.Templates}/0` },
 	// { icon: Home, title: 'Финансовое планирование', route: '' },
 	// { icon: Home, title: 'Документы', route: '' },
 	// { icon: Home, title: 'Организационная структура', route: '' },
 	// { icon: Home, title: 'Бизнес процессы', route: '' },
 	// { icon: Home, title: 'Настройки', route: '' },
-	{ icon: Home, title: 'Профиль', route: Route.ProfilePage },
+	{ icon: Home, title: 'Профиль', route: Route.Profile },
+	{ icon: Home, title: 'Настройки', route: Route.Profile },
 ];
 
 interface SidebarProps {
