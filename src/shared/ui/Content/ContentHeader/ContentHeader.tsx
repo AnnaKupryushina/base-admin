@@ -1,30 +1,30 @@
 import cn from 'classnames';
 
-import { Button, ButtonTheme } from '../Button/Button';
+import { Button, ButtonTheme } from '../../Button/Button';
 
-import cls from './ContainerHeader.module.scss';
+import cls from './ContentHeader.module.scss';
 
-export enum ContainerHeaderTheme {
+export enum ContentHeaderTheme {
     Default = 'default',
 }
 
-interface ContainerHeaderProps {
+interface ContentHeaderProps {
     title: string;
 	hasButton?: boolean;
     buttonText?: string;
-    theme?: ContainerHeaderTheme;
+    theme?: ContentHeaderTheme;
 	className?: string;
 }
 
-export const ContainerHeader = ({ 
+export const ContentHeader = ({ 
 	className, 
 	title,
 	hasButton = true,
 	buttonText,
-	theme = ContainerHeaderTheme.Default,
-}: ContainerHeaderProps) => {
+	theme = ContentHeaderTheme.Default,
+}: ContentHeaderProps) => {
 	return (
-		<div className={cn(cls.ContainerHeader, className, cls[theme])}>
+		<div className={cn(cls.ContentHeader, className, cls[theme])}>
 			{title && 
 				<div className={cls.title}>{title}</div>
 			}

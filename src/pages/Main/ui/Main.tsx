@@ -1,7 +1,7 @@
 import cn from 'classnames';
 
 import cls from './Main.module.scss';
-import { ContainerHeader } from 'shared/ui/ContainerHeader/ContainerHeader';
+import { ContentHeader } from 'shared/ui/Content/ContentHeader/ContentHeader';
 
 interface MainPageProps {
 	className: string;
@@ -10,7 +10,7 @@ interface MainPageProps {
 export const MainPage = ({ className }: MainPageProps) => {
 	return (
 		<div className={cn(cls.Main, className)}>
-			<ContainerHeader 
+			<ContentHeader 
 				title='Задачи'
 				buttonText='Добавить задачу'
 

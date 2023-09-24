@@ -3,7 +3,7 @@ import cn from 'classnames';
 //import { Profile } from 'entities/Profile';
 
 import cls from './Profile.module.scss';
-import { ContainerHeader } from 'shared/ui/ContainerHeader/ContainerHeader';
+import { ContentHeader } from 'shared/ui/Content/ContentHeader/ContentHeader';
 
 // const Profile = {
 // 	id: '1',
@@ -23,7 +23,7 @@ interface ProfilePageProps {
 export const TemplatePage = ({ className }: ProfilePageProps) => {
 	return (
 		<div className={cn(cls.Profile, className)}>
-			<ContainerHeader 
+			<ContentHeader 
 				title='Профиль'
 				buttonText='Редактировать'
 			/>
