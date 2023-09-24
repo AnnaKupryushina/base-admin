@@ -8,6 +8,6 @@ interface TemplateProps {
 
 export const Template = ({ className }: TemplateProps) => {
 	return (
-		<div className={cn(cls.Template, className)}>template</div>
+		<div className={cn(cls.Template, className)}></div>
 	);
 };

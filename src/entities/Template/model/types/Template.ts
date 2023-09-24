@@ -1,7 +1,5 @@
 import { Dayjs } from 'dayjs';
 
-import { User } from 'entities/User';  //?
- 
 export enum BlockType {
     Input = 'input',
     TextEditor = 'textEditor',
@@ -69,12 +67,12 @@ export interface NumberBlock extends BlockBase {
 
 export interface UserBlock extends BlockBase {
     type: BlockType.User;
-    value: User;
+    value: string;
 }
 
 export interface UserMultipleBlock extends BlockBase {
     type: BlockType.UserMultiple;
-    value: User[];
+    value: string[];
 }
 
 export interface LabelBlock extends BlockBase {

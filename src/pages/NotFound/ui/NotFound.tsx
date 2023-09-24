@@ -6,9 +6,10 @@ interface NotFoundPageProps {
 	className: string;
 }
 
-
 export const NotFound = ({ className }: NotFoundPageProps) => {
 	return (
-		<div className={cn(cls.notFound, className)}>Страница не найдена</div>
+		<div className={cn(cls.notFound, className)}>
+			<div className={cls.text}>Страница не найдена</div>
+		</div>
 	);
 };

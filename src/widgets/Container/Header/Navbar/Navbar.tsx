@@ -4,8 +4,8 @@ import cn from 'classnames';
 
 import { Button, ButtonTheme } from 'shared/ui/Button/Button';
 import { getUserAuthData } from 'entities/User/model/selectors/getUserAuthData';
-import { LoginModal } from 'features/AuthByUsername';
 import { userActions } from 'entities/User';
+import { LoginModal } from 'features/AuthByUsername';
 
 import cls from './Navbar.module.scss';
 

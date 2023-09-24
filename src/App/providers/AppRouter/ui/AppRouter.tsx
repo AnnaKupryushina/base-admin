@@ -3,9 +3,9 @@ import { Routes, Route, BrowserRouter } from 'react-router-dom';
 import { useDispatch } from 'react-redux';
 
 import { routes } from 'shared/configs/routes';
+import { Loader } from 'shared/ui/Loader';
 import { userActions } from 'entities/User';
 import { Container } from 'widgets/Container';
-import { Loader } from 'shared/ui/Loader';
 
 export const AppRouter = () => {
 	const dispatch = useDispatch();

@@ -5,17 +5,6 @@ import { Content, ContentHeader } from 'shared/ui/Content';
 
 import cls from './Profile.module.scss';
 
-// const Profile = {
-// 	id: '1',
-// 	title: '',
-// 	order: ['1', '2', '3'],
-// 	values: {
-// 		1: { type: '' },
-// 		2: { type: '' },
-// 		3: { type: '' },
-// 	}
-// };
-
 interface ProfilePageProps {
 	className: string;
 }

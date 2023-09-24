@@ -16,12 +16,12 @@ import cls from './LoginForm.module.scss';
 
 interface LoginFormProps {
     className?: string;
-	onSuccess: () => void;
+	//onSuccess: () => void;
 }
 
 export const LoginForm = memo(({ 
 	className,
-	onSuccess,
+	//onSuccess,
 }: LoginFormProps) => {
 	const dispatch = useAppDispatch();
 	const { userName, password, isLoading, error } = useSelector(getLoginState);

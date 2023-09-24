@@ -1,7 +1,7 @@
 import cn from 'classnames';
 
-import { Template } from 'entities/Template';
 import { ContentHeader, Content } from 'shared/ui/Content';
+import { Template } from 'entities/Template';
 
 import cls from './Template.module.scss';
 

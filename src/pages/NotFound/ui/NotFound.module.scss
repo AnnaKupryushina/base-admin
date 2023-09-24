@@ -1,5 +1,9 @@
 .notFound {
+    display: flex;
     height: 100%;
+}
+
+.text {
     margin: 100px auto;
     font: var(--font-l);
 }

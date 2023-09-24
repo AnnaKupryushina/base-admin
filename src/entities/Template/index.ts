@@ -1,3 +1,3 @@
-export { Template as TemplateType } from './model/types/Template';
-export { TemplateSchema } from './model/types/TemplateSchema';
+export type { Template as TemplateType } from './model/types/Template';
+export type { TemplateSchema } from './model/types/TemplateSchema';
 export { Template } from './ui/Template';

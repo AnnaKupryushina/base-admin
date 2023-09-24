@@ -1,7 +1,7 @@
 import cn from 'classnames';
 
-import { ThemeSwitcher } from 'widgets/Container/SideBar/ThemeSwither';
 import { ContentHeader, Content } from 'shared/ui/Content';
+import { ThemeSwitcher } from 'widgets/Container/SideBar/ThemeSwither';
 
 import cls from './Settings.module.scss';
 interface SettingsPageProps {

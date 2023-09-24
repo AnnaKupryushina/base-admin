@@ -1,6 +1,6 @@
 import { ReactNotifications } from 'react-notifications-component';
 
-import { AppRouter } from './providers';
+import { AppRouter } from './providers/AppRouter/ui/AppRouter';
 import { ThemeProvider } from './providers/ThemeProvider/ui/ThemeProvider';
 import { ErrorBoundary } from './providers/ErrorBoundary';
 import { StoreProvider } from './providers/StoreProvider';
