@@ -13,7 +13,7 @@ export function createReduxStore(initialState?: StateSchema) {
 
 	const store = configureStore<StateSchema>({
 		reducer: rootReducers,
-		devTools: true, //__IS_DEV__
+		devTools: __IS_DEV__,
 		preloadedState: initialState,
 	});
 
