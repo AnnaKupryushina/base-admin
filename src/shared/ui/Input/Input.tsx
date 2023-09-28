@@ -8,6 +8,7 @@ interface InputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'value'
     value?: string;
     onChange?: (value: string) => void;
     type?: string;
+	label?: string;
 }
 
 export const Input = memo(({ 
@@ -15,6 +16,7 @@ export const Input = memo(({
 	value, 
 	onChange,
 	type = 'text',
+	label,
 	...otherProps
 }: InputProps) => {
 	const onChangeHandler = (event: ChangeEvent<HTMLInputElement>) => {
@@ -22,12 +24,15 @@ export const Input = memo(({
 	};
 
 	return (
-		<input
-			{ ...otherProps }
-			type={type} 
-			value={value} 
-			onChange={onChangeHandler} 
-			className={cn(cls.input, className)}
-		/>
+		<>
+			{label && <div>{label}</div>}
+			<input
+				{ ...otherProps }
+				type={type} 
+				value={value} 
+				onChange={onChangeHandler} 
+				className={cn(cls.input, className)}
+			/>
+		</>
 	);
 });

@@ -10,7 +10,7 @@ interface SettingsPageProps {
 
 export const SettingsPage = ({ className }: SettingsPageProps) => {
 	return (
-		<div className={cn(cls.Settings, className)}>
+		<div className={cn(cls.settings, className)}>
 			<ContentHeader 
 				title='Настройки'
 				buttonText='Редактировать'

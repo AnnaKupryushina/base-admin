@@ -2,8 +2,6 @@ import { PropsWithChildren } from 'react';
 import { Link, LinkProps } from 'react-router-dom';
 import cn from 'classnames';
 
-//import { Route } from 'shared/configs/routes';
-
 import cls from './Link.module.scss';
 
 export enum AppLinkTheme {

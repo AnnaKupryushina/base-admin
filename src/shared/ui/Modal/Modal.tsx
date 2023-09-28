@@ -17,7 +17,7 @@ const ANIMATION_DELAY = 300;
 interface ModalProps {
     className?: string;
 	isOpen: boolean;
-	onClose: () => void;
+	onClose?: () => void;
 	lazy?: boolean;
 }
 
@@ -50,7 +50,6 @@ export const Modal = ({
 			if (event.key === 'Escape') {
 				onCloseHandler();
 			}
-
 		};
 
 		if (isOpen) {

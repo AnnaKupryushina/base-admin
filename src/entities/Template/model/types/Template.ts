@@ -19,8 +19,27 @@ export enum BlockType {
     //хранение формулы ?
 }
 
+export enum BlockName {
+    Input = 'инпут',
+    TextEditor = 'текст co стилями',
+    Select = 'селект',
+    DateTime = 'дата время',
+    Date = 'дата',
+    CheckBox = 'чекбокс',
+    RadioButton = 'радио кнопка',
+    Number = 'число',
+    User = 'пользователь',
+    UserMultiple = 'маршрут из пользователей',
+    Label = 'лэйбл',
+    File = 'файл'
+    //список выбора ?
+    //выбор группы ?
+    //сортировщик проектов ?
+    //хранение формулы ?
+}
+
 export interface BlockBase {
-    id: string;
+    id?: string;
     type: BlockType;
     label: string;
 }

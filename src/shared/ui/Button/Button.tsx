@@ -17,11 +17,17 @@ export enum ButtonSize {
 	S = 'size_s'
 }
 
-interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+export enum ButtonShape {
+	Square = 'square',
+	Circle = 'circle',
+}
+
+export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
     className?: string;
     theme?: ButtonTheme;
 	size?: ButtonSize;
 	disabled?: boolean;
+	shape?: ButtonShape;
 }
 
 export const Button = ({ 
@@ -29,13 +35,14 @@ export const Button = ({
 	theme = ButtonTheme.Clear, 
 	size = ButtonSize.M,
 	disabled,
+	shape = ButtonShape.Square,
 	children, 
 	...otherProps
 }: PropsWithChildren<ButtonProps>) => {
 	return (
 		<button
 			{...otherProps}
-			className={cn(cls.button, className, cls[theme], cls[size], { [cls.disabled]: disabled })}
+			className={cn(cls.button, className, cls[theme], cls[size], cls[shape], { [cls.disabled]: disabled })}
 			disabled={disabled}
 		>
 			{children}
