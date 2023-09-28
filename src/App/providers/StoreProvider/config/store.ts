@@ -17,8 +17,6 @@ export function createReduxStore(initialState?: StateSchema) {
 		preloadedState: initialState,
 	});
 
-	//store.reducerManager = reducerManager;
-
 	return store;
 }
 

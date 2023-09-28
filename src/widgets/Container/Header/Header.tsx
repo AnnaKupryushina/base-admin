@@ -3,16 +3,13 @@ import cn from 'classnames';
 
 import { Navbar } from './Navbar/Navbar';
 
-import './Header.scss';
+import cls from './Header.module.scss';
 
 export const Header = memo(() => {
 	return (
-		<header className='header'>
-			<div className={cn('container', 'header__content')}>
-				<div className='header__menu'>
-                    
-				</div>
-				<Navbar className={''} />
+		<header className={cls.header}>
+			<div className={cn(cls.content)}>
+				<Navbar className={cls.navbar} />
 			</div>
 		</header>
 	);

@@ -8,8 +8,6 @@ import { StoreProvider } from './providers/StoreProvider';
 //import 'react-notifications-component/dist/theme.css';
 
 export const App = () => {
-	//const { theme } = useTheme();
-
 	return (
 		<>
 			<ReactNotifications />

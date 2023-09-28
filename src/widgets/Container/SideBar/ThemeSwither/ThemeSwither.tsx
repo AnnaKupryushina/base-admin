@@ -15,7 +15,7 @@ export const ThemeSwitcher = ({ className }: ThemeSwitcherProps) => {
 	return (
 		<Button 
 			onClick={toggleTheme}
-			className={cn(cls['theme-switcher'], className)}
+			className={cn(cls.themeSwitcher, className)}
 			theme={ButtonTheme.Clear}
 			size={ButtonSize.M}
 				

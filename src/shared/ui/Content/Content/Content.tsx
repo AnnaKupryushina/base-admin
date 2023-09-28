@@ -19,7 +19,7 @@ export const Content = ({
 	children,
 }: ContentProps) => {
 	return (
-		<div className={cn(cls.Content, className, cls[theme])}>
+		<div className={cn(cls.content, className, cls[theme])}>
 			{children}
 		</div>
 	);

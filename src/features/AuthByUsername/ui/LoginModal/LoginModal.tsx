@@ -29,7 +29,7 @@ export const LoginModal = ({
 
 	return (
 		<Modal 
-			className={cn(cls.LoginForm, className)} 
+			className={cn(cls.loginModal, className)} 
 			isOpen={isOpen} 
 			onClose={onCloseModal}
 		>

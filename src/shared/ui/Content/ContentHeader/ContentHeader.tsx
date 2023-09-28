@@ -24,7 +24,7 @@ export const ContentHeader = ({
 	theme = ContentHeaderTheme.Default,
 }: ContentHeaderProps) => {
 	return (
-		<div className={cn(cls.ContentHeader, className, cls[theme])}>
+		<div className={cn(cls.contentHeader, className, cls[theme])}>
 			{title && 
 				<div className={cls.title}>{title}</div>
 			}

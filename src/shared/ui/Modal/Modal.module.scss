@@ -8,7 +8,6 @@
 
     opacity: 0;
     pointer-events: none;
-    
 }
 
 .overlay {
@@ -34,8 +33,6 @@
     pointer-events: auto;
     opacity: 1;
     z-index: var(--modal-z-index);
-
-    //transform: scale(1);
 
     .content {
         transform: scale(1);

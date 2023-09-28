@@ -43,7 +43,7 @@ export const LoginForm = memo(({
 	}, [dispatch, onSuccess, password, userName]);
 
 	return (
-		<div className={cn(cls.LoginForm, className)}>
+		<div className={cn(cls.loginForm, className)}>
 			{error && 
 				<Text 
 					text={error} 

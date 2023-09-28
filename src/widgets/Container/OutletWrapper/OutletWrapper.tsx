@@ -10,7 +10,7 @@ interface OutletWrapperProps {
 
 export const OutletWrapper = ({ className, children }: OutletWrapperProps) => {
 	return (
-		<div className={cn(cls.OutletWrapper, className)}>
+		<div className={cn(cls.outletWrapper, className)}>
 			{children}
 		</div>
 	);

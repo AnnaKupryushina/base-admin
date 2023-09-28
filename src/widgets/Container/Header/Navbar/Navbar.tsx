@@ -43,7 +43,7 @@ export const Navbar = ({ className }: NavBarProps) => {
 						theme={ButtonTheme.Outlined} 
 						onClick={onShowModal}
 					>
-					Войти
+						Войти
 					</Button>
 					<LoginModal 
 						isOpen={isAuthModal} 

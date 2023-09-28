@@ -9,11 +9,6 @@ export enum Route {
     Settings = 'settings',
 }
 
-// export const RoutePath: Record<Route, string> = {
-//     [Route.Main]: '',
-//     [Route.NotFound]: '*',
-// };
-
 export interface Module {
     path: string;
     component: ComponentType;
