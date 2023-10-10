@@ -1,0 +1,23 @@
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background-color: var(--middle-light-color);
+
+    .content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        box-sizing: border-box;
+        width: 100%;
+        max-width: 1440px;
+        height: var(--header-height);
+        margin: auto;
+        padding-left: 54px;
+        padding-right: 26px;
+    }
+
+    .navbar {
+        margin-left: auto;
+    }
+}

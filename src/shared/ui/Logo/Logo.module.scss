@@ -1,0 +1,17 @@
+.logo {
+    transition: opacity .2 ;
+}
+
+.link {
+    text-decoration: none;
+}
+
+.text {
+    opacity: 1;
+    margin-left: 10px;
+    font-size: 26px;
+}
+
+.text.collapsed {
+    opacity: 0;
+}

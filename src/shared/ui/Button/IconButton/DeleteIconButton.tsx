@@ -1,0 +1,31 @@
+import { memo } from 'react';
+import cn from 'classnames';
+
+import { ButtonProps, ButtonSize, Button, ButtonShape } from 'shared/ui/Button/Button';
+import Trash from 'shared/assets/icons/delete.svg';
+
+import cls from './IconButton.module.scss';
+
+export interface DeleteButtonIconProps extends ButtonProps {
+	onClick: () => void;
+	className: string;
+}
+
+export const DeleteButtonIcon = memo(({
+	onClick,
+	className,
+	...restProps
+}: DeleteButtonIconProps) => {
+	return (
+		<Button
+			{...restProps}
+			className={cn(cls.delete, className)}
+			onClick={onClick}
+			aria-label='delete'
+			size={ButtonSize.S}
+			shape={ButtonShape.Circle}
+		>
+			<Trash />
+		</Button>
+	);
+});

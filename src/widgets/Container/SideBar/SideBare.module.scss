@@ -1,0 +1,63 @@
+.sidebar {
+    position: relative;
+    height: 100vh;
+    width: var(--sidebar-width);
+    flex-shrink: 0;
+    padding: 0 25px 10px;
+    display: flex;
+    flex-direction: column;
+    background: var(--middle-light-color);
+    transition: width .3s;
+}
+
+.logoContainer {
+    height: var(--header-height);
+    width: 100%;
+    display: flex;
+    align-items: center;
+}
+
+.menu {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.item {
+    display: flex;
+    align-items: center;
+
+    &:hover {
+        color: var(--accent-color);
+
+        .icon {
+            color: var(--accent-color);
+        }
+    }
+}
+
+.icon {
+    color: var(--dark-color);
+}
+
+.link {  
+    margin-left: 10px;
+    transition: display .5 ease-in-out;
+}
+
+.collapsed {
+    width: var(--sidebar-width-collapsed);
+    align-items: center;
+
+    .link {
+        display: none;
+    }
+}
+
+.collapsedBtn {
+    position: absolute;
+    right: 5px;
+    bottom: 30px;
+    width: 30px;
+    height: 30px;
+}
