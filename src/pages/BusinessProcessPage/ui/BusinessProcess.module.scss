@@ -1,0 +1,43 @@
+.businessProcess {
+  display: flex;
+  flex-direction: column;
+}
+
+.tabsContainer {
+  display: flex;
+  width: 100%;
+}
+
+.tab {
+  flex: 1;
+  padding: 20px;
+  cursor: pointer;
+  border: 1px solid #ebe2e2;
+  border-radius: 24px;
+  text-align: center;
+}
+
+.activeTab {
+  background-color: var(--accent-color);
+  color: #fff;
+  font-size: 24px;
+}
+
+.content {
+  font-size: 28px;
+  margin-left: 20px;
+}
+
+.createButton {
+  align-self: flex-end;
+  padding: 10px 20px;
+  background-color: var(--accent-color);
+  color: #fff;
+  cursor: pointer;
+  border: none;
+  border-radius: 4px;
+  margin-right: 20px;
+}
+
+
+

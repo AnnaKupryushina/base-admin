@@ -28,7 +28,7 @@ export const ContentHeader = ({
 			{title && 
 				<div className={cls.title}>{title}</div>
 			}
-			{hasButton &&
+			{hasButton && buttonText &&
 				<Button  
 					className={cls.loginBtn} 
 					theme={ButtonTheme.Contained}

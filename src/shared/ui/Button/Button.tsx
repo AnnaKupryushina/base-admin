@@ -28,6 +28,7 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 	size?: ButtonSize;
 	disabled?: boolean;
 	shape?: ButtonShape;
+
 }
 
 export const Button = ({ 
@@ -36,13 +37,14 @@ export const Button = ({
 	size = ButtonSize.M,
 	disabled,
 	shape = ButtonShape.Square,
+
 	children, 
 	...otherProps
 }: PropsWithChildren<ButtonProps>) => {
 	return (
 		<button
 			{...otherProps}
-			className={cn(cls.button, className, cls[theme], cls[size], cls[shape], { [cls.disabled]: disabled })}
+			className={cn(cls.button, className, cls[theme], cls[size], cls[shape], { [cls.disabled]: disabled, })}
 			disabled={disabled}
 		>
 			{children}
