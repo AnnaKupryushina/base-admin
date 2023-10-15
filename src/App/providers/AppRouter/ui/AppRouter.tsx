@@ -18,7 +18,7 @@ export const AppRouter = () => {
 		<BrowserRouter>
 			<Suspense fallback={<Loader />}>
 				<Routes>
-					<Route element={<Container />}> 
+					<Route element={<Container />}>
 						{routes.map(route => (
 							<Route
 								key={route.path}

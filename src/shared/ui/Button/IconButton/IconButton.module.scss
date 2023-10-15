@@ -1,11 +1,28 @@
 .add {
+    width: 33px;
+    height: 33px;
 
+    position: absolute;
+    bottom: -29px;
+    left: -4px;
+    background-color: rgba(var(--accent-color-transparent), .1);
 }
 
 .edit {
+    width: 33px;
+    height: 33px;
 
+    right: -14px;
+    top: -12px !important;
+    background-color: rgba(var(--accent-color-transparent), .1);
 }
 
 .delete {
+    width: 33px;
+    height: 33px;
 
+    position: absolute;
+    top: -11px;
+    right: 35px;
+    background-color: rgba(var(--accent-color-transparent), .1);
 }

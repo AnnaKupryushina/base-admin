@@ -1,52 +1,43 @@
-import { useCallback, useState } from 'react';
-import cn from 'classnames';
+import { useForm, FormProvider, UseFormProps } from 'react-hook-form';
+//import { yupResolver } from '@hookform/resolvers/yup';
+
+import { FieldsGroup } from './FieldsGroup';
+//import { validationSchema } from './FieldsGroup/validationSchema';
+import { Button, ButtonVariant } from 'shared/ui/Button/Button';
 
 import cls from './Template.module.scss';
-//import { InputA } from './Blocks/Input/Input';
-//import { useForm } from 'react-hook-form';
-import { FieldsGroup } from './FieldsGroup';
-import { EditingContext } from './FieldsGroup/context';
 
+export const FORM_CONFIG: {
+	mode: UseFormProps['mode'];
+	shouldUnregister: UseFormProps['shouldUnregister'];
+} = {
+	mode: 'onBlur',
+	shouldUnregister: true,
+};
 
-interface TemplateProps {
-	className?: string;
-}
+export const Template = () => {
+	const onSubmit= (data: object) => {
+		console.log(data);
+	};
 
-export const Template = ({ className }: TemplateProps) => {
-	//const { register, handleSubmit, formState: { errors } } = useForm();
+	const methods = useForm({
+		...FORM_CONFIG,
+		//resolver: yupResolver(validationSchema),
+	});
 
-	const [order, setOrder] = useState([]);
-
-	const [isEditing, setIsEditing] = useState(true);
-
-	//const onSubmit = (data: any) => console.log(data);
-	//console.log(errors);
-
+	const { reset, handleSubmit } = methods;
 
 	return (
-		<EditingContext.Provider value={isEditing}>
+		<FormProvider {...methods}>
 			<div>
-				<FieldsGroup 
-					order={order} 
-					setOrder={setOrder}			
-				/>
-				{/* <form onSubmit={handleSubmit(onSubmit)}>
-				<InputA />
-				{/* <input type="text" placeholder="Last name" {...register('Last name', {required: true, maxLength: 100})} />
-				<input type="text" placeholder="Email" {...register('Email', {required: true, pattern: /^\S+@\S+$/i})} />
-				<input type="tel" placeholder="Mobile number" {...register('Mobile number', {required: true, minLength: 6, maxLength: 12})} />
-				<select {...register('Title', { required: true })}>
-					<option value="Mr">Mr</option>
-					<option value="Mrs">Mrs</option>
-					<option value="Miss">Miss</option>
-					<option value="Dr">Dr</option>
-				</select>
-				<input {...register('Developer', { required: true })} type="radio" value="Yes" />
-				<input {...register('Developer', { required: true })} type="radio" value="No" />
-
-				<input type="submit" /> 
-			</form> */}
+				<FieldsGroup className={cls.fieldsGroup} />
+				<Button
+					variant={ButtonVariant.Outlined}
+					onClick={handleSubmit(onSubmit)}
+				>
+					Submit
+				</Button>
 			</div>
-		</EditingContext.Provider>
+		</FormProvider>
 	);
 };

@@ -12,12 +12,12 @@ interface ProfilePageProps {
 export const TemplatePage = ({ className }: ProfilePageProps) => {
 	return (
 		<div className={cn(cls.profile, className)}>
-			<ContentHeader 
+			<ContentHeader
 				title='Профиль'
 				buttonText='Редактировать'
 			/>
 			<Content>
-				
+
 			</Content>
 		</div>
 	);

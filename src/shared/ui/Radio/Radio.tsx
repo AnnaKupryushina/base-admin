@@ -1,0 +1,40 @@
+import { ChangeEvent, InputHTMLAttributes, RefObject, forwardRef } from 'react';
+
+import cls from './Radio.module.scss';
+
+export interface RadioProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'value' | 'onChange'> {
+	value?: string;
+    onChange?: (value: string) => void;
+	label?: string;
+	error?: string;
+}
+
+export const Radio = forwardRef(({
+	onChange,
+	label,
+	//error,
+	name,
+	value,
+	checked,
+	...otherProps
+}: RadioProps, ref: RefObject<HTMLInputElement>) => {
+	const onChangeHandler = (event: ChangeEvent<HTMLInputElement>) => {
+		onChange?.(event.target.value);
+	};
+
+	return (
+		<div className={cls.radio}>
+			<input
+				type="radio"
+				id={name}
+				name={name}
+				value={value}
+				checked={checked}
+				onChange={onChangeHandler}
+				ref={ref}
+				{ ...otherProps }
+			/>
+			<label htmlFor={name} className={cls.label}>{label}</label>
+		</div>
+	);
+});

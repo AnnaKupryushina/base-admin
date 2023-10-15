@@ -20,7 +20,7 @@ export function buildPlugins({ paths, isDev, apiUrl }: BuildOptions): webpack.We
 		}),
 		new MiniCssExtractPlugin(),
 		new BundleAnalyzerPlugin({
-			openAnalyzer: true
+			openAnalyzer: false
 		}),
 	];
 }

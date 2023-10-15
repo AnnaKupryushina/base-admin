@@ -13,8 +13,8 @@ interface ContentProps {
 	children: ReactNode;
 }
 
-export const Content = ({ 
-	className, 
+export const Content = ({
+	className,
 	theme = ContentTheme.Default,
 	children,
 }: ContentProps) => {

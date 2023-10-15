@@ -1,36 +1,18 @@
-import { useState, useContext, useCallback, memo } from 'react';
+import { useState, useCallback } from 'react';
 import cn from 'classnames';
 
 import { useToggle } from 'shared/lib/hooks/useToggle';
 import { getKey } from 'shared/lib/helpers/getKey';
-import { insertElement } from 'shared/lib/helpers/array/insertElement';
-import { Loader } from 'shared/ui/Loader';
-import { Block, BlockType } from 'entities/Template/model/types/Template';
+import { AddButtonIcon } from 'shared/ui/Button/IconButton/AddIconButton';
 
-import { RenderBlock } from '../RenderBlock';
 import { ChooseElementTypeModal } from '../ChooseElementModal/ChooseElementTypeModal';
-import { EditingContext } from '../context';
-import { AddButton, DeleteButton, EditButton } from '../IconButtons';
+import { BlockType } from '../../../model/types/Template';
+import { RenderElement } from './RenderElement';
 
 import cls from './FieldsGroup.module.scss';
 
-const values: Record<string, Block> = {
-	1: {
-		id: '',
-		type: BlockType.Input,
-		label: '',
-		value: '',
-	},
-};
-
-interface FieldsGroupProps {
-    order: string[];
-    setOrder: React.Dispatch<React.SetStateAction<string[]>>;
-}
-
-export const FieldsGroup = memo(({ order, setOrder }: FieldsGroupProps) => {
-	const isEditing = useContext(EditingContext);
-
+export const FieldsGroup = ({ className }: { className: string }) => {
+	const [order, setOrder] = useState<[string, BlockType][]>([]);
 	const [newBlockKey, setNewBlockKey] = useState<string>('');
 	const [index, setIndex] = useState<number>(order.length);
 
@@ -44,51 +26,32 @@ export const FieldsGroup = memo(({ order, setOrder }: FieldsGroupProps) => {
 		toggleIsOpen();
 	}, [toggleIsOpen]);
 
-	const addBlock = useCallback(() => {
-		setOrder(order => insertElement(order, index, newBlockKey));
-	}, [index, newBlockKey, setOrder]);
-
 	return (
-		<div className={cls.form}>
+		<div className={cn(cls.form, className)}>
 			{/* <ScrollToError /> */}
 			<div className={cls.buttonContainer}>
-				<AddButton
-					isOuter={!!order.length}
-					onAdd={() => onAddButtonClick(-1)}
+				<AddButtonIcon
+					className={cn(cls.add, `add_${order.length ? 'outer' : 'inner'}`)}
+					onClick={() => onAddButtonClick(-1)}
 				/>
 			</div>
-			{!Object.keys(values).length && order.length
-				? <Loader />
-				: order.map((keyOfBlock, index) => {
-					return (
-						<div
-							className={cn({ [cls.block]: isEditing })}
-							key={keyOfBlock}
-						>
-							<RenderBlock
-								hash={keyOfBlock}
-								item={values[keyOfBlock]}
-							/>
-							<EditButton
-								onEdit={() => {}}
-							/>
-							<DeleteButton
-								onClick={() => {}}
-							/>
-							<AddButton
-								isOuter={true}
-								onAdd={() => onAddButtonClick(index)}
-							/>
-						</div>
-					);
-				}
-				)} 
+			{order.map(([keyOfBlock, type], index) => (
+				<RenderElement
+					key={keyOfBlock}
+					keyOfBlock={keyOfBlock}
+					type={type}
+					onAddButtonClick={onAddButtonClick}
+					index={index}
+					setOrder={setOrder}
+				/>
+			))}
 			<ChooseElementTypeModal
 				keyOfBlock={newBlockKey}
 				isOpen={isOpen}
 				setToggle={toggleIsOpen}
-				onAdd={addBlock}
+				index={index}
+				setOrder={setOrder}
 			/>
 		</div>
 	);
-});
+};

@@ -14,7 +14,7 @@ export default (env: BuildEnv) => {
 	const PORT = env.port || 3000;
 	const mode = env.mode || 'development';
 	const isDev = mode === 'development';
-  
+
 	const config = buildWebpackConfig({
 		mode,
 		paths,
@@ -22,6 +22,6 @@ export default (env: BuildEnv) => {
 		port: PORT,
 		apiUrl: ''
 	});
-  
+
 	return config;
 };

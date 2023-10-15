@@ -11,12 +11,12 @@ interface MainPageProps {
 export const MainPage = ({ className }: MainPageProps) => {
 	return (
 		<div className={cn(cls.main, className)}>
-			<ContentHeader 
+			<ContentHeader
 				title='Задачи'
 				buttonText='Добавить задачу'
 			/>
 			<Content>
-				
+
 			</Content>
 		</div>
 	);

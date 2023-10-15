@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import cn from 'classnames';
 
-import { Button, ButtonTheme } from 'shared/ui/Button/Button';
+import { Button, ButtonVariant } from 'shared/ui/Button/Button';
 import { getUserAuthData } from 'entities/User/model/selectors/getUserAuthData';
 import { userActions } from 'entities/User';
 import { LoginModal } from 'features/AuthByUsername';
@@ -30,23 +30,23 @@ export const Navbar = ({ className }: NavBarProps) => {
 	return (
 		<div className={cn(cls.navbar, className)}>
 			{authData
-				?  <Button 
-					className={cls.links} 
-					theme={ButtonTheme.Outlined} 
+				?  <Button
+					className={cls.links}
+					variant={ButtonVariant.Outlined}
 					onClick={onLogOut}
 				>
 					Logout
 				</Button>
 				: <>
-					<Button 
-						className={cls.links} 
-						theme={ButtonTheme.Outlined} 
+					<Button
+						className={cls.links}
+						variant={ButtonVariant.Outlined}
 						onClick={onShowModal}
 					>
 						Войти
 					</Button>
-					<LoginModal 
-						isOpen={isAuthModal} 
+					<LoginModal
+						isOpen={isAuthModal}
 						setIsAuthModal={setIsAuthModal}
 					/>
 				</>

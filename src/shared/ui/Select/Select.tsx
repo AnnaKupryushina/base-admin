@@ -1,4 +1,4 @@
-import { memo, SelectHTMLAttributes, ChangeEvent } from 'react';
+import { SelectHTMLAttributes, ChangeEvent, RefObject, forwardRef } from 'react';
 import cn from 'classnames';
 
 import { SelectItem } from 'entities/Template/ui/FieldsGroup/ChooseElementModal/ChooseElementTypeModal';
@@ -19,7 +19,7 @@ export enum SelectSize {
 	S = 'size_s'
 }
 
-interface SelectProps extends Omit<SelectHTMLAttributes<HTMLSelectElement>, 'value' | 'onChange' | 'size'> {
+export interface SelectProps extends Omit<SelectHTMLAttributes<HTMLSelectElement>, 'value' | 'onChange' | 'size'> {
     className?: string;
     value?: string;
     onChange?: (value: string) => void;
@@ -29,37 +29,46 @@ interface SelectProps extends Omit<SelectHTMLAttributes<HTMLSelectElement>, 'val
 	disabled?: boolean;
     label: string;
 	name?: string;
+	error?: string;
 }
 
-export const Select = memo(({ 
-	className, 
-	value, 
+export const Select = forwardRef(({
+	className,
+	value,
 	onChange,
-	options,
+	options = [],
 	theme,
 	size,
 	disabled,
 	label,
 	name,
+	error,
+	hidden,
+	defaultValue,
 	...otherProps
-}: SelectProps) => {
+}: SelectProps, ref: RefObject<HTMLSelectElement>) => {
 	const onChangeHandler = (event: ChangeEvent<HTMLSelectElement>) => {
 		onChange?.(event.target.value);
 	};
 
 	return (
-		<>
-			{label && <label htmlFor={name}>{label}</label>}
-			<select 
-				name={name} 
+		<div>
+			{label && !hidden &&
+				<label htmlFor={name} className={cls.label}>{label}</label>
+			}
+			<select
+				ref={ref}
+				name={name}
 				id={name}
 				onChange={onChangeHandler}
-				className={cn(cls.select, className, cls[theme], cls[size], { [cls.disabled]: disabled })} 
-				value={value}
+				className={cn(cls.select, className, cls[theme], cls[size], { [cls.disabled]: disabled })}
+				value={value ?? defaultValue}
+				hidden={hidden}
 				{ ...otherProps }
 			>
 				{options.map(option => <option key={option.value} value={option.value}>{option.value}</option>)}
 			</select>
-		</>
+			{error && <div>{error}</div>}
+		</div>
 	);
 });

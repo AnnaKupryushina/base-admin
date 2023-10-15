@@ -63,9 +63,10 @@
     }
 
     &_s {
-        font-size: var(--font-size-s);  
+        font-size: var(--font-size-s);
         padding: 3px 7px;
     }
+
 }
 
 .disabled {
@@ -74,4 +75,5 @@
 
 .circle {
     border-radius: 50%;
+    padding: 3px;
 }

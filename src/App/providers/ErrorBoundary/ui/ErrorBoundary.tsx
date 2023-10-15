@@ -15,15 +15,15 @@ export class ErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorBoun
 		super(props);
 		this.state = { hasError: false };
 	}
-  
+
 	static getDerivedStateFromError() {
 		return { hasError: true };
 	}
-  
+
 	componentDidCatch(error: Error, info: ErrorInfo) {
 		console.log(error, info.componentStack);
 	}
-  
+
 	render() {
 		const { hasError } = this.state;
 		const { children } = this.props;
@@ -31,7 +31,7 @@ export class ErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorBoun
 		if (hasError) {
 			return <PageError />;
 		}
-  
+
 		return children;
 	}
 }
