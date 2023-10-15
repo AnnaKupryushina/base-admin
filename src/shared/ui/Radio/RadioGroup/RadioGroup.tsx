@@ -31,13 +31,13 @@ export const RadioGroup = forwardRef(({
 			<>
 				{options.map(({ value }) => (
 					<Radio
+						{...otherProps}
 						key={value}
 						name={name}
 						value={value}
 						label={value}
 						checked={value === checkedValue}
 						onChange={() => setValue(value)}
-						{...otherProps}
 						ref={ref}
 					/>
 				))}
