@@ -8,8 +8,6 @@ import { Label } from '../../Blocks/Label/Label';
 import { CheckBox } from '../../Blocks/CheckBox/CheckBox';
 import { RadioGroup } from '../../Blocks/RadioGroup/RadioGroup';
 
-//import cls from './RenderBlock.module.scss';
-
 interface RenderBlockProps {
     hash: string;
 	type: BlockType;
