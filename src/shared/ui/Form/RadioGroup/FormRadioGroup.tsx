@@ -1,9 +1,10 @@
 import { forwardRef, RefObject } from 'react';
-import { Controller, useFormContext, useWatch } from 'react-hook-form';
+import { Controller, useFormContext } from 'react-hook-form';
 
-import { RadioGroup, RadioGroupProps } from '../../Radio/RadioGroup/RadioGroup';
 import { getSubstrBeforeDot } from 'shared/lib/helpers/string/getSubstrBeforeDot';
 import { convertStringToArray } from 'shared/lib/helpers/string/convertStringToArray';
+
+import { RadioGroup, RadioGroupProps } from '../../Radio/RadioGroup/RadioGroup';
 import { BlockPath } from '../types';
 
 export interface FormRadioGroupProps extends RadioGroupProps {
@@ -23,19 +24,17 @@ ref: RefObject<HTMLInputElement>): JSX.Element => {
 		<Controller
 			name={name}
 			control={control}
-			render={({ field, fieldState: { error } }) => {
-				return (
-					<RadioGroup
-						{...rest}
-						{...register(name)}
-						{...field}
-						ref={ref}
-						label={label ?? getValues(`${getSubstrBeforeDot(name)}.${BlockPath.Label}`)}
-						options={convertStringToArray(getValues(`${getSubstrBeforeDot(name)}.options`))}
-						error={error?.message}
-					/>
-				);
-			}}
+			render={({ field, fieldState: { error } }) => (
+				<RadioGroup
+					{...rest}
+					{...register(name)}
+					{...field}
+					ref={ref}
+					label={label ?? getValues(`${getSubstrBeforeDot(name)}.${BlockPath.Label}`)}
+					options={convertStringToArray(getValues(`${getSubstrBeforeDot(name)}.${BlockPath.Options}`))}
+					error={error?.message}
+				/>
+			)}
 		/>
 	);
 };

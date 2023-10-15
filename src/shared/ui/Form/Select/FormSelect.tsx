@@ -1,10 +1,11 @@
 import { forwardRef, RefObject } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
 
-import { Select, SelectProps } from '../../Select/Select';
 import { getSubstrBeforeDot } from 'shared/lib/helpers/string/getSubstrBeforeDot';
 import { convertStringToArray } from 'shared/lib/helpers/string/convertStringToArray';
 import { SelectItem } from 'entities/Template/ui/FieldsGroup/ChooseElementModal/ChooseElementTypeModal';
+
+import { Select, SelectProps } from '../../Select/Select';
 import { BlockPath } from '../types';
 
 export interface FormSelectProps extends Omit<SelectProps, 'label' | 'options' | 'size'> {
@@ -27,23 +28,21 @@ ref: RefObject<HTMLSelectElement>): JSX.Element => {
 		<Controller
 			name={name}
 			control={control}
-			render={({ field, fieldState: { error } }) => {
-				return (
-					<Select
-						{...rest}
-						{...register(name)}
-						{...field}
-						onChange={(value) => {
-							field.onChange(value);
-							onChange?.(value);
-						}}
-						ref={ref}
-						label={label ?? getValues(`${getSubstrBeforeDot(name)}.${BlockPath.Label}`)}
-						options={options ?? convertStringToArray(getValues(`${getSubstrBeforeDot(name)}.options`))}
-						error={error?.message}
-					/>
-				);
-			}}
+			render={({ field, fieldState: { error } }) => (
+				<Select
+					{...rest}
+					{...register(name)}
+					{...field}
+					onChange={(value) => {
+						field.onChange(value);
+						onChange?.(value);
+					}}
+					ref={ref}
+					label={label ?? getValues(`${getSubstrBeforeDot(name)}.${BlockPath.Label}`)}
+					options={options ?? convertStringToArray(getValues(`${getSubstrBeforeDot(name)}.${BlockPath.Options}`))}
+					error={error?.message}
+				/>
+			)}
 		/>
 	);
 };

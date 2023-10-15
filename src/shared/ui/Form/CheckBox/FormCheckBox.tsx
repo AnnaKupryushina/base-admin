@@ -1,8 +1,9 @@
 import { forwardRef, RefObject } from 'react';
-import { Controller, useFormContext, useWatch } from 'react-hook-form';
+import { Controller, useFormContext } from 'react-hook-form';
+
+import { getSubstrBeforeDot } from 'shared/lib/helpers/string/getSubstrBeforeDot';
 
 import { CheckBox, CheckBoxProps } from '../../CheckBox/CheckBox';
-import { getSubstrBeforeDot } from 'shared/lib/helpers/string/getSubstrBeforeDot';
 import { BlockPath } from '../types';
 
 export interface FormCheckBoxProps extends CheckBoxProps {
@@ -22,18 +23,16 @@ ref: RefObject<HTMLInputElement>): JSX.Element => {
 		<Controller
 			name={name}
 			control={control}
-			render={({ field, fieldState: { error } }) => {
-				return (
-					<CheckBox
-						{...rest}
-						{...register(name)}
-						{...field}
-						ref={ref}
-						label={label ?? getValues(`${getSubstrBeforeDot(name)}.${BlockPath.Label}`)}
-						error={error?.message}
-					/>
-				);
-			}}
+			render={({ field, fieldState: { error } }) => (
+				<CheckBox
+					{...rest}
+					{...register(name)}
+					{...field}
+					ref={ref}
+					label={label ?? getValues(`${getSubstrBeforeDot(name)}.${BlockPath.Label}`)}
+					error={error?.message}
+				/>
+			)}
 		/>
 	);
 };
