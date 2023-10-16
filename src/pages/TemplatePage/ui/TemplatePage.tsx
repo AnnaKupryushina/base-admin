@@ -1,9 +1,9 @@
-import cn from 'classnames';
+//import cn from 'classnames';
 
-import { ContentHeader, Content } from 'shared/ui/Content';
+import { ContentHeader, Content, Container } from 'shared/ui/Content';
 import { Template } from 'entities/Template';
 
-import cls from './Template.module.scss';
+//import cls from './Template.module.scss';
 
 const template = {
 	id: '1',
@@ -22,7 +22,7 @@ interface TemplatePageProps {
 
 export const TemplatePage = ({ className }: TemplatePageProps) => {
 	return (
-		<div className={cn(cls.template, className)}>
+		<Container>
 			<ContentHeader
 				title='Шаблон'
 				buttonText='Сохранить шаблон'
@@ -30,6 +30,6 @@ export const TemplatePage = ({ className }: TemplatePageProps) => {
 			<Content>
 				<Template />
 			</Content>
-		</div>
+		</Container>
 	);
 };
