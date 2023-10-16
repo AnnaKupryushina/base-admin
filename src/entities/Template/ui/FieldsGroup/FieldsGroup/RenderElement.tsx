@@ -7,10 +7,32 @@ import { DeleteButtonIcon } from 'shared/ui/Button/IconButton/DeleteIconButton';
 import { AddButtonIcon } from 'shared/ui/Button/IconButton/AddIconButton';
 
 import { EditingContext } from '../context';
-import { RenderBlock } from '../RenderBlock/RenderBlock';
 import { BlockType } from '../../../model/types/Template';
+import { Input } from '../../Blocks/Input/Input';
+import { Select } from '../../Blocks/Select/Select';
+import { TextBlock } from '../../Blocks/TextBlock/TextBlock';
+import { Label } from '../../Blocks/Label/Label';
+import { CheckBox } from '../../Blocks/CheckBox/CheckBox';
+import { RadioGroup } from '../../Blocks/RadioGroup/RadioGroup';
 
 import cls from './FieldsGroup.module.scss';
+
+const RenderBlock = ({ type, keyOfBlock }: { type: BlockType, keyOfBlock: string }) => {
+	const blocks = {
+		[BlockType.Input]: <Input name={keyOfBlock} />,
+		[BlockType.Select]: <Select name={keyOfBlock} />,
+		[BlockType.TextEditor]: <TextBlock name={keyOfBlock} />,
+		[BlockType.Date]: <Input name={keyOfBlock} type={'date'} />,
+		[BlockType.DateTime]: <Input name={keyOfBlock} type={'datetime-local'} />,
+		[BlockType.Number]: <Input name={keyOfBlock} type={'number'} />,
+		[BlockType.Label]: <Label name={keyOfBlock} />,
+		[BlockType.CheckBox]: <CheckBox name={keyOfBlock} />,
+		[BlockType.RadioButton]: <RadioGroup name={keyOfBlock} />,
+		[BlockType.File]: <Input name={keyOfBlock} type={'file'} />,
+	};
+
+	return blocks[type];
+};
 
 interface RenderBlockProps {
     keyOfBlock: string;
@@ -28,8 +50,13 @@ export const RenderElement = ({ keyOfBlock, type, onAddButtonClick, index, setOr
 	return (
 		<EditingContext.Provider value={{ isEditing, index, setOrder }} key={keyOfBlock}>
 			<div className={cn(cls.block, { [cls.isEditing]: isEditing })}>
+				<AddButtonIcon
+					className={cn(cls.addBefore, 'add_outer')}
+					onClick={() => onAddButtonClick(index - 1)}
+					hidden={!isEditing}
+				/>
 				<RenderBlock
-					hash={keyOfBlock}
+					keyOfBlock={keyOfBlock}
 					type={type}
 				/>
 				<EditButtonIcon
@@ -42,10 +69,12 @@ export const RenderElement = ({ keyOfBlock, type, onAddButtonClick, index, setOr
 						unregister(keyOfBlock);
 						setOrder(order => order.filter(([key]) => key !== keyOfBlock));
 					}}
+					hidden={!isEditing}
 				/>
 				<AddButtonIcon
 					className={cn(cls.add, 'add_outer')}
 					onClick={() => onAddButtonClick(index)}
+					hidden={!isEditing}
 				/>
 			</div>
 		</EditingContext.Provider>

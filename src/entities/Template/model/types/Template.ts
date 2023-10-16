@@ -9,8 +9,8 @@ export enum BlockType {
     CheckBox = 'checkBox',
     RadioButton = 'radioButton',
     Number = 'number',
-    User = 'user',
-    UserMultiple = 'userMultiple',
+    //User = 'user',
+    //UserMultiple = 'userMultiple',
     Label = 'label',
     File = 'file'
     //список выбора ?
@@ -28,8 +28,8 @@ export enum BlockName {
     CheckBox = 'чекбокс',
     RadioButton = 'группа радио кнопок',
     Number = 'число',
-    User = 'пользователь',
-    UserMultiple = 'маршрут из пользователей',
+    //User = 'пользователь',
+    //UserMultiple = 'маршрут из пользователей',
     Label = 'лэйбл',
     File = 'файл'
     //список выбора ?
@@ -86,15 +86,15 @@ export interface NumberBlock extends BlockBase {
     value: number;
 }
 
-export interface UserBlock extends BlockBase {
-    type: BlockType.User;
-    value: string;
-}
+// export interface UserBlock extends BlockBase {
+//     type: BlockType.User;
+//     value: string;
+// }
 
-export interface UserMultipleBlock extends BlockBase {
-    type: BlockType.UserMultiple;
-    value: string;
-}
+// export interface UserMultipleBlock extends BlockBase {
+//     type: BlockType.UserMultiple;
+//     value: string;
+// }
 
 export interface LabelBlock extends BlockBase {
     type: BlockType.Label;
@@ -115,8 +115,8 @@ export type Block =
     CheckBoxBlock |
     RadioButtonBlock |
     NumberBlock |
-    UserBlock | // TODO
-    UserMultipleBlock | // TODO
+    //UserBlock | // TODO
+    //UserMultipleBlock | // TODO
     LabelBlock |
     FileBlock;
 

@@ -29,12 +29,14 @@ export const FieldsGroup = ({ className }: { className: string }) => {
 	return (
 		<div className={cn(cls.form, className)}>
 			{/* <ScrollToError /> */}
-			<div className={cls.buttonContainer}>
-				<AddButtonIcon
-					className={cn(cls.add, `add_${order.length ? 'outer' : 'inner'}`)}
-					onClick={() => onAddButtonClick(-1)}
-				/>
-			</div>
+			{!order.length &&
+				<div className={cls.buttonContainer}>
+					<AddButtonIcon
+						className={cn(cls.add, `add_${order.length ? 'outer' : 'inner'}`)}
+						onClick={() => onAddButtonClick(-1)}
+					/>
+				</div>
+			}
 			{order.map(([keyOfBlock, type], index) => (
 				<RenderElement
 					key={keyOfBlock}
