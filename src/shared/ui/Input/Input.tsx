@@ -28,14 +28,14 @@ export const Input = forwardRef(({
 	};
 
 	return (
-		<div>
+		<div className={className}>
 			{label && !hidden &&
 				<label htmlFor={`${name}-input`} className={cls.label}>{label}</label>
 			}
 			<input
 				{ ...otherProps }
 				ref={ref}
-				className={cn(cls.input, className)}
+				className={cn(cls.input)}
 				id={`${name}-input`}
 				name={name}
 				type={type}

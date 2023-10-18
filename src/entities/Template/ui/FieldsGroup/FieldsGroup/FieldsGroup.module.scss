@@ -1,13 +1,9 @@
 .form {
     .block {
         position: relative;
-        
-        padding: 10px;
         min-width: 395px;
-
         display: flex;
         flex-direction: column;
-        gap: 10px;
     }
 
     .block.isEditing {
