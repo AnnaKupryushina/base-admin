@@ -14,8 +14,8 @@ interface TextProps {
     theme?: TextTheme;
 }
 
-export const Text = ({ 
-	className, 
+export const Text = ({
+	className,
 	title,
 	text,
 	theme = TextTheme.Default,

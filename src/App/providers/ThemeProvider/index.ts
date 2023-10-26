@@ -1,4 +1,4 @@
-export { 
-	ThemeProvider, 
+export {
+	ThemeProvider,
 	useTheme,
 } from './ui/ThemeProvider';

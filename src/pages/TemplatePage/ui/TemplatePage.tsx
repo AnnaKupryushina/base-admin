@@ -23,7 +23,7 @@ interface TemplatePageProps {
 export const TemplatePage = ({ className }: TemplatePageProps) => {
 	return (
 		<div className={cn(cls.template, className)}>
-			<ContentHeader 
+			<ContentHeader
 				title='Шаблон'
 				buttonText='Сохранить шаблон'
 			/>

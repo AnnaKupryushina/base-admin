@@ -40,8 +40,8 @@ export const SideBar = ({ className }: SidebarProps) => {
 			<Logo collapsed={collapsed} className={cls.logoContainer} />
 			<div className={cls.menu}>
 				{items.map(item => (
-					<AppLink 
-						key={item.title} 
+					<AppLink
+						key={item.title}
 						to={item.route}
 						className={cls.item}
 					>
@@ -50,7 +50,7 @@ export const SideBar = ({ className }: SidebarProps) => {
 					</AppLink>
 				))}
 			</div>
-			<Button 
+			<Button
 				onClick={onToggle}
 				className={cls.collapsedBtn}
 				size={ButtonSize.M}

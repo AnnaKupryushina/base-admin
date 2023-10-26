@@ -1,9 +1,9 @@
-import { 
-	useState, 
-	useRef, 
-	PropsWithChildren, 
-	MouseEvent, 
-	useEffect, 
+import {
+	useState,
+	useRef,
+	PropsWithChildren,
+	MouseEvent,
+	useEffect,
 	useCallback,
 } from 'react';
 import cn from 'classnames';
@@ -21,8 +21,8 @@ interface ModalProps {
 	lazy?: boolean;
 }
 
-export const Modal = ({ 
-	className, 
+export const Modal = ({
+	className,
 	isOpen,
 	onClose,
 	lazy = true,
@@ -42,7 +42,7 @@ export const Modal = ({
 			setIsClosing(true);
 			timerRef.current = setTimeout(() => onClose(), ANIMATION_DELAY);
 			setIsClosing(false);
-		}		
+		}
 	}, [onClose]);
 
 	useEffect(() => {
@@ -74,12 +74,12 @@ export const Modal = ({
 
 	return (
 		<Portal>
-			<div className={cn(cls.modal, className, { [cls.opened]: isOpen, [cls.isClosing]: isClosing })}>
-				<div 
-					className={cls.overlay} 	
+			<div className={cn(cls.modal, { [cls.opened]: isOpen, [cls.isClosing]: isClosing })}>
+				<div
+					className={cls.overlay}
 					onClick={onCloseHandler}
 				>
-					<div className={cls.content} onClick={onContentClick}>
+					<div className={cn(cls.content, className)} onClick={onContentClick}>
 						{children}
 					</div>
 				</div>

@@ -26,7 +26,7 @@ export enum BlockName {
     DateTime = 'дата время',
     Date = 'дата',
     CheckBox = 'чекбокс',
-    RadioButton = 'радио кнопка',
+    RadioButton = 'группа радио кнопок',
     Number = 'число',
     User = 'пользователь',
     UserMultiple = 'маршрут из пользователей',
@@ -56,7 +56,8 @@ export interface TextEditorBlock extends BlockBase {
 
 export interface SelectBlock extends BlockBase {
     type: BlockType.Select;
-    value: { id: string, value: string }[];
+    options: string;
+    value: string;
 }
 
 export interface DateTimeBlock extends BlockBase {
@@ -71,11 +72,12 @@ export interface DateBlock extends BlockBase {
 
 export interface CheckBoxBlock extends BlockBase {
     type: BlockType.CheckBox;
-    value: { id: string, label: string }[];
+    value: string;
 }
 
 export interface RadioButtonBlock extends BlockBase {
     type: BlockType.RadioButton;
+    options: string;
     value: string;
 }
 
@@ -91,7 +93,7 @@ export interface UserBlock extends BlockBase {
 
 export interface UserMultipleBlock extends BlockBase {
     type: BlockType.UserMultiple;
-    value: string[];
+    value: string;
 }
 
 export interface LabelBlock extends BlockBase {
@@ -104,29 +106,24 @@ export interface FileBlock extends BlockBase {
     value: string;
 }
 
-export type Block = 
-    InputBlock | 
-    TextEditorBlock | 
-    SelectBlock | 
-    DateTimeBlock | 
-    DateBlock | 
-    CheckBoxBlock |   
-    RadioButtonBlock | 
-    NumberBlock | 
-    UserBlock |
-    UserMultipleBlock | 
-    LabelBlock | 
+export type Block =
+    InputBlock |
+    TextEditorBlock |
+    SelectBlock |
+    DateTimeBlock |
+    DateBlock |
+    CheckBoxBlock |
+    RadioButtonBlock |
+    NumberBlock |
+    UserBlock | // TODO
+    UserMultipleBlock | // TODO
+    LabelBlock |
     FileBlock;
-
-export enum TemplateType {
-
-}
 
 export interface Template {
     id: string;
     title: string;
     createdAt: Dayjs;
-    type: TemplateType;
     order: string[];
     blocks: Record<string, Block>;
 }

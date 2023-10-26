@@ -1,6 +1,6 @@
 import cn from 'classnames';
 
-import { Button, ButtonTheme } from '../../Button/Button';
+import { Button, ButtonVariant } from '../../Button/Button';
 
 import cls from './ContentHeader.module.scss';
 
@@ -16,8 +16,8 @@ interface ContentHeaderProps {
 	className?: string;
 }
 
-export const ContentHeader = ({ 
-	className, 
+export const ContentHeader = ({
+	className,
 	title,
 	hasButton = true,
 	buttonText,
@@ -25,13 +25,13 @@ export const ContentHeader = ({
 }: ContentHeaderProps) => {
 	return (
 		<div className={cn(cls.contentHeader, className, cls[theme])}>
-			{title && 
+			{title &&
 				<div className={cls.title}>{title}</div>
 			}
 			{hasButton &&
-				<Button  
-					className={cls.loginBtn} 
-					theme={ButtonTheme.Contained}
+				<Button
+					className={cls.loginBtn}
+					variant={ButtonVariant.Contained}
 					onClick={() => { }}
 				>
 					{buttonText}

@@ -1,7 +1,7 @@
-import { TemplateType } from './Template';
+import { Template } from './Template';
 
 export interface TemplateSchema {
     isLoading: boolean;
     error?: string;
-    data: TemplateType;
+    data: Template;
 }

@@ -5,13 +5,13 @@ import { ThemeSwitcher } from 'widgets/Container/SideBar/ThemeSwither';
 
 import cls from './Settings.module.scss';
 interface SettingsPageProps {
-	className: string;	
+	className: string;
 }
 
 export const SettingsPage = ({ className }: SettingsPageProps) => {
 	return (
 		<div className={cn(cls.settings, className)}>
-			<ContentHeader 
+			<ContentHeader
 				title='Настройки'
 				buttonText='Редактировать'
 			/>

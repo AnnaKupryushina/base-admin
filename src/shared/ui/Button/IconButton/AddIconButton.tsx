@@ -1,6 +1,6 @@
 import cn from 'classnames';
 
-import { Button, ButtonProps, ButtonShape, ButtonSize } from 'shared/ui/Button/Button';
+import { Button, ButtonProps, ButtonShape, ButtonSize, ButtonVariant } from 'shared/ui/Button/Button';
 import Add from 'shared/assets/icons/add.svg';
 
 import cls from './IconButton.module.scss';
@@ -21,8 +21,9 @@ export const AddButtonIcon = ({
 			className={cn(cls.add, className)}
 			onClick={onClick}
 			aria-label='add'
-			size={ButtonSize.S}
+			size={ButtonSize.XS}
 			shape={ButtonShape.Circle}
+			variant={ButtonVariant.Outlined}
 		>
 			<Add />
 		</Button>

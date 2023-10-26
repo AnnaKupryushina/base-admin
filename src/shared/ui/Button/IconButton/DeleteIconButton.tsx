@@ -1,7 +1,7 @@
 import { memo } from 'react';
 import cn from 'classnames';
 
-import { ButtonProps, ButtonSize, Button, ButtonShape } from 'shared/ui/Button/Button';
+import { ButtonProps, ButtonSize, Button, ButtonShape, ButtonVariant } from 'shared/ui/Button/Button';
 import Trash from 'shared/assets/icons/delete.svg';
 
 import cls from './IconButton.module.scss';
@@ -22,8 +22,9 @@ export const DeleteButtonIcon = memo(({
 			className={cn(cls.delete, className)}
 			onClick={onClick}
 			aria-label='delete'
-			size={ButtonSize.S}
+			size={ButtonSize.XS}
 			shape={ButtonShape.Circle}
+			variant={ButtonVariant.Outlined}
 		>
 			<Trash />
 		</Button>

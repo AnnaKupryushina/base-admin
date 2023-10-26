@@ -1,7 +1,6 @@
 import { createSlice } from '@reduxjs/toolkit';
 
 import { TemplateSchema } from '../types/TemplateSchema';
-//import { loginByUsername } from '../services/loginByUsername/loginByUsername';
 
 const initialState: TemplateSchema = {
 	isLoading: false,

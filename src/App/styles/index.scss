@@ -15,3 +15,20 @@ body {
     background: var(--light-color);
     color: var(--middle-color);
 }
+
+::-webkit-scrollbar {
+    width: 5px;
+}
+  
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+  
+::-webkit-scrollbar-thumb {
+    background: rgba(var(--dark-color-transparent), .5);
+    border-radius: 3px;
+}
+  
+::-webkit-scrollbar-thumb:hover {
+    background: var(--dark-color);
+}

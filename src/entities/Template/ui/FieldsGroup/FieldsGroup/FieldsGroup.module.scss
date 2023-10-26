@@ -4,6 +4,13 @@
         margin: 24px 0;
         padding: 10px;
         border-radius: 8px;
+        border: 1px solid rgba(var(--dark-color-transparent), .2);
+        background-color: var(--middle-light-color);
+        min-width: 300px;
+
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
     }
 
     .buttonContainer {
@@ -11,4 +18,34 @@
         display: flex;
         justify-content: center;
     }
+}
+
+.edit {
+    position: absolute;
+    top: -3px;
+    right: -4px;
+}
+
+.delete {
+    position: absolute;
+}
+
+.add {
+    z-index: 1;
+    
+    &_inner {
+        display: flex !important;
+        margin: 5px auto !important;
+    }
+
+    &_outer {
+        position: absolute !important;
+        left: -17px;
+        z-index: 1;
+        bottom: -30px;
+    }
+}
+
+.isEditing {
+    background-color: rgba(var(--accent-color-transparent), 0.2) !important;
 }

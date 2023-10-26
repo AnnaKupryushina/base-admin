@@ -1,0 +1,14 @@
+.label {
+    display: block;
+}
+
+.textEditor {
+    background-color: var(--light-color);
+}
+
+.hidden {
+    position: absolute;
+    opacity: 0;
+    height: 0;
+    z-index: -10;
+}

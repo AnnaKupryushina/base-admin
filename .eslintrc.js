@@ -48,6 +48,7 @@ module.exports = {
 			'error',
 			'always'
 		],
+		'no-trailing-spaces': 'error',
 		'react/react-in-jsx-scope': 'off',
 		'react/jsx-uses-react': 'off',
 		'react/display-name': 'off',
