@@ -1,0 +1,44 @@
+.tableContainer {
+    width: 100%;
+    margin-top: 20px;
+    overflow-x: auto;
+    float: left;
+  }
+
+  .businessProcessTable {
+    min-width: 100%;
+    font-size: 16px;
+    margin: 0;
+    padding: 0;
+  }
+  
+  
+  .headerRow {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr); 
+    gap: 5px;
+    border: 1px solid #e0e0e0;
+    background-color: #f1f1f1;
+    font-weight: bold;
+    padding: 10px;
+  }
+  
+  .dataRow {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 5px;
+    border: 1px solid #e0e0e0;
+    padding: 10px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  
+  .dataRow:nth-child(odd) {
+    background-color: #f9f9f9;
+  }
+  
+  .dataRow:nth-child(even) {
+    background-color: #fff;
+  }
+  

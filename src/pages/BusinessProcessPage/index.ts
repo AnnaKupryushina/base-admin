@@ -1,1 +1,1 @@
-export { BusinessProcessPage as default } from './ui/BusinessProcessPage';
+export { BusinessProcessPage as default } from './BusinessProcessPage/BusinessProcessPage';
