@@ -1,41 +1,58 @@
 .tableContainer {
-    width: 100%;
-    margin-top: 20px;
-  }
-  
-  .businessProcessTable {
-    min-width: 100%;
-    font-size: 16px;
-    margin: 0;
-    padding: 0;
-  }
-  
-  .headerRow {
-    display: grid;
-    grid-template-columns: repeat(12, 1fr);
-    gap: 5px;
-    border: 1px solid #e0e0e0;
-    background-color: #f1f1f1;
-    font-weight: bold;
-    padding: 10px;
-  }
-  
-  .dataRow {
-    display: grid;
-    grid-template-columns: repeat(12, 1fr);
-    gap: 5px;
-    border: 1px solid #e0e0e0;
-    padding: 10px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  
-  .dataRow:nth-child(odd) {
-    background-color: #f9f9f9;
-  }
-  
-  .dataRow:nth-child(even) {
-    background-color: #fff;
-  }
-  
+  width: 100%;
+  overflow-x: auto;
+}
+
+.scrollTableContainer {
+  max-width: 100%;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid #ddd;
+  table-layout: fixed;
+}
+
+th {
+  background-color: #f2f2f2;
+  padding: 10px;
+  text-align: left;
+  border: 1px solid #ddd;
+}
+
+th:hover {
+  background-color: #ddd;
+}
+
+td {
+  padding: 10px;
+  border: 1px solid #ddd;
+}
+
+tr:nth-child(odd) {
+  background-color: #f2f2f2;
+}
+
+td:hover {
+  background-color: #ddd;
+}
+
+th[aria-sort='ascending'] {
+  background-color: #4CAF50;
+  color: white;
+}
+
+th[aria-sort='descending'] {
+  background-color: #f44336;
+  color: white;
+}
+
+th > span {
+  margin-left: 5px;
+}
+
+.scrollContainer {
+  overflow-x: auto;
+  max-width: 100%;
+}
