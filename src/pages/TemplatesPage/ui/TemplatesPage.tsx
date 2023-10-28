@@ -1,5 +1,6 @@
-//import cn from 'classnames';
+import { useNavigate } from 'react-router-dom';
 
+import { Route } from 'shared/configs/routes';
 import { ContentHeader, Content, Container } from 'shared/ui/Content';
 
 //import cls from './Templates.module.scss';
@@ -15,12 +16,14 @@ interface TemplatesPageProps {
 }
 
 export const TemplatesPage = ({ className }: TemplatesPageProps) => {
+	const navigate = useNavigate();
+
 	return (
 		<Container>
 			<ContentHeader
 				title='Шаблоны'
 				buttonText='Добавить шаблон'
-				onClick={() => {  }}
+				onClick={() => navigate(`/${Route.Templates}/0`)}
 			/>
 			<Content>
 				<div>

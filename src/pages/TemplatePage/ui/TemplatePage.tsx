@@ -1,7 +1,9 @@
+import { useNavigate } from 'react-router-dom';
 import { useForm, UseFormProps } from 'react-hook-form';
 //import { yupResolver } from '@hookform/resolvers/yup';
 
 import { ContentHeader, Content, Container } from 'shared/ui/Content';
+import { Route } from 'shared/configs/routes';
 import { Template } from 'entities/Template';
 
 //import { validationSchema } from './FieldsGroup/validationSchema';
@@ -19,9 +21,11 @@ interface TemplatePageProps {
 }
 
 export const TemplatePage = ({ className }: TemplatePageProps) => {
+	const navigate = useNavigate();
 
 	const onSubmit = (data: object) => {
 		console.log(data);
+		navigate(`/${Route.Templates}`);
 	};
 
 	const methods = useForm({
@@ -39,7 +43,7 @@ export const TemplatePage = ({ className }: TemplatePageProps) => {
 				onClick={handleSubmit(onSubmit)}
 			/>
 			<Content>
-				<Template methods={methods}/>
+				<Template methods={methods} />
 			</Content>
 		</Container>
 	);
