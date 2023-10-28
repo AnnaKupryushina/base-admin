@@ -32,6 +32,7 @@ interface SidebarProps {
 
 export const SideBar = ({ className }: SidebarProps) => {
 	const [collapsed, setCollapsed] = useState(false);
+	const [activeLink, setActiveLink] = useState(0);
 
 	const onToggle = () => setCollapsed(prev => !prev);
 
@@ -39,11 +40,13 @@ export const SideBar = ({ className }: SidebarProps) => {
 		<div className={cn(cls.sidebar, className, { [cls.collapsed]: collapsed })}>
 			<Logo collapsed={collapsed} className={cls.logoContainer} />
 			<div className={cls.menu}>
-				{items.map(item => (
+				{items.map((item, index) => (
 					<AppLink
 						key={item.title}
 						to={item.route}
 						className={cls.item}
+						onClick={() => setActiveLink(index)}
+						isActive={activeLink === index}
 					>
 						<item.icon className={cls.icon} />
 						<span className={cls.link}>{item.title}</span>
