@@ -52,7 +52,7 @@ export const Select = forwardRef(({
 	};
 
 	return (
-		<div>
+		<div className={className}>
 			{label && !hidden &&
 				<label htmlFor={name} className={cls.label}>{label}</label>
 			}
@@ -61,12 +61,12 @@ export const Select = forwardRef(({
 				name={name}
 				id={name}
 				onChange={onChangeHandler}
-				className={cn(cls.select, className, cls[theme], cls[size], { [cls.disabled]: disabled })}
+				className={cn(cls.select, cls[theme], cls[size], { [cls.disabled]: disabled })}
 				value={value ?? defaultValue}
 				hidden={hidden}
 				{ ...otherProps }
 			>
-				{options.map(option => <option key={option.value} value={option.value}>{option.value}</option>)}
+				{options.map(option => <option key={option.value} value={option.value}>{option.label}</option>)}
 			</select>
 			{error && <div>{error}</div>}
 		</div>

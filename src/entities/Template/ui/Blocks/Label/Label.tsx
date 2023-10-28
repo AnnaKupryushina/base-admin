@@ -1,10 +1,11 @@
 import { useContext, useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 
-import { FormSelect, FormMultiInput, BlockPath } from 'shared/ui/Form';
+import { FormSelect, FormMultiInput, BlockPath, FormMultiSelect } from 'shared/ui/Form';
 
 import { ChangeBlockTypeSelect } from '../../ChangeBlockTypeSelect/ChangeBlockTypeSelect';
 import { BlockType } from '../../../model/types/Template';
+import { Labels } from '../../../model/types/Labels';
 import { EditingContext } from '../../FieldsGroup/context';
 
 interface LabelProps {
@@ -22,31 +23,31 @@ export const Label = ({
 	useEffect(() => {
 		register(`${name}.${BlockPath.Label}`, { [name]: { label: 'Label' } });
 		setValue(`${name}.${BlockPath.Label}`, 'Label');
-
-		console.log(getValues());
 	}, [name, register, getValues, setValue]);
 
 	return (
 		<>
-			<FormSelect //TODO multiselect
+			<FormMultiSelect
 				{ ...restProps }
 				name={`${name}.${BlockPath.Value}`}
-				key={`${name}.${BlockPath.Value}`}
+				label={Labels.ChooseLabels}
+				initialOptions={[]}
+				isMulti={true}
 				hidden={isEditing}
-				label='Choose Labels'
 			/>
+
 			<ChangeBlockTypeSelect
 				name={name}
 				defaultValue={BlockType.Label}
 				hidden={!isEditing}
 			/>
-			<FormMultiInput //TODO multiselect
+			<FormMultiSelect
 				{ ...restProps }
 				name={`${name}.${BlockPath.Options}`}
-				key={`${name}.${BlockPath.Options}`}
-				multiple
+				label={Labels.ChooseLabels}
+				initialOptions={[]}
+				isMulti={true}
 				hidden={!isEditing}
-				label='Choose Labels'
 			/>
 		</>
 	);

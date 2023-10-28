@@ -1,8 +1,8 @@
 import { useState, useCallback, Dispatch, SetStateAction } from 'react';
 
-import { Button, ButtonVariant } from 'shared/ui/Button/Button';
 import { Modal } from 'shared/ui/Modal/Modal';
 import { Select } from 'shared/ui/Select/Select';
+import { Button, ButtonVariant } from 'shared/ui/Button/Button';
 import { insertElement } from 'shared/lib/helpers/array/insertElement';
 
 import { blockTypesOptions } from '../constants';
@@ -11,7 +11,7 @@ import cls from './ChooseElementTypeModal.module.scss';
 
 export interface SelectItem {
 	value: string;
-	displayName: string;
+	label: string;
 }
 
 interface ChooseElementTypeProps {

@@ -1,11 +1,13 @@
 import { useContext } from 'react';
 
 import { InputProps as InputPropsShared } from 'shared/ui/Input/Input';
-import { FormInput, BlockPath} from 'shared/ui/Form';
+import { FormInput, BlockPath, FormMultiSelect} from 'shared/ui/Form';
 
-import { BlockType } from '../../../model/types/Template';
+
 import { ChangeBlockTypeSelect } from '../../ChangeBlockTypeSelect/ChangeBlockTypeSelect';
 import { EditingContext } from '../../FieldsGroup/context';
+import { BlockType } from '../../../model/types/Template';
+import { Labels } from '../../../model/types/Labels';
 
 const getBlockType: Record<string, BlockType> = {
 	text: BlockType.Input,
@@ -32,7 +34,6 @@ export const Input = ({
 			<FormInput
 				{ ...restProps }
 				name={`${name}.${BlockPath.Value}`}
-				key={`${name}.${BlockPath.Value}`}
 				type={type}
 				hidden={isEditing}
 			/>
@@ -41,10 +42,10 @@ export const Input = ({
 				defaultValue={getBlockType[type]}
 				hidden={!isEditing}
 			/>
-			<FormInput
-				label='Placeholder'
+			<FormMultiSelect
+				label={Labels.Label}
 				name={`${name}.${BlockPath.Label}`}
-				key={`${name}.${BlockPath.Label}`}
+				initialOptions={[]}
 				hidden={!isEditing}
 			/>
 		</>

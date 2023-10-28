@@ -14,7 +14,7 @@ export const ChangeBlockTypeSelect = ({ name, defaultValue, hidden }: { name: st
 	const path = `${name}.${BlockPath.Type}`;
 
 	const onChange = (value: string) => {
-		setOrder((order: [string, string][]) => order.map(([key, type], i: number) =>  [key, i === index ? value: type]));
+		setOrder((order: [string, string][]) => order.map(([key, type], i: number) => [key, i === index ? value: type]));
 	};
 
 	useEffect(() => {
@@ -24,12 +24,11 @@ export const ChangeBlockTypeSelect = ({ name, defaultValue, hidden }: { name: st
 	return (
 		<FormSelect
 			name={path}
-			key={path}
-			options={blockTypesOptions}
-			label={'Тип блока'}
+			label='Тип блока'
 			defaultValue={defaultValue}
-			hidden={hidden}
+			options={blockTypesOptions}
 			onChange={onChange}
+			hidden={hidden}
 		/>
 	);
 };

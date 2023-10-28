@@ -3,10 +3,8 @@ import { Controller, useFormContext } from 'react-hook-form';
 import ReactQuill from 'react-quill';
 import cn from 'classnames';
 
-import { getSubstrBeforeDot } from 'shared/lib/helpers/string/getSubstrBeforeDot';
-
 import { TextEditor, TextEditorProps } from '../../TextEditor/TextEditor';
-import { BlockPath } from '../types';
+import { getLabel } from '../utils';
 
 import cls from '../Form.module.scss';
 
@@ -33,7 +31,7 @@ ref: RefObject<ReactQuill>): JSX.Element => {
 					{...register(name)}
 					{...field}
 					ref={ref}
-					label={label ?? getValues(`${getSubstrBeforeDot(name)}.${BlockPath.Label}`)}
+					label={label ?? getLabel(getValues, name)}
 					error={error?.message}
 					className={cn({ [cls.indents]: !rest.hidden })}
 				/>

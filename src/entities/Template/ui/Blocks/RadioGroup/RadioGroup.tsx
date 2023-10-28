@@ -1,10 +1,11 @@
 import { useContext } from 'react';
 
-import { FormRadioGroup, FormInput, BlockPath } from 'shared/ui/Form';
+import { FormRadioGroup, BlockPath, FormMultiSelect } from 'shared/ui/Form';
 
 import { ChangeBlockTypeSelect } from '../../ChangeBlockTypeSelect/ChangeBlockTypeSelect';
 import { BlockType } from '../../../model/types/Template';
 import { EditingContext } from '../../FieldsGroup/context';
+import { Labels } from '../../../model/types/Labels';
 
 interface RadioGroupProps {
 	name: string;
@@ -21,7 +22,6 @@ export const RadioGroup = ({
 			<FormRadioGroup
 				{ ...restProps }
 				name={`${name}.${BlockPath.Value}`}
-				key={`${name}.${BlockPath.Value}`}
 				hidden={isEditing}
 			/>
 			<ChangeBlockTypeSelect
@@ -29,16 +29,17 @@ export const RadioGroup = ({
 				defaultValue={BlockType.RadioButton}
 				hidden={!isEditing}
 			/>
-			<FormInput
-				label='Placeholder'
+			<FormMultiSelect
+				label={Labels.Options}
 				name={`${name}.${BlockPath.Label}`}
-				key={`${name}.${BlockPath.Label}`}
+				initialOptions={[]}
 				hidden={!isEditing}
 			/>
-			<FormInput
-				label='Options'
+			<FormMultiSelect
+				label={Labels.Options}
 				name={`${name}.${BlockPath.Options}`}
-				key={`${name}.${BlockPath.Options}`}
+				initialOptions={[]}
+				isMulti={true}
 				hidden={!isEditing}
 			/>
 		</>

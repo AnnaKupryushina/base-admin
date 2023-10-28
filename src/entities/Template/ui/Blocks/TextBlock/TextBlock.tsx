@@ -5,6 +5,7 @@ import { FormInput, FormTextEditor, BlockPath } from 'shared/ui/Form';
 import { ChangeBlockTypeSelect } from '../../ChangeBlockTypeSelect/ChangeBlockTypeSelect';
 import { BlockType } from '../../../model/types/Template';
 import { EditingContext } from '../../FieldsGroup';
+import { Labels } from '../../../model/types/Labels';
 
 interface TextBlockProps {
 	name: string;
@@ -21,7 +22,6 @@ export const TextBlock = ({
 			<FormTextEditor
 				{ ...restProps }
 				name={`${name}.${BlockPath.Value}`}
-				key={`${name}.${BlockPath.Value}`}
 				hidden={isEditing}
 			/>
 			<ChangeBlockTypeSelect
@@ -30,9 +30,8 @@ export const TextBlock = ({
 				hidden={!isEditing}
 			/>
 			<FormInput
-				label='Placeholder'
+				label={Labels.Label}
 				name={`${name}.${BlockPath.Label}`}
-				key={`${name}.${BlockPath.Label}`}
 				hidden={!isEditing}
 			/>
 		</>

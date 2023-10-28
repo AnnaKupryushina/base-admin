@@ -5,7 +5,7 @@ import { FormCheckBox, FormInput, BlockPath } from 'shared/ui/Form';
 import { ChangeBlockTypeSelect } from '../../ChangeBlockTypeSelect/ChangeBlockTypeSelect';
 import { BlockType } from '../../../model/types/Template';
 import { EditingContext } from '../../FieldsGroup/context';
-
+import { Labels } from '../../../model/types/Labels';
 
 interface CheckBoxProps {
 	name: string;
@@ -22,7 +22,6 @@ export const CheckBox = ({
 			<FormCheckBox
 				{ ...restProps }
 				name={`${name}.${BlockPath.Value}`}
-				key={`${name}.${BlockPath.Value}`}
 				hidden={isEditing}
 			/>
 			<ChangeBlockTypeSelect
@@ -31,9 +30,8 @@ export const CheckBox = ({
 				hidden={!isEditing}
 			/>
 			<FormInput
-				label='Placeholder'
+				label={Labels.Label}
 				name={`${name}.${BlockPath.Label}`}
-				key={`${name}.${BlockPath.Label}`}
 				hidden={!isEditing}
 			/>
 		</>

@@ -1,25 +1,26 @@
 import { forwardRef, RefObject } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
 import cn from 'classnames';
+import Select from 'react-select/dist/declarations/src/Select';
 
-import { getSubstrBeforeDot } from 'shared/lib/helpers/string/getSubstrBeforeDot';
-
-import { Input, InputProps } from '../../Input/Input';
-import { BlockPath } from '../types';
+import { CreatableSelect, CreatableSelectProps } from 'shared/ui/Select/CreatableSelect/CreatableSelect';
+import { getLabel } from '../utils';
 
 import cls from '../Form.module.scss';
 
-export interface FormInputProps extends InputProps {
+export interface FormInputProps extends CreatableSelectProps {
 	name: string;
 	label?: string;
+	hidden: boolean;
 }
 
 const FormMultiInputBase = ({
 	name,
 	label,
+	hidden,
 	...rest
 }: FormInputProps,
-ref: RefObject<HTMLInputElement>): JSX.Element => {
+ref: RefObject<Select>): JSX.Element => {
 	const { control, register, getValues } = useFormContext();
 
 	return (
@@ -27,14 +28,15 @@ ref: RefObject<HTMLInputElement>): JSX.Element => {
 			name={name}
 			control={control}
 			render={({ field, fieldState: { error } }) => (
-				<Input
+				<CreatableSelect
 					{...rest}
 					{...register(name)}
 					{...field}
 					ref={ref}
-					label={label ?? getValues(`${getSubstrBeforeDot(name)}.${BlockPath.Label}`)}
-					error={error?.message}
-					className={cn({ [cls.indents]: !rest.hidden })}
+					label={label ?? getLabel(getValues, name)}
+					//error={error?.message}
+					className={cn({ [cls.indents]: !hidden })}
+					hidden={hidden}
 				/>
 			)}
 		/>

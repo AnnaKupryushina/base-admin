@@ -3,11 +3,11 @@ import { Controller, useFormContext } from 'react-hook-form';
 import cn from 'classnames';
 
 import { getSubstrBeforeDot } from 'shared/lib/helpers/string/getSubstrBeforeDot';
-import { convertStringToArray } from 'shared/lib/helpers/string/convertStringToArray';
 import { SelectItem } from 'entities/Template/ui/FieldsGroup/ChooseElementModal/ChooseElementTypeModal';
 
 import { Select, SelectProps } from '../../Select/Select';
 import { BlockPath } from '../types';
+import { getLabel } from '../utils';
 
 import cls from '../Form.module.scss';
 
@@ -41,8 +41,8 @@ ref: RefObject<HTMLSelectElement>): JSX.Element => {
 						onChange?.(value);
 					}}
 					ref={ref}
-					label={label ?? getValues(`${getSubstrBeforeDot(name)}.${BlockPath.Label}`)}
-					options={options ?? convertStringToArray(getValues(`${getSubstrBeforeDot(name)}.${BlockPath.Options}`))}
+					label={label ?? getLabel(getValues, name)}
+					options={options ?? getValues(`${getSubstrBeforeDot(name)}.${BlockPath.Options}`)}
 					error={error?.message}
 					className={cn({ [cls.indents]: !rest.hidden })}
 				/>
