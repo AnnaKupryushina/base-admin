@@ -36,6 +36,7 @@ export const Input = ({
 				name={`${name}.${BlockPath.Value}`}
 				type={type}
 				hidden={status === Status.Editing}
+				readOnly={status === Status.Preview}
 			/>
 			<ChangeBlockTypeSelect
 				name={name}

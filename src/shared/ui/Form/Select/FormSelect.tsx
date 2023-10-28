@@ -27,6 +27,8 @@ const FormSelectBase = ({
 ref: RefObject<HTMLSelectElement>): JSX.Element => {
 	const { control, register, getValues } = useFormContext();
 
+	//console.log(rest);
+
 	return (
 		<Controller
 			name={name}
@@ -40,6 +42,7 @@ ref: RefObject<HTMLSelectElement>): JSX.Element => {
 						field.onChange(value);
 						onChange?.(value);
 					}}
+					disabled={field.disabled || rest.disabled}
 					ref={ref}
 					label={label ?? getLabel(getValues, name)}
 					options={options ?? getValues(`${getSubstrBeforeDot(name)}.${BlockPath.Options}`)}

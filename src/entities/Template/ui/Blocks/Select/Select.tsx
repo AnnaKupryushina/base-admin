@@ -24,6 +24,7 @@ export const Select = ({
 				{ ...restProps }
 				name={`${name}.${BlockPath.Value}`}
 				hidden={status === Status.Editing}
+				disabled={status === Status.Preview}
 			/>
 			<ChangeBlockTypeSelect
 				name={name}

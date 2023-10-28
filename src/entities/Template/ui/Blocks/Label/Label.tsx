@@ -35,8 +35,8 @@ export const Label = ({
 				initialOptions={[]}
 				isMulti={true}
 				hidden={status === Status.Editing}
+				isDisabled={status === Status.Preview}
 			/>
-
 			<ChangeBlockTypeSelect
 				name={name}
 				defaultValue={BlockType.Label}

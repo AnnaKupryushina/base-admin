@@ -24,6 +24,7 @@ export const TextBlock = ({
 				{ ...restProps }
 				name={`${name}.${BlockPath.Value}`}
 				hidden={status === Status.Editing}
+				readOnly={status === Status.Preview}
 			/>
 			<ChangeBlockTypeSelect
 				name={name}

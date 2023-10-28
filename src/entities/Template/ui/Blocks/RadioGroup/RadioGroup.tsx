@@ -24,6 +24,7 @@ export const RadioGroup = ({
 				{ ...restProps }
 				name={`${name}.${BlockPath.Value}`}
 				hidden={status === Status.Editing}
+				disabled={status === Status.Preview}
 			/>
 			<ChangeBlockTypeSelect
 				name={name}
@@ -31,7 +32,7 @@ export const RadioGroup = ({
 				hidden={status !== Status.Editing}
 			/>
 			<FormMultiSelect
-				label={Labels.Options}
+				label={Labels.Label}
 				name={`${name}.${BlockPath.Label}`}
 				initialOptions={[]}
 				hidden={status !== Status.Editing}

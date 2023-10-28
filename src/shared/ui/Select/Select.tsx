@@ -51,6 +51,8 @@ export const Select = forwardRef(({
 		onChange?.(event.target.value);
 	};
 
+	console.log(otherProps);
+
 	return (
 		<div className={className}>
 			{label && !hidden &&
@@ -63,6 +65,7 @@ export const Select = forwardRef(({
 				onChange={onChangeHandler}
 				className={cn(cls.select, cls[theme], cls[size], { [cls.disabled]: disabled })}
 				value={value ?? defaultValue}
+				disabled={disabled}
 				hidden={hidden}
 				{ ...otherProps }
 			>
