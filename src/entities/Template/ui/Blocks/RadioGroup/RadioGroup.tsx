@@ -6,6 +6,7 @@ import { ChangeBlockTypeSelect } from '../../ChangeBlockTypeSelect/ChangeBlockTy
 import { BlockType } from '../../../model/types/Template';
 import { EditingContext } from '../../FieldsGroup/context';
 import { Labels } from '../../../model/types/Labels';
+import { Status } from '../../../model/types/Status';
 
 interface RadioGroupProps {
 	name: string;
@@ -15,32 +16,32 @@ export const RadioGroup = ({
 	name,
 	...restProps
 }: RadioGroupProps) => {
-	const { isEditing } = useContext(EditingContext);
+	const { status } = useContext(EditingContext);
 
 	return (
 		<>
 			<FormRadioGroup
 				{ ...restProps }
 				name={`${name}.${BlockPath.Value}`}
-				hidden={isEditing}
+				hidden={status === Status.Editing}
 			/>
 			<ChangeBlockTypeSelect
 				name={name}
 				defaultValue={BlockType.RadioButton}
-				hidden={!isEditing}
+				hidden={status !== Status.Editing}
 			/>
 			<FormMultiSelect
 				label={Labels.Options}
 				name={`${name}.${BlockPath.Label}`}
 				initialOptions={[]}
-				hidden={!isEditing}
+				hidden={status !== Status.Editing}
 			/>
 			<FormMultiSelect
 				label={Labels.Options}
 				name={`${name}.${BlockPath.Options}`}
 				initialOptions={[]}
 				isMulti={true}
-				hidden={!isEditing}
+				hidden={status !== Status.Editing}
 			/>
 		</>
 	);

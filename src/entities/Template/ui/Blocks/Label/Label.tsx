@@ -1,12 +1,13 @@
 import { useContext, useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 
-import { FormSelect, FormMultiInput, BlockPath, FormMultiSelect } from 'shared/ui/Form';
+import { BlockPath, FormMultiSelect } from 'shared/ui/Form';
 
 import { ChangeBlockTypeSelect } from '../../ChangeBlockTypeSelect/ChangeBlockTypeSelect';
 import { BlockType } from '../../../model/types/Template';
 import { Labels } from '../../../model/types/Labels';
 import { EditingContext } from '../../FieldsGroup/context';
+import { Status } from '../../../model/types/Status';
 
 interface LabelProps {
 	name: string;
@@ -18,7 +19,7 @@ export const Label = ({
 }: LabelProps) => {
 	const { register, getValues, setValue } = useForm();
 
-	const { isEditing } = useContext(EditingContext);
+	const { status } = useContext(EditingContext);
 
 	useEffect(() => {
 		register(`${name}.${BlockPath.Label}`, { [name]: { label: 'Label' } });
@@ -33,13 +34,13 @@ export const Label = ({
 				label={Labels.ChooseLabels}
 				initialOptions={[]}
 				isMulti={true}
-				hidden={isEditing}
+				hidden={status === Status.Editing}
 			/>
 
 			<ChangeBlockTypeSelect
 				name={name}
 				defaultValue={BlockType.Label}
-				hidden={!isEditing}
+				hidden={status !== Status.Editing}
 			/>
 			<FormMultiSelect
 				{ ...restProps }
@@ -47,7 +48,7 @@ export const Label = ({
 				label={Labels.ChooseLabels}
 				initialOptions={[]}
 				isMulti={true}
-				hidden={!isEditing}
+				hidden={status !== Status.Editing}
 			/>
 		</>
 	);

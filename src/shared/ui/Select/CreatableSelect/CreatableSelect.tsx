@@ -70,7 +70,7 @@ const colourStyles: StylesConfig<SelectItem, true> = {
 	placeholder: (styles: CSSObjectWithLabel) => ({
 		...styles,
 		color: Colors.Grey,
-	})
+	}),
 };
 
 const getOption = (value: string): Option => ({ value, label: value });

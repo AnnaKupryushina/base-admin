@@ -6,7 +6,7 @@ import { ChangeBlockTypeSelect } from '../../ChangeBlockTypeSelect/ChangeBlockTy
 import { BlockType } from '../../../model/types/Template';
 import { EditingContext } from '../../FieldsGroup/context';
 import { Labels } from '../../../model/types/Labels';
-
+import { Status } from '../../../model/types/Status';
 interface CheckBoxProps {
 	name: string;
 }
@@ -15,24 +15,24 @@ export const CheckBox = ({
 	name,
 	...restProps
 }: CheckBoxProps) => {
-	const { isEditing } = useContext(EditingContext);
+	const { status } = useContext(EditingContext);
 
 	return (
 		<>
 			<FormCheckBox
 				{ ...restProps }
 				name={`${name}.${BlockPath.Value}`}
-				hidden={isEditing}
+				hidden={status === Status.Editing}
 			/>
 			<ChangeBlockTypeSelect
 				name={name}
 				defaultValue={BlockType.CheckBox}
-				hidden={!isEditing}
+				hidden={status !== Status.Editing}
 			/>
 			<FormInput
 				label={Labels.Label}
 				name={`${name}.${BlockPath.Label}`}
-				hidden={!isEditing}
+				hidden={status !== Status.Editing}
 			/>
 		</>
 	);

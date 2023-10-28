@@ -14,6 +14,7 @@ import { TextBlock } from '../../Blocks/TextBlock/TextBlock';
 import { Label } from '../../Blocks/Label/Label';
 import { CheckBox } from '../../Blocks/CheckBox/CheckBox';
 import { RadioGroup } from '../../Blocks/RadioGroup/RadioGroup';
+import { Status } from '../../../model/types/Status';
 
 import cls from './FieldsGroup.module.scss';
 
@@ -43,17 +44,17 @@ interface RenderBlockProps {
 }
 
 export const RenderElement = ({ keyOfBlock, type, onAddButtonClick, index, setOrder }: RenderBlockProps) => {
-	const [isEditing, setIsEditing] = useState(true);
+	const [status, setStatus] = useState(Status.Editing);
 
 	const { unregister } = useForm();
 
 	return (
-		<EditingContext.Provider value={{ isEditing, index, setOrder }} key={keyOfBlock}>
-			<div className={cn(cls.block, { [cls.isEditing]: isEditing })}>
+		<EditingContext.Provider value={{ status, index, setOrder }} key={keyOfBlock}>
+			<div className={cn(cls.block, { [cls.isEditing]: status === Status.Editing })}>
 				<AddButtonIcon
 					className={cn(cls.addBefore, 'add_outer')}
 					onClick={() => onAddButtonClick(index - 1)}
-					hidden={!isEditing}
+					hidden={status !== Status.Editing}
 				/>
 				<RenderBlock
 					keyOfBlock={keyOfBlock}
@@ -61,7 +62,7 @@ export const RenderElement = ({ keyOfBlock, type, onAddButtonClick, index, setOr
 				/>
 				<EditButtonIcon
 					className={cls.edit}
-					onClick={() => setIsEditing(item => !item)}
+					onClick={() => setStatus(status => status === Status.Editing ? Status.Preview : Status.Editing)}
 				/>
 				<DeleteButtonIcon
 					className={cls.delete}
@@ -69,12 +70,12 @@ export const RenderElement = ({ keyOfBlock, type, onAddButtonClick, index, setOr
 						unregister(keyOfBlock);
 						setOrder(order => order.filter(([key]) => key !== keyOfBlock));
 					}}
-					hidden={!isEditing}
+					hidden={status !== Status.Editing}
 				/>
 				<AddButtonIcon
 					className={cn(cls.add, 'add_outer')}
 					onClick={() => onAddButtonClick(index)}
-					hidden={!isEditing}
+					hidden={status !== Status.Editing}
 				/>
 			</div>
 		</EditingContext.Provider>
