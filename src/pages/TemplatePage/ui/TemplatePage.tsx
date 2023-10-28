@@ -1,19 +1,18 @@
 //import cn from 'classnames';
+import { useForm, UseFormProps } from 'react-hook-form';
+//import { yupResolver } from '@hookform/resolvers/yup';
 
 import { ContentHeader, Content, Container } from 'shared/ui/Content';
 import { Template } from 'entities/Template';
 
-//import cls from './Template.module.scss';
+//import { validationSchema } from './FieldsGroup/validationSchema';
 
-const template = {
-	id: '1',
-	title: '',
-	order: ['1', '2', '3'],
-	values: {
-		1: { type: '' },
-		2: { type: '' },
-		3: { type: '' },
-	}
+export const FORM_CONFIG: {
+	mode: UseFormProps['mode'];
+	shouldUnregister: UseFormProps['shouldUnregister'];
+} = {
+	mode: 'onBlur',
+	shouldUnregister: true,
 };
 
 interface TemplatePageProps {
@@ -21,14 +20,27 @@ interface TemplatePageProps {
 }
 
 export const TemplatePage = ({ className }: TemplatePageProps) => {
+
+	const onSubmit = (data: object) => {
+		console.log(data);
+	};
+
+	const methods = useForm({
+		...FORM_CONFIG,
+		//resolver: yupResolver(validationSchema),
+	});
+
+	const { reset, handleSubmit } = methods;
+
 	return (
 		<Container>
 			<ContentHeader
 				title='Шаблон'
 				buttonText='Сохранить шаблон'
+				onClick={handleSubmit(onSubmit)}
 			/>
 			<Content>
-				<Template />
+				<Template methods={methods}/>
 			</Content>
 		</Container>
 	);

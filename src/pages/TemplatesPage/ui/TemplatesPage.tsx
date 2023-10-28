@@ -20,6 +20,7 @@ export const TemplatesPage = ({ className }: TemplatesPageProps) => {
 			<ContentHeader
 				title='Шаблоны'
 				buttonText='Добавить шаблон'
+				onClick={() => {  }}
 			/>
 			<Content>
 				<div>

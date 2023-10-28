@@ -14,6 +14,7 @@ interface ContentHeaderProps {
     buttonText?: string;
     theme?: ContentHeaderTheme;
 	className?: string;
+	onClick: () => void;
 }
 
 export const ContentHeader = ({
@@ -21,6 +22,7 @@ export const ContentHeader = ({
 	title,
 	hasButton = true,
 	buttonText,
+	onClick,
 	theme = ContentHeaderTheme.Default,
 }: ContentHeaderProps) => {
 	return (
@@ -32,7 +34,7 @@ export const ContentHeader = ({
 				<Button
 					className={cls.loginBtn}
 					variant={ButtonVariant.Contained}
-					onClick={() => { }}
+					onClick={onClick}
 				>
 					{buttonText}
 				</Button>

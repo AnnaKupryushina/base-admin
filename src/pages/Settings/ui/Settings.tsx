@@ -13,6 +13,7 @@ export const SettingsPage = ({ className }: SettingsPageProps) => {
 			<ContentHeader
 				title='Настройки'
 				buttonText='Редактировать'
+				onClick={() => {  }}
 			/>
 			<Content>
 				<div className={cls.item}>

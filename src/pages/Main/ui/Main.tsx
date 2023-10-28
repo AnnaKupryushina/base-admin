@@ -12,6 +12,7 @@ export const MainPage = ({ className }: MainPageProps) => {
 			<ContentHeader
 				title='Задачи'
 				buttonText='Добавить задачу'
+				onClick={() => {  }}
 			/>
 			<Content>
 

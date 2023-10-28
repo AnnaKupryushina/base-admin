@@ -63,6 +63,7 @@ export const RenderElement = ({ keyOfBlock, type, onAddButtonClick, index, setOr
 				<EditButtonIcon
 					className={cls.edit}
 					onClick={() => setStatus(status => status === Status.Editing ? Status.Preview : Status.Editing)}
+					hidden={status === Status.User}
 				/>
 				<DeleteButtonIcon
 					className={cls.delete}

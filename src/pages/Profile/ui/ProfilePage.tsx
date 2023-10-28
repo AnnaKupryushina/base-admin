@@ -13,6 +13,7 @@ export const TemplatePage = ({ className }: ProfilePageProps) => {
 			<ContentHeader
 				title='Профиль'
 				buttonText='Редактировать'
+				onClick={() => {  }}
 			/>
 			<Content>
 

@@ -48,11 +48,11 @@ export const FieldsGroup = ({ className }: { className: string }) => {
 				/>
 			))}
 			<ChooseElementTypeModal
+				index={index}
 				keyOfBlock={newBlockKey}
+				setOrder={setOrder}
 				isOpen={isOpen}
 				setToggle={toggleIsOpen}
-				index={index}
-				setOrder={setOrder}
 			/>
 		</div>
 	);
