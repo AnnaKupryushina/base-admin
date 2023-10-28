@@ -51,8 +51,6 @@ export const Select = forwardRef(({
 		onChange?.(event.target.value);
 	};
 
-	console.log(otherProps);
-
 	return (
 		<div className={className}>
 			{label && !hidden &&

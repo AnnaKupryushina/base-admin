@@ -27,8 +27,6 @@ const FormSelectBase = ({
 ref: RefObject<HTMLSelectElement>): JSX.Element => {
 	const { control, register, getValues } = useFormContext();
 
-	//console.log(rest);
-
 	return (
 		<Controller
 			name={name}
