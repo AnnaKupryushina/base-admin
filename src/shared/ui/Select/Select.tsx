@@ -1,7 +1,7 @@
 import { SelectHTMLAttributes, ChangeEvent, RefObject, forwardRef } from 'react';
 import cn from 'classnames';
 
-import { SelectItem } from 'entities/Template/ui/FieldsGroup/ChooseElementModal/ChooseElementTypeModal';
+import { SelectItem } from './type';
 
 import cls from './Select.module.scss';
 

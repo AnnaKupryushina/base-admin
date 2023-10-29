@@ -9,11 +9,6 @@ import { blockTypesOptions } from '../constants';
 
 import cls from './ChooseElementTypeModal.module.scss';
 
-export interface SelectItem {
-	value: string;
-	label: string;
-}
-
 interface ChooseElementTypeProps {
     isOpen: boolean;
     keyOfBlock: string;

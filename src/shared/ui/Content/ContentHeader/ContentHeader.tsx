@@ -49,7 +49,7 @@ export const ContentHeader = ({
 	);
 };
 
-const ButtonVsLink = ({ buttonInfo, variant }: { buttonInfo: Button, variant: ButtonVariant }) => {
+const ButtonVsLink = ({ buttonInfo, variant }: { buttonInfo: Button, variant: ButtonVariant }) => { //move to shared
 	return (
 		<>
 			{buttonInfo &&

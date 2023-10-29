@@ -3,7 +3,7 @@ import { Controller, useFormContext } from 'react-hook-form';
 import cn from 'classnames';
 import Select from 'react-select/dist/declarations/src/Select';
 
-import { CreatableSelect, CreatableSelectProps } from 'shared/ui/Select/CreatableSelect/CreatableSelect';
+import { CreatableSelect, CreatableSelectProps } from '../../Select/CreatableSelect/CreatableSelect';
 import { getLabel } from '../utils';
 
 import cls from '../Form.module.scss';

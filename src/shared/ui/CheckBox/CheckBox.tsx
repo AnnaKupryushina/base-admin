@@ -27,7 +27,7 @@ export const CheckBox = forwardRef(({
 	return (
 		<div className={cn(className, { [cls.hidden]: hidden })}>
 			<input
-				type="checkbox"
+				type='checkbox'
 				id={name}
 				name={name}
 				checked={checked}

@@ -3,7 +3,7 @@ import { Controller, useFormContext } from 'react-hook-form';
 import cn from 'classnames';
 
 import { getSubstrBeforeDot } from 'shared/lib/helpers/string/getSubstrBeforeDot';
-import { SelectItem } from 'entities/Template/ui/FieldsGroup/ChooseElementModal/ChooseElementTypeModal';
+import { SelectItem } from 'shared/ui/Select/type';
 
 import { Select, SelectProps } from '../../Select/Select';
 import { BlockPath } from '../types';

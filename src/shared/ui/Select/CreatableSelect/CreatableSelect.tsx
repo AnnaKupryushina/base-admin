@@ -5,7 +5,8 @@ import Select from 'react-select/dist/declarations/src/Select';
 import cn from 'classnames';
 
 import { Colors } from 'shared/const/colors';
-import { SelectItem } from 'entities/Template/ui/FieldsGroup/ChooseElementModal/ChooseElementTypeModal';
+
+import { SelectItem } from '../type';
 
 import cls from '../Select.module.scss';
 

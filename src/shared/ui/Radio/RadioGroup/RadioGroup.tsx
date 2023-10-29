@@ -1,7 +1,7 @@
 import { InputHTMLAttributes, RefObject, forwardRef, useState } from 'react';
 import cn from 'classnames';
 
-import { SelectItem } from 'entities/Template/ui/FieldsGroup/ChooseElementModal/ChooseElementTypeModal';
+import { SelectItem } from 'shared/ui/Select/type';
 
 import { Radio } from '../Radio';
 
