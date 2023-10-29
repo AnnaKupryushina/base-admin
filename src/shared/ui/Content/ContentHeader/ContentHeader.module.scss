@@ -7,10 +7,15 @@
     border-top-left-radius: var(--border-radius-max);
     border-top-right-radius: var(--border-radius-max);
 }
-    
 
 .title {
     font: var(--font-l);
     font-weight: 700;
     color: var(--dark-color);
+}
+
+.buttons {
+    display: flex;
+    gap: 10px;
+    margin-left: auto;
 }

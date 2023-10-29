@@ -1,8 +1,15 @@
+import { Link } from 'react-router-dom';
 import cn from 'classnames';
 
 import { Button, ButtonVariant } from '../../Button/Button';
 
 import cls from './ContentHeader.module.scss';
+
+interface Button {
+	text: string;
+	onClick?: () => void;
+	route?: string;
+}
 
 export enum ContentHeaderTheme {
     Default = 'default',
@@ -10,19 +17,17 @@ export enum ContentHeaderTheme {
 
 interface ContentHeaderProps {
     title: string;
-	hasButton?: boolean;
-    buttonText?: string;
+	primaryButton?: Button;
+	secondaryButton?: Button;
     theme?: ContentHeaderTheme;
 	className?: string;
-	onClick: () => void;
 }
 
 export const ContentHeader = ({
 	className,
 	title,
-	hasButton = true,
-	buttonText,
-	onClick,
+	primaryButton,
+	secondaryButton,
 	theme = ContentHeaderTheme.Default,
 }: ContentHeaderProps) => {
 	return (
@@ -30,15 +35,44 @@ export const ContentHeader = ({
 			{title &&
 				<div className={cls.title}>{title}</div>
 			}
-			{hasButton &&
-				<Button
-					className={cls.loginBtn}
+			<div className={cls.buttons}>
+				<ButtonVsLink
+					buttonInfo={secondaryButton}
+					variant={ButtonVariant.Outlined}
+				/>
+				<ButtonVsLink
+					buttonInfo={primaryButton}
 					variant={ButtonVariant.Contained}
-					onClick={onClick}
-				>
-					{buttonText}
-				</Button>
-			}
+				/>
+			</div>
 		</div>
+	);
+};
+
+const ButtonVsLink = ({ buttonInfo, variant }: { buttonInfo: Button, variant: ButtonVariant }) => {
+	return (
+		<>
+			{buttonInfo &&
+				<>
+					{buttonInfo.onClick &&
+						<Button
+							variant={variant}
+							onClick={buttonInfo.onClick}
+						>
+							{buttonInfo.text}
+						</Button>
+					}
+					{buttonInfo.route &&
+						<Link to={buttonInfo.route}>
+							<Button
+								variant={variant}
+							>
+								{buttonInfo.text}
+							</Button>
+						</Link>
+					}
+				</>
+			}
+		</>
 	);
 };

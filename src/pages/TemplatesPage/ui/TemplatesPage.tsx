@@ -1,5 +1,3 @@
-import { useNavigate } from 'react-router-dom';
-
 import { Route } from 'shared/configs/routes';
 import { ContentHeader, Content, Container } from 'shared/ui/Content';
 
@@ -11,19 +9,21 @@ const templates = [
 	{ id: '3', title: '3', createdAt: '', type: '' },
 ];
 
+const PRIMARY_BUTTON = {
+	text: 'Добавить шаблон',
+	route: '0',
+};
+
 interface TemplatesPageProps {
 	className: string;
 }
 
 export const TemplatesPage = ({ className }: TemplatesPageProps) => {
-	const navigate = useNavigate();
-
 	return (
 		<Container>
 			<ContentHeader
 				title='Шаблоны'
-				buttonText='Добавить шаблон'
-				onClick={() => navigate(`/${Route.Templates}/0`)}
+				primaryButton={PRIMARY_BUTTON}
 			/>
 			<Content>
 				<div>

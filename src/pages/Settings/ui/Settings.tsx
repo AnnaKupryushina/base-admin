@@ -3,6 +3,10 @@ import { ThemeSwitcher } from 'widgets/Container/SideBar/ThemeSwither';
 
 import cls from './Settings.module.scss';
 
+const PRIMARY_BUTTON = {
+	text: 'Редактировать',
+};
+
 interface SettingsPageProps {
 	className: string;
 }
@@ -12,8 +16,7 @@ export const SettingsPage = ({ className }: SettingsPageProps) => {
 		<Container>
 			<ContentHeader
 				title='Настройки'
-				buttonText='Редактировать'
-				onClick={() => {  }}
+				primaryButton={PRIMARY_BUTTON}
 			/>
 			<Content>
 				<div className={cls.item}>

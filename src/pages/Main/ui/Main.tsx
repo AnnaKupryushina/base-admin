@@ -11,8 +11,9 @@ export const MainPage = ({ className }: MainPageProps) => {
 		<Container>
 			<ContentHeader
 				title='Задачи'
-				buttonText='Добавить задачу'
-				onClick={() => {  }}
+				primaryButton={{
+					text: 'Добавить задачу',
+				}}
 			/>
 			<Content>
 

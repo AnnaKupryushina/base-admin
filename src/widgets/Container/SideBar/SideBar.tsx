@@ -14,16 +14,16 @@ import { Logo } from 'shared/ui/Logo/Logo';
 import cls from './SideBare.module.scss';
 
 const items = [
-	{ icon: Home, title: 'Рабочий стол', route: Route.Main },
-	{ icon: EventList, title: 'Шаблоны', route: Route.Templates },
+	{ icon: Home, title: 'Рабочий стол', route: `/${Route.Main}` },
+	{ icon: EventList, title: 'Шаблоны', route: `/${Route.Templates}` },
 	// { icon: TemplateAdd, title: 'Создать шаблон', route: `${Route.Templates}/0` },
 	// { icon: Home, title: 'Финансовое планирование', route: '' },
 	// { icon: Home, title: 'Документы', route: '' },
 	// { icon: Home, title: 'Организационная структура', route: '' },
 	// { icon: Home, title: 'Бизнес процессы', route: '' },
 	// { icon: Home, title: 'Настройки', route: '' },
-	{ icon: Profile, title: 'Профиль', route: Route.Profile },
-	{ icon: Settings, title: 'Настройки', route: Route.Settings },
+	{ icon: Profile, title: 'Профиль', route: `/${Route.Profile}` },
+	{ icon: Settings, title: 'Настройки', route: `/${Route.Settings}` },
 ];
 
 interface SidebarProps {

@@ -4,6 +4,9 @@
     height: fit-content;
 
     &:hover {
+        background-color: rgba(var(--accent-color-transparent), 0.5);
+        color: var(--light-color);
+
         transition: 
             color .15s ease-in-out, 
             background-color .15s ease-in-out, 
@@ -32,11 +35,6 @@
     color: var(--accent-color);
     border: 1px solid var(--accent-color);
     background: none;
-
-    &:hover {
-        background-color: rgba(var(--accent-color-transparent), 0.5);
-        color: var(--light-color);
-    }
 }
 
 .contained {

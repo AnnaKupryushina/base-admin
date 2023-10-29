@@ -1,4 +1,3 @@
-import { useNavigate } from 'react-router-dom';
 import { useForm, UseFormProps } from 'react-hook-form';
 //import { yupResolver } from '@hookform/resolvers/yup';
 
@@ -16,16 +15,19 @@ export const FORM_CONFIG: {
 	shouldUnregister: true,
 };
 
+const SECONDARY_BUTTON = {
+	text: 'Компоненты',
+	route: `/${Route.Templates}/${Route.TemplateComponents}`,
+};
+
 interface TemplatePageProps {
 	className: string;
 }
 
 export const TemplatePage = ({ className }: TemplatePageProps) => {
-	const navigate = useNavigate();
-
 	const onSubmit = (data: object) => {
 		console.log(data);
-		navigate(`/${Route.Templates}`);
+		//navigate(`/${Route.Templates}`);
 	};
 
 	const methods = useForm({
@@ -39,8 +41,11 @@ export const TemplatePage = ({ className }: TemplatePageProps) => {
 		<Container>
 			<ContentHeader
 				title='Шаблон'
-				buttonText='Сохранить шаблон'
-				onClick={handleSubmit(onSubmit)}
+				secondaryButton={SECONDARY_BUTTON}
+				primaryButton={{
+					text: 'Сохранить и закрыть',
+					onClick: handleSubmit(onSubmit),
+				}}
 			/>
 			<Content>
 				<Template methods={methods} />

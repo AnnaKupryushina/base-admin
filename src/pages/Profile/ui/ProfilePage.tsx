@@ -3,6 +3,10 @@ import { Content, ContentHeader, Container } from 'shared/ui/Content';
 
 //import cls from './Profile.module.scss';
 
+const PRIMARY_BUTTON = {
+	text: 'Редактировать',
+};
+
 interface ProfilePageProps {
 	className: string;
 }
@@ -12,8 +16,7 @@ export const TemplatePage = ({ className }: ProfilePageProps) => {
 		<Container>
 			<ContentHeader
 				title='Профиль'
-				buttonText='Редактировать'
-				onClick={() => {  }}
+				primaryButton={PRIMARY_BUTTON}
 			/>
 			<Content>
 
