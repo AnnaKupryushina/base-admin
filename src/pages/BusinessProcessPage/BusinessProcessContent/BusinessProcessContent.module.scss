@@ -4,39 +4,11 @@
 }
 
 .businessProcessTable {
-  width: 100%;
-  font-size: 16px;
   border-collapse: collapse;
-}
-
-.headerRow {
-  display: flex;
-  justify-content: space-between;
-  border: 1px solid #e0e0e0;
-  background-color: #f1f1f1;
-  font-weight: bold;
-  padding: 10px;
-}
-
-.dataRow {
-  display: flex;
-  justify-content: space-around;
-  border: 1px solid #e0e0e0;
-  padding: 10px;
-  overflow: hidden;
 }
 
 .scrollTableContainer {
   overflow-x: auto;
-}
-
-.dataCell {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  cursor: pointer;
-  padding: 10px;
-
 }
 
 .dataCell:hover {

@@ -7,7 +7,8 @@ table {
   width: 100%;
   border-collapse: collapse;
   border: 1px solid #ddd;
-  table-layout: fixed;
+  margin-top: 20px;
+  // table-layout: fixed;
 }
 
 th {
@@ -24,28 +25,6 @@ th:hover {
 td {
   padding: 10px;
   border: 1px solid #ddd;
-}
-
-tr:nth-child(odd) {
-  background-color: #f2f2f2;
-}
-
-td:hover {
-  background-color: #ddd;
-}
-
-th[aria-sort='ascending'] {
-  background-color: #4CAF50;
-  color: white;
-}
-
-th[aria-sort='descending'] {
-  background-color: #f44336;
-  color: white;
-}
-
-th > span {
-  margin-left: 5px;
 }
 
 .scrollContainer {

@@ -1,11 +1,9 @@
-import React from 'react';
-import { useTable, useSortBy } from 'react-table';
 import cls from './CommunicationsContent.module.scss';
+import Table from 'shared/ui/Table/Table';
 
 const CommunicationsContent = () => {
 
-	const data = React.useMemo(
-		() => [
+	const data = [
 			{
 				name: 'Communication 1',
 				recipient: 'Recipient 1',
@@ -30,27 +28,24 @@ const CommunicationsContent = () => {
 				priority: 'Medium',
 				decision: 'Decision 2',
 			},
-		],
-		[]
-	);
+		]
 
-	const columns = React.useMemo(
-		() => [
+	const columns = [
 			{
 				Header: 'Наименование',
 				accessor: 'name',
 			},
 			{
 				Header: 'Кому',
-				accessor: 'age',
+				accessor: 'recipient',
 			},
 			{
 				Header: 'Пост',
-				accessor: 'country',
+				accessor: 'post',
 			},
 			{
 				Header: 'Срок выполнения',
-				accessor: 'due date',
+				accessor: 'dueDate',
 			},
 			{
 				Header: 'Приоритет',
@@ -60,63 +55,17 @@ const CommunicationsContent = () => {
 				Header: 'Решение',
 				accessor: 'decision',
 			},
-		],
-		[]
-	);
-
-	const {
-		getTableProps,
-		getTableBodyProps,
-		headerGroups,
-		rows,
-		prepareRow,
-	} = useTable(
-		{
-			columns,
-			data,
-		},
-		useSortBy
-	);
+		]
 
 	return (
 		<div className={cls.tableContainer}>
-			<div className={cls.scrollContainer}>
-				<div className={cls.scrollTableContainer}>
-					<table {...getTableProps()}>
-						<thead>
-							{headerGroups.map((headerGroup) => (
-								<tr {...headerGroup.getHeaderGroupProps()}>
-									{headerGroup.headers.map((column) => (
-										//@ts-ignore
-										<th {...column.getHeaderProps(column.getSortByToggleProps())}>
-											{column.render('Header')}
-											<span>
-												{/* @ts-ignore */}
-												{column.isSorted ? (column.isSortedDesc ? ' 🔽' : ' 🔼') : ''}
-											</span>
-										</th>
-									))}
-								</tr>
-							))}
-						</thead>
-						<tbody {...getTableBodyProps()}>
-							{rows.map((row, i) => {
-								prepareRow(row);
-								return (
-									<tr {...row.getRowProps()}>
-										{row.cells.map((cell) => {
-											return <td {...cell.getCellProps()}>{cell.render('Cell')}</td>;
-										})}
-									</tr>
-								);
-							})}
-						</tbody>
-					</table>
-				</div>
+		  <div className={cls.scrollContainer}>
+			<div className={cls.scrollTableContainer}>
+			  <Table columns={columns} data={data} />
 			</div>
+		  </div>
 		</div>
-
-	);
-};
+	  );
+	};
 
 export default CommunicationsContent;

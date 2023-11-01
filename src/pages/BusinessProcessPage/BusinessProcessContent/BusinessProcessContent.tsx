@@ -1,7 +1,8 @@
-import React from 'react';
 import cls from './BusinessProcessContent.module.scss';
+import Table from 'shared/ui/Table/Table';
 
 const BusinessProcessContent = () => {
+
 	const items = [
 		{
 			name: 'Item 1',
@@ -35,46 +36,70 @@ const BusinessProcessContent = () => {
 		},
 	];
 
+	const columns = [
+			{
+				Header: 'Наименование',
+				accessor: 'name',
+			},
+			{
+				Header: 'Создатель',
+				accessor: 'creator',
+			},
+			{
+				Header: 'Предмет заказа',
+				accessor: 'subject',
+			},
+			{
+				Header: 'Бизнес',
+				accessor: 'business',
+			},
+			{
+				Header: 'Сумма',
+				accessor: 'amount',
+			},
+			{
+				Header: 'Фонд',
+				accessor: 'fund',
+			},
+			{
+				Header: 'Ответственный',
+				accessor: 'responsible',
+			},
+			{
+				Header: 'Этап',
+				accessor: 'stage',
+			},
+			{
+				Header: 'Статус задачи',
+				accessor: 'taskStatus',
+			},
+			{
+				Header: 'Приоритет',
+				accessor: 'priority',
+			},
+			{
+				Header: 'Дата дедлайна',
+				accessor: 'deadline',
+			},
+			{
+				Header: 'Крайний срок оплаты',
+				accessor: 'paymentDeadline',
+			},
+			{
+				Header: 'Решение',
+				accessor: 'decision',
+			},
+		]
+
 	return (
 		<div className={cls.tableContainer}>
-			<div className={cls.scrollContainer}>
-				<ul className={cls.businessProcessTable}>
-					<li className={cls.headerRow}>
-						<div>Наименование</div>
-						<div>Создатель</div>
-						<div>Предмет заказа</div>
-						<div>Бизнес</div>
-						<div>Сумма</div>
-						<div>Фонд</div>
-						<div>Ответственный</div>
-						<div>Этап</div>
-						<div>Статус задачи</div>
-						<div>Приоритет</div>
-						<div>Дата дедлайна</div>
-						<div>Крайний срок оплаты</div>
-						<div>Решение</div>
-					</li>
-					{items.map((item, index) => (
-						<li key={index} className={cls.dataRow}>
-							<div>{item.name}</div>
-							<div>{item.creator}</div>
-							<div>{item.subject}</div>
-							<div>{item.business}</div>
-							<div>{item.amount}</div>
-							<div>{item.fund}</div>
-							<div>{item.responsible}</div>
-							<div>{item.stage}</div>
-							<div>{item.taskStatus}</div>
-							<div>{item.priority}</div>
-							<div>{item.deadline}</div>
-							<div>{item.paymentDeadline}</div>
-							<div>{item.decision}</div>
-						</li>
-					))}
-				</ul>
+		  <div className={cls.scrollContainer}>
+			<div className={cls.scrollTableContainer}>
+			  <Table columns={columns} data={items} />
 			</div>
+		  </div>
 		</div>
-	);
+	  );
 };
 
 export default BusinessProcessContent;
