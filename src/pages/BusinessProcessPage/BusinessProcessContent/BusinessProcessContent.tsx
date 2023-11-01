@@ -93,11 +93,9 @@ const BusinessProcessContent = () => {
 
 	return (
 		<div className={cls.tableContainer}>
-		  <div className={cls.scrollContainer}>
 			<div className={cls.scrollTableContainer}>
 			  <Table columns={columns} data={items} />
 			</div>
-		  </div>
 		</div>
 	  );
 };
