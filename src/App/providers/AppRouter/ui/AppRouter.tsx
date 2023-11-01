@@ -1,4 +1,4 @@
-import { useEffect, Suspense } from 'react';
+import { useEffect, Suspense, Fragment } from 'react';
 import { Routes, Route, BrowserRouter } from 'react-router-dom';
 import { useDispatch } from 'react-redux';
 
@@ -25,15 +25,16 @@ export const AppRouter = () => {
 								path={route.path}
 								element={!route.nestedRoutes && <route.component />}
 							>
-								{route.nestedRoutes?.map((nestedRoute, i) => (
-									<>
-										{i === 0 && <Route index element={<route.component />} />}
+								{/* {route.nestedRoutes && <NestedRoutes nestedRoutes={route.nestedRoutes} route={route}/>} */}
+								{route.nestedRoutes && route.nestedRoutes.map((nestedRoute, i) => (
+									<Fragment key={i}>
+										{i === 0 && <Route key={`${route.path}_${nestedRoute.path}`} index element={<route.component />} />}
 										<Route
 											key={nestedRoute.path}
 											path={nestedRoute.path}
 											element={<nestedRoute.component />}
 										/>
-									</>
+									</Fragment>
 								))}
 							</Route>
 						))}
@@ -43,3 +44,20 @@ export const AppRouter = () => {
 		</BrowserRouter>
 	);
 };
+
+// const NestedRoutes = ({ nestedRoutes, route }: { nestedRoutes: Module[], route: Module }) => {
+// 	return (
+// 		<Fragment key={route.path}>
+// 			{nestedRoutes.map((nestedRoute, i) => (
+// 				<Fragment key={i}>
+// 					{i === 0 && <Route key={`${route.path}_${nestedRoute.path}`} index element={<route.component />} />}
+// 					<Route
+// 						key={nestedRoute.path}
+// 						path={nestedRoute.path}
+// 						element={<nestedRoute.component />}
+// 					/>
+// 				</Fragment>
+// 			))}
+// 		</Fragment>
+// 	);
+// };

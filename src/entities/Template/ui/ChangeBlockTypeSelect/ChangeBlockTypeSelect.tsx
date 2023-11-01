@@ -14,7 +14,7 @@ export const ChangeBlockTypeSelect = ({ name, defaultValue, hidden }: { name: st
 	const path = `${name}.${BlockPath.Type}`;
 
 	const onChange = (value: string) => {
-		setOrder((order: [string, string][]) => order.map(([key, type], i: number) => [key, i === index ? value: type]));
+		setOrder((order: [string, BlockType][]) => order.map(([key, type], i: number) => [key, i === index ? value : type]));
 	};
 
 	useEffect(() => {

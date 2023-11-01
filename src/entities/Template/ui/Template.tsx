@@ -15,9 +15,7 @@ export const FORM_CONFIG: {
 export const Template = ({ methods }: {methods: UseFormReturn<FieldValues> }) => {
 	return (
 		<FormProvider {...methods}>
-			<div>
-				<FieldsGroup className={cls.fieldsGroup} />
-			</div>
+			<FieldsGroup className={cls.fieldsGroup} />
 		</FormProvider>
 	);
 };
