@@ -16,17 +16,6 @@ export const templateSlice = createSlice({
 		setTemplate: (state, action: PayloadAction<Template>) => {
 			state.data = action.payload;
 		},
-		//initAuthData: (state) => {
-		//const user = localStorage.getItem(USER_LOCAL_STORAGE_KEY);
-
-		// if (user) {
-		// 	state.authData = JSON.parse(user);
-		// }
-		//},
-		// logout: (state) => {
-		// 	state.authData = undefined;
-		// 	localStorage.removeItem(USER_LOCAL_STORAGE_KEY);
-		// }
 	},
 });
 

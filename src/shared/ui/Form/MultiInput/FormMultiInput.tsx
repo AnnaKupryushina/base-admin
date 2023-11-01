@@ -14,7 +14,7 @@ export interface FormInputProps extends CreatableSelectProps {
 	hidden: boolean;
 }
 
-const FormMultiInputBase = ({
+const FormMultiInputBase = ({ //TODO check and fix
 	name,
 	label,
 	hidden,

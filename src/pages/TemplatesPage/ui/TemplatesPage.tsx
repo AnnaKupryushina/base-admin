@@ -1,4 +1,3 @@
-import { Route } from 'shared/configs/routes';
 import { ContentHeader, Content, Container } from 'shared/ui/Content';
 
 //import cls from './Templates.module.scss';

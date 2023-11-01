@@ -11,7 +11,7 @@ interface ProfilePageProps {
 	className: string;
 }
 
-export const TemplatePage = ({ className }: ProfilePageProps) => {
+export const ProfilePage = ({ className }: ProfilePageProps) => {
 	return (
 		<Container>
 			<ContentHeader

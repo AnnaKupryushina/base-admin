@@ -2,6 +2,10 @@ import { ContentHeader, Content, Container } from 'shared/ui/Content';
 
 //import cls from './Main.module.scss';
 
+const PRIMARY_BUTTON = {
+	text: 'Добавить задачу',
+};
+
 interface MainPageProps {
 	className: string;
 }
@@ -11,9 +15,7 @@ export const MainPage = ({ className }: MainPageProps) => {
 		<Container>
 			<ContentHeader
 				title='Задачи'
-				primaryButton={{
-					text: 'Добавить задачу',
-				}}
+				primaryButton={PRIMARY_BUTTON}
 			/>
 			<Content>
 

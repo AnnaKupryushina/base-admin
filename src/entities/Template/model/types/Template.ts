@@ -9,10 +9,10 @@ export enum BlockType {
     CheckBox = 'checkBox',
     RadioButton = 'radioButton',
     Number = 'number',
+    Label = 'label',
+    File = 'file',
     //User = 'user',
     //UserMultiple = 'userMultiple',
-    Label = 'label',
-    File = 'file'
     //список выбора ?
     //выбор группы юзеров
     //сортировщик проектов ?
@@ -28,11 +28,10 @@ export enum BlockName {
     CheckBox = 'чекбокс',
     RadioButton = 'группа радио кнопок',
     Number = 'число',
+    Label = 'лэйбл',
+    File = 'файл',
     //User = 'пользователь',
     //UserMultiple = 'маршрут из пользователей',
-    Label = 'лэйбл',
-    File = 'файл'
-    //список выбора ?
     //выбор группы ?
     //сортировщик проектов ?
     //хранение формулы ?

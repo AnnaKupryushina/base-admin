@@ -21,7 +21,6 @@ const items = [
 	// { icon: Home, title: 'Документы', route: '' },
 	// { icon: Home, title: 'Организационная структура', route: '' },
 	// { icon: Home, title: 'Бизнес процессы', route: '' },
-	// { icon: Home, title: 'Настройки', route: '' },
 	{ icon: Profile, title: 'Профиль', route: `/${Route.Profile}` },
 	{ icon: Settings, title: 'Настройки', route: `/${Route.Settings}` },
 ];
