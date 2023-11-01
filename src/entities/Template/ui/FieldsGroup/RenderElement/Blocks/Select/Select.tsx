@@ -1,26 +1,26 @@
 import { useContext } from 'react';
 
-import { FormRadioGroup, BlockPath, FormMultiSelect } from 'shared/ui/Form';
+import { FormSelect, FormMultiSelect, BlockPath } from 'shared/ui/Form';
 
 import { ChangeBlockTypeSelect } from '../../ChangeBlockTypeSelect/ChangeBlockTypeSelect';
-import { BlockType } from '../../../model/types/Template';
-import { EditingContext } from '../../FieldsGroup/context';
-import { Labels } from '../../../model/types/Labels';
-import { Status } from '../../../model/types/Status';
+import { EditingContext } from '../../../context';
+import { BlockType } from '../../../../../model/types/Template';
+import { Labels } from '../../../../../model/types/Labels';
+import { Status } from '../../../../../model/types/Status';
 
-interface RadioGroupProps {
+interface SelectProps {
 	name: string;
 }
 
-export const RadioGroup = ({
+export const Select = ({
 	name,
 	...restProps
-}: RadioGroupProps) => {
+}: SelectProps) => {
 	const { status } = useContext(EditingContext);
 
 	return (
 		<>
-			<FormRadioGroup
+			<FormSelect
 				{ ...restProps }
 				name={`${name}.${BlockPath.Value}`}
 				hidden={status === Status.Editing}
@@ -28,7 +28,7 @@ export const RadioGroup = ({
 			/>
 			<ChangeBlockTypeSelect
 				name={name}
-				defaultValue={BlockType.RadioButton}
+				defaultValue={BlockType.Select}
 				hidden={status !== Status.Editing}
 			/>
 			<FormMultiSelect

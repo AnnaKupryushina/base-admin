@@ -4,10 +4,10 @@ import { useForm } from 'react-hook-form';
 import { BlockPath, FormMultiSelect } from 'shared/ui/Form';
 
 import { ChangeBlockTypeSelect } from '../../ChangeBlockTypeSelect/ChangeBlockTypeSelect';
-import { BlockType } from '../../../model/types/Template';
-import { Labels } from '../../../model/types/Labels';
-import { EditingContext } from '../../FieldsGroup/context';
-import { Status } from '../../../model/types/Status';
+import { EditingContext } from '../../../context';
+import { BlockType } from '../../../../../model/types/Template';
+import { Labels } from '../../../../../model/types/Labels';
+import { Status } from '../../../../../model/types/Status';
 
 interface LabelProps {
 	name: string;

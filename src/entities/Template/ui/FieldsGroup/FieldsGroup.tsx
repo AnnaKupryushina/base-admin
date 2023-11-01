@@ -5,9 +5,9 @@ import { useToggle } from 'shared/lib/hooks/useToggle';
 import { getKey } from 'shared/lib/helpers/getKey';
 import { AddButtonIcon } from 'shared/ui/Button/IconButton/AddIconButton';
 
-import { ChooseElementTypeModal } from '../ChooseElementModal/ChooseElementTypeModal';
-import { BlockType } from '../../../model/types/Template';
-import { RenderElement } from './RenderElement';
+import { ChooseElementTypeModal } from './ChooseElementModal/ChooseElementTypeModal';
+import { RenderElement } from './RenderElement/RenderElement';
+import { BlockType } from '../../model/types/Template';
 
 import cls from './FieldsGroup.module.scss';
 

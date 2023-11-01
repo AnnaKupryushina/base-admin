@@ -4,10 +4,10 @@ import { InputProps as InputPropsShared } from 'shared/ui/Input/Input';
 import { FormInput, BlockPath, FormMultiSelect} from 'shared/ui/Form';
 
 import { ChangeBlockTypeSelect } from '../../ChangeBlockTypeSelect/ChangeBlockTypeSelect';
-import { EditingContext } from '../../FieldsGroup/context';
-import { BlockType } from '../../../model/types/Template';
-import { Labels } from '../../../model/types/Labels';
-import { Status } from '../../../model/types/Status';
+import { EditingContext } from '../../../context';
+import { BlockType } from '../../../../../model/types/Template';
+import { Labels } from '../../../../../model/types/Labels';
+import { Status } from '../../../../../model/types/Status';
 
 const getBlockType: Record<string, BlockType> = {
 	text: BlockType.Input,

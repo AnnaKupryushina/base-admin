@@ -3,9 +3,9 @@ import { useFormContext } from 'react-hook-form';
 
 import { BlockPath, FormSelect } from 'shared/ui/Form';
 
-import { blockTypesOptions } from '../FieldsGroup/constants';
-import { BlockType } from '../../model/types/Template';
-import { EditingContext } from '../FieldsGroup/context';
+import { BlockType } from '../../../../model/types/Template';
+import { blockTypesOptions } from '../../constants';
+import { EditingContext } from '../../context';
 
 export const ChangeBlockTypeSelect = ({ name, defaultValue, hidden }: { name: string, defaultValue: BlockType, hidden: boolean }) => {
 	const { index, setOrder } = useContext(EditingContext);
