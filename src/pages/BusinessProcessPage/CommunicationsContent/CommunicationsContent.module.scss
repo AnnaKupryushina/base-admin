@@ -6,7 +6,7 @@
 table {
   width: 100%;
   border-collapse: collapse;
-  border: 1px solid #ddd;
+  border: 1px solid rgb(var(--dark-color-transparent), 0.2);
   margin-top: 20px;
   // table-layout: fixed;
 }
