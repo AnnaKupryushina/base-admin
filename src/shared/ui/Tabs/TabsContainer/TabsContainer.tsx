@@ -19,9 +19,11 @@ export const TabsContainer = ({ tabs }: { tabs: Tab[] }) => {
 					tabsContainerClass={cls.tabsContainer}
 				/>
 				{activeTab.buttonText &&
+				<div className={cls.createButtonContainer}>
 					<Button className={cls.createButton} theme={ButtonTheme.Contained} size={ButtonSize.M}>
 						{activeTab.buttonText}
 					</Button>
+				</div>
 				}
 			</div>
 			<activeTab.content />

@@ -3,8 +3,12 @@
     width: 100%;
   }
 
+.createButtonContainer {
+    display: flex;
+    justify-content: flex-end;
+  }
+
 .createButton {
-    align-self: flex-end;
     padding: 10px 20px;
     background-color: var(--accent-color);
     color: var(--background-color);
