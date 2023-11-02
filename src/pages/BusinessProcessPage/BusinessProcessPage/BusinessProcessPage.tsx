@@ -1,65 +1,60 @@
-import { ReactNode, useState } from 'react';
-
-import cls from './BusinessProcess.module.scss';
-import BusinessProcessContent from '../BusinessProcessContent/BusinessProcessContent';
-import CommunicationsContent from '../CommunicationsContent/CommunicationsContent';
+import { useState } from 'react';
+//сначала импортируем из библиотек
 
 import { Button, ButtonSize, ButtonTheme } from 'shared/ui/Button/Button';
-import Tabs from 'shared/ui/Tabs/Tabs'
+import Tabs, { Tab } from 'shared/ui/Tabs/Tabs';
+import BusinessProcessesIcon from 'shared/assets/icons/businessProcesses.svg';
+import CommunicationsIcon from 'shared/assets/icons/communications.svg';
+//потом из shared, entities, featuresy, widgets абсолютные импорты
 
-import BusinessProcessesIcon from '../../../shared/assets/icons/businessProcesses.svg';
-import CommunicationsIcon from '../../../shared/assets/icons/communications.svg';
+import BusinessProcessContent from '../BusinessProcessContent/BusinessProcessContent';
+import CommunicationsContent from '../CommunicationsContent/CommunicationsContent';
+//потом относительные импорты из папки, в которой находимся
 
-enum TabType {
-	Communications = 'Коммуникации',
-	BusinessProcesses = 'Бизнес-процессы',
-}
+import cls from './BusinessProcess.module.scss';
+//в конце классы
 
 const tabs = [
-	{ tabType: TabType.BusinessProcesses, title: 'Бизнес-процессы', icon: <BusinessProcessesIcon /> },
-	{ tabType: TabType.Communications, title: 'Коммуникации', icon: <CommunicationsIcon /> },
+	{
+		title: 'Бизнес-процессы',
+		icon: BusinessProcessesIcon,
+		content: CommunicationsContent,
+		buttonText: 'Добавить Бизнес-процесс',
+	},
+	{ 
+		title: 'Коммуникации', 
+		icon: CommunicationsIcon, 
+		content: BusinessProcessContent, 
+		buttonText: 'Добавить Коммуникацию',
+	}
 ];
 
 export const BusinessProcessPage = () => {
-	const [activeTab, setActiveTab] = useState(TabType.BusinessProcesses);
-
-	const handleTabChange = (tab: TabType) => {
-		setActiveTab(tab);
-	};
-
-	const getTabContent = (activeTab: TabType): ReactNode => {
-		switch (activeTab) {
-			case TabType.Communications:
-				return <CommunicationsContent />;
-			case TabType.BusinessProcesses:
-				return <BusinessProcessContent />;
-			default:
-				return null;
-		}
-	};
-
 	return (
-		<div>
-			<div className={cls.businessProcess}>
-				<Tabs
-					items={tabs}
-					activeTab={activeTab}
-					onTabChange={handleTabChange}
-					tabsContainerClass={cls.tabsContainer}
-					tabClass={cls.tab}
-				/>
-				<Button className={cls.createButton} theme={ButtonTheme.Contained} size={ButtonSize.M}>
-					{activeTab === TabType.BusinessProcesses
-						? 'Добавить Бизнес-процесс'
-						: 'Добавить Коммуникацию'}
-				</Button>
-			</div>
-			<div className={cls.content}>
-				{getTabContent(activeTab)}
-			</div>
-		</div>
+		<TabsContainer tabs={tabs} />
 	);
 };
 
+//этот компонент перенести в shared/tabs
+export const TabsContainer = ({ tabs }: { tabs: Tab[] }) => {
+	const [activeTab, setActive] = useState(tabs[0]);
 
-
+	return (
+		<>
+			<div className={cls.heading}>
+				<Tabs
+					items={tabs}
+					activeTabTitle={activeTab.title}
+					onTabChange={setActive}
+					tabsContainerClass={cls.tabsContainer}
+				/>
+				{activeTab.buttonText &&
+					<Button className={cls.createButton} theme={ButtonTheme.Contained} size={ButtonSize.M}>
+						{activeTab.buttonText}
+					</Button>
+				}
+			</div>
+			<activeTab.content />
+		</>
+	);
+};
