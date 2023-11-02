@@ -1,6 +1,5 @@
-import { Dispatch, FC, SetStateAction } from 'react';
-
-import cls from './Tabs.module.scss'
+import React, { Dispatch, FC, SetStateAction } from 'react';
+import cls from './Tabs.module.scss';
 
 import cn from 'classnames';
 
@@ -17,31 +16,33 @@ interface TabsProps {
     onTabChange: Dispatch<SetStateAction<Tab>>;
 
     tabsContainerClass: string;
-    tabClass: string;
   }
   
-  const Tabs: React.FC<TabsProps> = ({
-    items,
-    activeTab,
-    onTabChange,
-    tabsContainerClass,
-    tabClass, }) => {
-    return (
-        <div className={tabsContainerClass}>
-        {items.map((item) => (
-          <div
-            key={item.tabType}
-            className={cn(cls.tab, { [cls.active]: activeTabTitle === item.title })}
-	    onClick={() => onTabChange(item)}
+const Tabs: React.FC<TabsProps> = ({
+	items,
+	activeTabTitle,
+	onTabChange,
+	tabsContainerClass,
+}) => {
+	return (
+		<div className={tabsContainerClass}>
+			{items.map((item) => (
+				<div
+					key={item.title}
+					className={cn(cls.tab, { [cls.active]: activeTabTitle === item.title })}
+					onClick={() => {
+						console.log('title',item.title,'activeTabTitle', activeTabTitle);
+						onTabChange(item);}}
 
-          >
-   <item.icon />
-            {item.title}
-          </div>
-        ))}
-      </div>
-      
-      );
+				>
+					<item.icon />
+					{item.title}
+				</div>
+			))}	
+		</div>
+		
+  
+	);
 };
 
 export default Tabs;

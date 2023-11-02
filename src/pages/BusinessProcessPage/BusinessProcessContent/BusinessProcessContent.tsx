@@ -37,67 +37,67 @@ const BusinessProcessContent = () => {
 	];
 
 	const columns = [
-			{
-				Header: 'Наименование',
-				accessor: 'name',
-			},
-			{
-				Header: 'Создатель',
-				accessor: 'creator',
-			},
-			{
-				Header: 'Предмет заказа',
-				accessor: 'subject',
-			},
-			{
-				Header: 'Бизнес',
-				accessor: 'business',
-			},
-			{
-				Header: 'Сумма',
-				accessor: 'amount',
-			},
-			{
-				Header: 'Фонд',
-				accessor: 'fund',
-			},
-			{
-				Header: 'Ответственный',
-				accessor: 'responsible',
-			},
-			{
-				Header: 'Этап',
-				accessor: 'stage',
-			},
-			{
-				Header: 'Статус задачи',
-				accessor: 'taskStatus',
-			},
-			{
-				Header: 'Приоритет',
-				accessor: 'priority',
-			},
-			{
-				Header: 'Дата дедлайна',
-				accessor: 'deadline',
-			},
-			{
-				Header: 'Крайний срок оплаты',
-				accessor: 'paymentDeadline',
-			},
-			{
-				Header: 'Решение',
-				accessor: 'decision',
-			},
-		]
+		{
+			Header: 'Наименование',
+			accessor: 'name',
+		},
+		{
+			Header: 'Создатель',
+			accessor: 'creator',
+		},
+		{
+			Header: 'Предмет заказа',
+			accessor: 'subject',
+		},
+		{
+			Header: 'Бизнес',
+			accessor: 'business',
+		},
+		{
+			Header: 'Сумма',
+			accessor: 'amount',
+		},
+		{
+			Header: 'Фонд',
+			accessor: 'fund',
+		},
+		{
+			Header: 'Ответственный',
+			accessor: 'responsible',
+		},
+		{
+			Header: 'Этап',
+			accessor: 'stage',
+		},
+		{
+			Header: 'Статус задачи',
+			accessor: 'taskStatus',
+		},
+		{
+			Header: 'Приоритет',
+			accessor: 'priority',
+		},
+		{
+			Header: 'Дата дедлайна',
+			accessor: 'deadline',
+		},
+		{
+			Header: 'Крайний срок оплаты',
+			accessor: 'paymentDeadline',
+		},
+		{
+			Header: 'Решение',
+			accessor: 'decision',
+		},
+	]
 
 	return (
 		<div className={cls.tableContainer}>
 			<div className={cls.scrollTableContainer}>
-			  <Table columns={columns} data={items} />
+				<Table columns={columns} data={items} />
 			</div>
 		</div>
-	  );
+	);
 };
 
 export default BusinessProcessContent;

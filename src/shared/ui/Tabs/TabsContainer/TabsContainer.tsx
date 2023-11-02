@@ -1,0 +1,31 @@
+import {useState} from 'react';
+
+import { Button, ButtonTheme, ButtonSize } from 'shared/ui/Button/Button';
+
+import Tabs,{ Tab } from '../Tabs';
+
+import cls from './TabsContainer.module.scss';
+
+export const TabsContainer = ({ tabs }: { tabs: Tab[] }) => {
+	const [activeTab, setActive] = useState(tabs[0]);
+
+	return (
+		<>
+			<div className={cls.heading}>
+				<Tabs
+					items={tabs}
+					activeTabTitle={activeTab.title}
+					onTabChange={setActive}
+					tabsContainerClass={cls.tabsContainer}
+				/>
+				{activeTab.buttonText &&
+					<Button className={cls.createButton} theme={ButtonTheme.Contained} size={ButtonSize.M}>
+						{activeTab.buttonText}
+					</Button>
+				}
+			</div>
+			{console.log('activeTab.title',activeTab.title)}
+			<activeTab.content />
+		</>
+	);
+};
