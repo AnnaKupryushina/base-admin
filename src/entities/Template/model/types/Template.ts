@@ -1,16 +1,16 @@
 import { Dayjs } from 'dayjs';
 
 export enum BlockType {
-    Input = 'input',
-    TextEditor = 'textEditor',
-    Select = 'select',
-    DateTime = 'dateTime',
-    Date = 'date',
-    CheckBox = 'checkBox',
-    RadioButton = 'radioButton',
-    Number = 'number',
-    Label = 'label',
-    File = 'file',
+    Input,
+    TextEditor,
+    Select,
+    DateTime,
+    Date,
+    CheckBox,
+    RadioButton,
+    Number,
+    Label,
+    File,
     //User = 'user',
     //UserMultiple = 'userMultiple',
     //список выбора ?

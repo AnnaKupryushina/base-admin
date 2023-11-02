@@ -1,4 +1,4 @@
 export interface SelectItem {
-	value: string;
+	value: string | number;
 	label: string;
 }

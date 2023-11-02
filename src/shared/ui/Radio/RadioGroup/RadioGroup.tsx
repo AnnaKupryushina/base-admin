@@ -23,7 +23,7 @@ export const RadioGroup = forwardRef(({
 	hidden,
 	...otherProps
 }: RadioGroupProps, ref: RefObject<HTMLInputElement>) => {
-	const [checkedValue, setValue] = useState('');
+	const [checkedValue, setValue] = useState<string | number>('');
 
 	return (
 		<div className={cn(className, { [cls.hidden]: hidden })}>
@@ -35,7 +35,7 @@ export const RadioGroup = forwardRef(({
 						key={value}
 						name={name}
 						value={value}
-						label={value}
+						label={`${value}`}
 						checked={value === checkedValue}
 						onChange={() => setValue(value)}
 						ref={ref}

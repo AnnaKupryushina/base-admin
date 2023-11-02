@@ -21,7 +21,7 @@ export enum SelectSize {
 
 export interface SelectProps extends Omit<SelectHTMLAttributes<HTMLSelectElement>, 'value' | 'onChange' | 'size'> {
     className?: string;
-    value?: string;
+    value?: string | number;
     onChange?: (value: string) => void;
     options: SelectItem[];
     theme?: SelectTheme;
