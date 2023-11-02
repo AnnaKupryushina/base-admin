@@ -8,7 +8,7 @@
     cursor: pointer;
     text-align: center;
     border-radius: 15px;
-    color: #524f4f;
+    color: #524f4f; //TODO заменить цвета переменными
     transition: background-color 0.3s, color 0.3s;
     background-color: #f1f1f1; 
 }
@@ -17,6 +17,5 @@
     background-color: var(--background-color);
     color: var(--accent-color);
     font-size: 20px;
-}
-  
+}  
   

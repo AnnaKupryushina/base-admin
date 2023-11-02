@@ -3,30 +3,6 @@
     overflow-x: auto;
 }
 
-table {
-    width: 100%;
-    border-collapse: collapse;
-    border: 1px solid rgb(var(--dark-color-transparent), 0.2);
-    margin-top: 20px;
-    // table-layout: fixed;
-}
-
-th {
-    background-color: rgb(var(--dark-color-transparent), 0.1);
-    padding: 10px;
-    text-align: left;
-    border: 1px solid rgb(var(--dark-color-transparent), 0.2);
-}
-
-th:hover {
-    background-color: rgb(var(--dark-color-transparent), 0.2);
-}
-
-td {
-    padding: 10px;
-    border: 1px solid rgb(var(--dark-color-transparent), 0.2);
-}
-
 .scrollContainer {
     overflow-x: auto;
     max-width: 100%;

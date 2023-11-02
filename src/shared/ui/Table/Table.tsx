@@ -1,5 +1,7 @@
 import { useTable, useSortBy } from 'react-table';
 
+import cls from './Table.module.scss';
+
 interface Column {
     Header: string;
     accessor: string;
@@ -30,12 +32,12 @@ const Table = ({ columns, data }: TableProps) => {
 	);
 
 	return (
-		<table {...getTableProps()}>
+		<table {...getTableProps()} className={cls.table}>
 			<thead>
 				{headerGroups.map((headerGroup) => (
 					<tr key={headerGroup.id} {...headerGroup.getHeaderGroupProps()}>
 						{headerGroup.headers.map((column: any) => (
-							<th key={column.id} {...column.getHeaderProps(column.getSortByToggleProps())}>
+							<th key={column.id} {...column.getHeaderProps(column.getSortByToggleProps())} className={cls.th}>
 								{column.render('Header')}
 								<span>
 									{column.isSorted ? (column.isSortedDesc ? ' 🔽' : ' 🔼') : ''}
@@ -51,7 +53,7 @@ const Table = ({ columns, data }: TableProps) => {
 					return (
 						<tr key={row.id} {...row.getRowProps()}>
 							{row.cells.map((cell) => {
-								return <td key={cell.value} {...cell.getCellProps()}>{cell.render('Cell')}</td>;
+								return <td key={cell.value} {...cell.getCellProps()} className={cls.td}>{cell.render('Cell')}</td>;
 							})}
 						</tr>
 					);
