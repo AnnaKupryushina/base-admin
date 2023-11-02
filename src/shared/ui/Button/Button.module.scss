@@ -20,7 +20,7 @@
     border: none;
     background: none;
     outline: none;
-    color: rgba(var(--accent-color-transparent), 0.8);
+    color: rgb(var(--accent-color-transparent) 0.8);
 
     &:hover {
         color: var(--accent-color);
@@ -28,7 +28,7 @@
 }
 
 .clearInverted {
-    color: rgba(var(--accent-color-transparent), 0.5);
+    color: rgb(var(--accent-color-transparent) 0.5);
 }
 
 .outlined {
