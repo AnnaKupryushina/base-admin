@@ -12,10 +12,10 @@ const tabs = [
 		content: BusinessProcessContent,
 		buttonText: 'Добавить Бизнес-процесс',
 	},
-	{ 
-		title: 'Коммуникации', 
-		icon: CommunicationsIcon, 
-		content: CommunicationsContent, 
+	{
+		title: 'Коммуникации',
+		icon: CommunicationsIcon,
+		content: CommunicationsContent,
 		buttonText: 'Добавить Коммуникацию',
 	}
 ];

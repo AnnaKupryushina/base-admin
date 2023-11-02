@@ -29,9 +29,9 @@ export const ContentHeader = ({
 				<div className={cls.title}>{title}</div>
 			}
 			{hasButton && buttonText &&
-				<Button  
-					className={cls.loginBtn} 
-					theme={ButtonTheme.Contained}
+				<Button
+					className={cls.loginBtn}
+					variant={ButtonVariant.Contained}
 					onClick={() => { }}
 				>
 					{buttonText}

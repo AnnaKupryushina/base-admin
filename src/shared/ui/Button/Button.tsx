@@ -39,7 +39,7 @@ export const Button = ({
 	disabled,
 	shape = ButtonShape.Square,
 
-	children, 
+	children,
 	...otherProps
 }: PropsWithChildren<ButtonProps>) => {
 	return (
