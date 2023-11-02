@@ -8,7 +8,7 @@ import cls from './TabsContainer.module.scss';
 
 export const TabsContainer = ({ tabs }: { tabs: Tab[] }) => {
 	const [activeTab, setActive] = useState(tabs[0]);
-
+	
 	return (
 		<>
 			<div className={cls.heading}>
@@ -24,7 +24,6 @@ export const TabsContainer = ({ tabs }: { tabs: Tab[] }) => {
 					</Button>
 				}
 			</div>
-			{console.log('activeTab.title',activeTab.title)}
 			<activeTab.content />
 		</>
 	);

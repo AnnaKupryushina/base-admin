@@ -31,9 +31,7 @@ const Tabs: React.FC<TabsProps> = ({
 					key={item.title}
 					className={cn(cls.tab, { [cls.active]: activeTabTitle === item.title })}
 					onClick={() => {
-						console.log('title',item.title,'activeTabTitle', activeTabTitle);
 						onTabChange(item);}}
-
 				>
 					<item.icon />
 					{item.title}
