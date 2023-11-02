@@ -1,0 +1,1 @@
+export { BusinessProcessPage as default } from './BusinessProcessPage/BusinessProcessPage';
