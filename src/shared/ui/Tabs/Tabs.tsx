@@ -12,8 +12,9 @@ interface Tab {
 
 interface TabsProps {
     items: Tab[];
-    activeTab: string;
-    onTabChange: (tab: string) => void;
+    activeTabTitle: string;
+    onTabChange: Dispatch<SetStateAction<Tab>>;
+
     tabsContainerClass: string;
     tabClass: string;
   }
