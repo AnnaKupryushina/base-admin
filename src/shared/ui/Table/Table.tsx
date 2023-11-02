@@ -14,7 +14,7 @@ interface TableProps {
     data: Row[];
 }
 
-const Table: React.FC<TableProps> = ({ columns, data }) => {
+const Table = ({ columns, data }: TableProps) => {
 	const {
 		getTableProps,
 		getTableBodyProps,
@@ -33,9 +33,9 @@ const Table: React.FC<TableProps> = ({ columns, data }) => {
 		<table {...getTableProps()}>
 			<thead>
 				{headerGroups.map((headerGroup) => (
-					<tr {...headerGroup.getHeaderGroupProps()}>
+					<tr key={headerGroup.id} {...headerGroup.getHeaderGroupProps()}>
 						{headerGroup.headers.map((column: any) => (
-							<th {...column.getHeaderProps(column.getSortByToggleProps())}>
+							<th key={column.id} {...column.getHeaderProps(column.getSortByToggleProps())}>
 								{column.render('Header')}
 								<span>
 									{column.isSorted ? (column.isSortedDesc ? ' 🔽' : ' 🔼') : ''}
@@ -49,9 +49,9 @@ const Table: React.FC<TableProps> = ({ columns, data }) => {
 				{rows.map((row, i) => {
 					prepareRow(row);
 					return (
-						<tr {...row.getRowProps()}>
+						<tr key={row.id} {...row.getRowProps()}>
 							{row.cells.map((cell) => {
-								return <td {...cell.getCellProps()}>{cell.render('Cell')}</td>;
+								return <td key={cell.value} {...cell.getCellProps()}>{cell.render('Cell')}</td>;
 							})}
 						</tr>
 					);

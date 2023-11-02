@@ -89,7 +89,7 @@ const BusinessProcessContent = () => {
 			Header: 'Решение',
 			accessor: 'decision',
 		},
-	]
+	];
 
 	return (
 		<div className={cls.tableContainer}>

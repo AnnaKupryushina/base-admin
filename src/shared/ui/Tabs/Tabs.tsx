@@ -4,19 +4,18 @@ import cls from './Tabs.module.scss';
 import cn from 'classnames';
 
 export interface Tab {
-  title: string;
-  icon: FC<React.SVGProps<SVGSVGElement>>;
-  content: () => JSX.Element;
-  buttonText: string;
+	title: string;
+	icon: FC<React.SVGProps<SVGSVGElement>>;
+	content: () => JSX.Element;
+	buttonText: string;
 }
 
 interface TabsProps {
     items: Tab[];
     activeTabTitle: string;
     onTabChange: Dispatch<SetStateAction<Tab>>;
-
     tabsContainerClass: string;
-  }
+}
 
 const Tabs: React.FC<TabsProps> = ({
 	items,

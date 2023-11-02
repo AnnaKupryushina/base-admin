@@ -1,8 +1,8 @@
-import {useState} from 'react';
+import { useState } from 'react';
 
 import { Button, ButtonSize, ButtonVariant } from 'shared/ui/Button/Button';
 
-import Tabs,{ Tab } from '../Tabs';
+import Tabs, { Tab } from '../Tabs';
 
 import cls from './TabsContainer.module.scss';
 
