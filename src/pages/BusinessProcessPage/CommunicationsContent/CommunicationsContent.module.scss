@@ -19,7 +19,7 @@ th {
 }
 
 th:hover {
-  background-color: #ddd;
+  background-color: rgb(var(--dark-color-transparent), 0.2);
 }
 
 td {
