@@ -34,7 +34,7 @@ interface TabsProps {
 	    onClick={() => onTabChange(item)}
 
           >
-            {item.icon}
+   <item.icon />
             {item.title}
           </div>
         ))}
