@@ -23,13 +23,14 @@ const RenderBlock = ({ type, keyOfBlock }: { type: BlockType, keyOfBlock: string
 		[BlockType.Input]: <Input name={keyOfBlock} />,
 		[BlockType.Select]: <Select name={keyOfBlock} />,
 		[BlockType.TextEditor]: <TextBlock name={keyOfBlock} />,
-		[BlockType.Date]: <Input name={keyOfBlock} type={'date'} />,
-		[BlockType.DateTime]: <Input name={keyOfBlock} type={'datetime-local'} />,
-		[BlockType.Number]: <Input name={keyOfBlock} type={'number'} />,
+		[BlockType.Date]: <Input name={keyOfBlock} type={BlockType.Date} />,
+		[BlockType.DateTime]: <Input name={keyOfBlock} type={BlockType.DateTime} />,
+		[BlockType.Number]: <Input name={keyOfBlock} type={BlockType.Number} />,
 		[BlockType.Label]: <Label name={keyOfBlock} />,
 		[BlockType.CheckBox]: <CheckBox name={keyOfBlock} />,
 		[BlockType.RadioButton]: <RadioGroup name={keyOfBlock} />,
-		[BlockType.File]: <Input name={keyOfBlock} type={'file'} />,
+		[BlockType.File]: <Input name={keyOfBlock} type={BlockType.File} />,
+
 	};
 
 	return blocks[type];

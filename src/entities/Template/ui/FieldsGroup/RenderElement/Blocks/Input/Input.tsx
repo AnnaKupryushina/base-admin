@@ -9,22 +9,24 @@ import { BlockType } from '../../../../../model/types/Template';
 import { Labels } from '../../../../../model/types/Labels';
 import { Status } from '../../../../../model/types/Status';
 
-const getBlockType: Record<string, BlockType> = {
-	text: BlockType.Input,
-	date: BlockType.Date,
-	'datetime-local': BlockType.DateTime,
-	number: BlockType.Number,
-	file: BlockType.File,
+type InputType = BlockType.Input | BlockType.Date | BlockType.DateTime | BlockType.Number | BlockType.File;
+
+const getBlockType: Record<InputType, string> = {
+	[BlockType.Input]: 'text',
+	[BlockType.Date]: 'date',
+	[BlockType.DateTime]: 'datetime-local',
+	[BlockType.Number]: 'number',
+	[BlockType.File]: 'file',
 };
 
-interface InputProps extends InputPropsShared {
+interface InputProps extends Omit<InputPropsShared, 'type'> {
 	name: string;
-	type?: string;
+	type?: InputType;
 }
 
 export const Input = ({
 	name,
-	type = 'text',
+	type = BlockType.Input,
 	...restProps
 }: InputProps) => {
 	const { status } = useContext(EditingContext);
@@ -34,13 +36,13 @@ export const Input = ({
 			<FormInput
 				{ ...restProps }
 				name={`${name}.${BlockPath.Value}`}
-				type={type}
+				type={getBlockType[type]}
 				hidden={status === Status.Editing}
 				readOnly={status === Status.Preview}
 			/>
 			<ChangeBlockTypeSelect
 				name={name}
-				defaultValue={getBlockType[type]}
+				defaultValue={type}
 				hidden={status !== Status.Editing}
 			/>
 			<FormMultiSelect
