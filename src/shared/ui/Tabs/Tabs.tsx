@@ -4,10 +4,11 @@ import cls from './Tabs.module.scss'
 
 import cn from 'classnames';
 
-interface Tab {
-  tabType: string;
+export interface Tab {
   title: string;
-  icon: JSX.Element;
+  icon: FC<React.SVGProps<SVGSVGElement>>;
+  content: () => JSX.Element;
+  buttonText: string;
 }
 
 interface TabsProps {
