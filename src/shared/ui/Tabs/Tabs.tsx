@@ -30,8 +30,9 @@ interface TabsProps {
         {items.map((item) => (
           <div
             key={item.tabType}
-            className={cn(tabClass, { [cls.active]: activeTab === item.tabType })}
-            onClick={() => onTabChange(item.tabType)}
+            className={cn(cls.tab, { [cls.active]: activeTabTitle === item.title })}
+	    onClick={() => onTabChange(item)}
+
           >
             {item.icon}
             {item.title}
