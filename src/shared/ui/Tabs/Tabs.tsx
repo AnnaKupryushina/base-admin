@@ -1,4 +1,4 @@
-import React from 'react';
+import { Dispatch, FC, SetStateAction } from 'react';
 
 import cls from './Tabs.module.scss'
 
