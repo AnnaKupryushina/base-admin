@@ -1,11 +1,13 @@
 import { useContext, useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 
-import { FormSelect, FormMultiInput, BlockPath } from 'shared/ui/Form';
+import { BlockPath, FormMultiSelect } from 'shared/ui/Form';
 
 import { ChangeBlockTypeSelect } from '../../ChangeBlockTypeSelect/ChangeBlockTypeSelect';
-import { BlockType } from '../../../model/types/Template';
-import { EditingContext } from '../../FieldsGroup/context';
+import { EditingContext } from '../../../context';
+import { BlockType } from '../../../../../model/types/Template';
+import { Labels } from '../../../../../model/types/Labels';
+import { Status } from '../../../../../model/types/Status';
 
 interface LabelProps {
 	name: string;
@@ -17,36 +19,36 @@ export const Label = ({
 }: LabelProps) => {
 	const { register, getValues, setValue } = useForm();
 
-	const { isEditing } = useContext(EditingContext);
+	const { status } = useContext(EditingContext);
 
 	useEffect(() => {
 		register(`${name}.${BlockPath.Label}`, { [name]: { label: 'Label' } });
 		setValue(`${name}.${BlockPath.Label}`, 'Label');
-
-		console.log(getValues());
 	}, [name, register, getValues, setValue]);
 
 	return (
 		<>
-			<FormSelect //TODO multiselect
+			<FormMultiSelect
 				{ ...restProps }
 				name={`${name}.${BlockPath.Value}`}
-				key={`${name}.${BlockPath.Value}`}
-				hidden={isEditing}
-				label='Choose Labels'
+				label={Labels.ChooseLabels}
+				initialOptions={[]}
+				isMulti={true}
+				hidden={status === Status.Editing}
+				isDisabled={status === Status.Preview}
 			/>
 			<ChangeBlockTypeSelect
 				name={name}
 				defaultValue={BlockType.Label}
-				hidden={!isEditing}
+				hidden={status !== Status.Editing}
 			/>
-			<FormMultiInput //TODO multiselect
+			<FormMultiSelect
 				{ ...restProps }
 				name={`${name}.${BlockPath.Options}`}
-				key={`${name}.${BlockPath.Options}`}
-				multiple
-				hidden={!isEditing}
-				label='Choose Labels'
+				label={Labels.ChooseLabels}
+				initialOptions={[]}
+				isMulti={true}
+				hidden={status !== Status.Editing}
 			/>
 		</>
 	);

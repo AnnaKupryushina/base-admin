@@ -12,18 +12,20 @@ export enum AppLinkTheme {
 interface AppLinkProps extends LinkProps {
     className?: string;
     theme?: AppLinkTheme;
+	isActive?: boolean;
 }
 
 export const AppLink = ({
 	className,
 	theme = AppLinkTheme.Primary,
+	isActive = false,
 	children,
 	...otherProps
 }: PropsWithChildren<AppLinkProps>) => {
 	return (
 		<Link
 			{...otherProps}
-			className={cn(className, cls.applink, cls[theme])}
+			className={cn(className, cls.applink, cls[theme], { [cls.active]: isActive })}
 		>
 			{children}
 		</Link>

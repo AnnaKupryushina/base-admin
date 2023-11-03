@@ -3,8 +3,10 @@ import { useContext } from 'react';
 import { FormInput, FormTextEditor, BlockPath } from 'shared/ui/Form';
 
 import { ChangeBlockTypeSelect } from '../../ChangeBlockTypeSelect/ChangeBlockTypeSelect';
-import { BlockType } from '../../../model/types/Template';
-import { EditingContext } from '../../FieldsGroup';
+import { BlockType } from '../../../../../model/types/Template';
+import { Labels } from '../../../../../model/types/Labels';
+import { Status } from '../../../../../model/types/Status';
+import { EditingContext } from '../../../context';
 
 interface TextBlockProps {
 	name: string;
@@ -14,26 +16,25 @@ export const TextBlock = ({
 	name,
 	...restProps
 }: TextBlockProps) => {
-	const { isEditing } = useContext(EditingContext);
+	const { status } = useContext(EditingContext);
 
 	return (
 		<>
 			<FormTextEditor
 				{ ...restProps }
 				name={`${name}.${BlockPath.Value}`}
-				key={`${name}.${BlockPath.Value}`}
-				hidden={isEditing}
+				hidden={status === Status.Editing}
+				readOnly={status === Status.Preview}
 			/>
 			<ChangeBlockTypeSelect
 				name={name}
 				defaultValue={BlockType.TextEditor}
-				hidden={!isEditing}
+				hidden={status !== Status.Editing}
 			/>
 			<FormInput
-				label='Placeholder'
+				label={Labels.Label}
 				name={`${name}.${BlockPath.Label}`}
-				key={`${name}.${BlockPath.Label}`}
-				hidden={!isEditing}
+				hidden={status !== Status.Editing}
 			/>
 		</>
 	);

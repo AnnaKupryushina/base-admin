@@ -1,16 +1,22 @@
 .form {
     .block {
         position: relative;
-        margin: 24px 0;
-        padding: 10px;
-        border-radius: 8px;
-        border: 1px solid rgba(var(--dark-color-transparent), .2);
-        background-color: var(--middle-light-color);
-        min-width: 300px;
-
+        width: 395px;
         display: flex;
         flex-direction: column;
-        gap: 10px;
+    }
+
+    .block.isEditing {
+        margin: 24px 0;
+    }
+
+    .block:hover {
+        background-color: var(--middle-light-color);
+        border-radius: 8px;
+
+        .edit {
+            opacity: 1;
+        }
     }
 
     .buttonContainer {
@@ -24,6 +30,11 @@
     position: absolute;
     top: -3px;
     right: -4px;
+    opacity: 0;
+}
+
+.isEditing .edit {
+    opacity: 1;
 }
 
 .delete {
@@ -31,7 +42,7 @@
 }
 
 .add {
-    z-index: 1;
+    z-index: 0;
     
     &_inner {
         display: flex !important;
@@ -41,11 +52,16 @@
     &_outer {
         position: absolute !important;
         left: -17px;
-        z-index: 1;
         bottom: -30px;
     }
 }
 
+.addBefore {
+    top: -28px;
+    bottom: unset;
+}
+
 .isEditing {
     background-color: rgba(var(--accent-color-transparent), 0.2) !important;
+    border-radius: 8px;
 }

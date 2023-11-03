@@ -1,20 +1,20 @@
 import { Dayjs } from 'dayjs';
 
 export enum BlockType {
-    Input = 'input',
-    TextEditor = 'textEditor',
-    Select = 'select',
-    DateTime = 'dateTime',
-    Date = 'date',
-    CheckBox = 'checkBox',
-    RadioButton = 'radioButton',
-    Number = 'number',
-    User = 'user',
-    UserMultiple = 'userMultiple',
-    Label = 'label',
-    File = 'file'
+    Input,
+    TextEditor,
+    Select,
+    DateTime,
+    Date,
+    CheckBox,
+    RadioButton,
+    Number,
+    Label,
+    File,
+    //User = 'user',
+    //UserMultiple = 'userMultiple',
     //список выбора ?
-    //выбор группы ?
+    //выбор группы юзеров
     //сортировщик проектов ?
     //хранение формулы ?
 }
@@ -28,11 +28,10 @@ export enum BlockName {
     CheckBox = 'чекбокс',
     RadioButton = 'группа радио кнопок',
     Number = 'число',
-    User = 'пользователь',
-    UserMultiple = 'маршрут из пользователей',
     Label = 'лэйбл',
-    File = 'файл'
-    //список выбора ?
+    File = 'файл',
+    //User = 'пользователь',
+    //UserMultiple = 'маршрут из пользователей',
     //выбор группы ?
     //сортировщик проектов ?
     //хранение формулы ?
@@ -86,15 +85,15 @@ export interface NumberBlock extends BlockBase {
     value: number;
 }
 
-export interface UserBlock extends BlockBase {
-    type: BlockType.User;
-    value: string;
-}
+// export interface UserBlock extends BlockBase {
+//     type: BlockType.User;
+//     value: string;
+// }
 
-export interface UserMultipleBlock extends BlockBase {
-    type: BlockType.UserMultiple;
-    value: string;
-}
+// export interface UserMultipleBlock extends BlockBase {
+//     type: BlockType.UserMultiple;
+//     value: string;
+// }
 
 export interface LabelBlock extends BlockBase {
     type: BlockType.Label;
@@ -115,8 +114,8 @@ export type Block =
     CheckBoxBlock |
     RadioButtonBlock |
     NumberBlock |
-    UserBlock | // TODO
-    UserMultipleBlock | // TODO
+    //UserBlock | // TODO
+    //UserMultipleBlock | // TODO
     LabelBlock |
     FileBlock;
 

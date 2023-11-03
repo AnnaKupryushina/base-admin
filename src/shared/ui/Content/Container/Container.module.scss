@@ -1,0 +1,6 @@
+.container {
+    min-height: 100%;
+    display: flex;
+    flex-direction: column;
+    background-color: rgba(var(--middle-light-color-transparent), 0.3);
+}

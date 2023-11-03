@@ -5,9 +5,9 @@ import { useToggle } from 'shared/lib/hooks/useToggle';
 import { getKey } from 'shared/lib/helpers/getKey';
 import { AddButtonIcon } from 'shared/ui/Button/IconButton/AddIconButton';
 
-import { ChooseElementTypeModal } from '../ChooseElementModal/ChooseElementTypeModal';
-import { BlockType } from '../../../model/types/Template';
-import { RenderElement } from './RenderElement';
+import { ChooseElementTypeModal } from './ChooseElementModal/ChooseElementTypeModal';
+import { RenderElement } from './RenderElement/RenderElement';
+import { BlockType } from '../../model/types/Template';
 
 import cls from './FieldsGroup.module.scss';
 
@@ -29,12 +29,14 @@ export const FieldsGroup = ({ className }: { className: string }) => {
 	return (
 		<div className={cn(cls.form, className)}>
 			{/* <ScrollToError /> */}
-			<div className={cls.buttonContainer}>
-				<AddButtonIcon
-					className={cn(cls.add, `add_${order.length ? 'outer' : 'inner'}`)}
-					onClick={() => onAddButtonClick(-1)}
-				/>
-			</div>
+			{!order.length &&
+				<div className={cls.buttonContainer}>
+					<AddButtonIcon
+						className={cn(cls.add, `add_${order.length ? 'outer' : 'inner'}`)}
+						onClick={() => onAddButtonClick(-1)}
+					/>
+				</div>
+			}
 			{order.map(([keyOfBlock, type], index) => (
 				<RenderElement
 					key={keyOfBlock}
@@ -46,11 +48,11 @@ export const FieldsGroup = ({ className }: { className: string }) => {
 				/>
 			))}
 			<ChooseElementTypeModal
+				index={index}
 				keyOfBlock={newBlockKey}
+				setOrder={setOrder}
 				isOpen={isOpen}
 				setToggle={toggleIsOpen}
-				index={index}
-				setOrder={setOrder}
 			/>
 		</div>
 	);

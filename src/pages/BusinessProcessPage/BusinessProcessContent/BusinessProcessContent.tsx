@@ -89,9 +89,9 @@ const BusinessProcessContent = () => {
 			Header: 'Решение',
 			accessor: 'decision',
 		},
-	]
+	];
 
-	return (
+	return ( //кажется эти контейнеры нужно тоже в тейбл компонент перенести.
 		<div className={cls.tableContainer}>
 			<div className={cls.scrollTableContainer}>
 				<Table columns={columns} data={items} />

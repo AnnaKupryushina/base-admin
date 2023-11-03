@@ -3,14 +3,14 @@
   margin-top: 20px;
 }
 
-.businessProcessTable {
-  border-collapse: collapse;
-}
+// .businessProcessTable { // кажется это лишнее
+//     border-collapse: collapse;
+// }
 
 .scrollTableContainer {
-  overflow-x: auto;
+    overflow-x: auto;
 }
 
-.dataCell:hover {
-  background-color:  var(--middle-light-color);
-}
+// .dataCell:hover {
+//     background-color: var(--middle-light-color);
+// }

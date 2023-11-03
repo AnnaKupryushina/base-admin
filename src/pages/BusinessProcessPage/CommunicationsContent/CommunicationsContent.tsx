@@ -1,5 +1,6 @@
-import cls from './CommunicationsContent.module.scss';
 import Table from 'shared/ui/Table/Table';
+
+import cls from './CommunicationsContent.module.scss';
 
 const CommunicationsContent = () => {
 
@@ -28,7 +29,7 @@ const CommunicationsContent = () => {
 			priority: 'Medium',
 			decision: 'Decision 2',
 		},
-	]
+	];
 
 	const columns = [
 		{
@@ -55,7 +56,7 @@ const CommunicationsContent = () => {
 			Header: 'Решение',
 			accessor: 'decision',
 		},
-	]
+	];
 
 	return (
 		<div className={cls.tableContainer}>

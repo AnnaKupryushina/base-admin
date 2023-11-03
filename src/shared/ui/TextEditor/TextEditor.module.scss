@@ -1,9 +1,14 @@
 .label {
     display: block;
+    margin-left: 16px;
 }
 
 .textEditor {
     background-color: var(--light-color);
+
+    div {
+        border-radius: 10px; 
+    }
 }
 
 .hidden {

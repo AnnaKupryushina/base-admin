@@ -1,3 +1,5 @@
 import { createContext } from 'react';
 
-export const EditingContext = createContext({ isEditing: true, index: 0, setOrder: null });
+import { Status } from '../../model/types/Status';
+
+export const EditingContext = createContext({ status: Status.Editing, index: 0, setOrder: null });

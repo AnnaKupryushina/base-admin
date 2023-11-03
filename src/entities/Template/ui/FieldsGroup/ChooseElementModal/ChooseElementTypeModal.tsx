@@ -1,25 +1,20 @@
 import { useState, useCallback, Dispatch, SetStateAction } from 'react';
 
-import { Button, ButtonVariant } from 'shared/ui/Button/Button';
 import { Modal } from 'shared/ui/Modal/Modal';
 import { Select } from 'shared/ui/Select/Select';
+import { Button, ButtonVariant } from 'shared/ui/Button/Button';
 import { insertElement } from 'shared/lib/helpers/array/insertElement';
 
 import { blockTypesOptions } from '../constants';
+import { BlockType } from '../../../model/types/Template';
 
 import cls from './ChooseElementTypeModal.module.scss';
-
-export interface SelectItem {
-	value: string;
-	displayName: string;
-}
-
 interface ChooseElementTypeProps {
     isOpen: boolean;
     keyOfBlock: string;
     setToggle: () => void;
 	index: number;
-	setOrder: Dispatch<SetStateAction<[string, string][]>>;
+	setOrder: Dispatch<SetStateAction<[string, BlockType][]>>;
 }
 
 export const ChooseElementTypeModal = ({
@@ -29,7 +24,7 @@ export const ChooseElementTypeModal = ({
 	setOrder,
 	index,
 }: ChooseElementTypeProps) => {
-	const [blockType, setBlockType] = useState('');
+	const [blockType, setBlockType] = useState<BlockType | string>('');
 
 	const onCancel = useCallback(() => {
 		setBlockType('');
@@ -37,14 +32,14 @@ export const ChooseElementTypeModal = ({
 	}, [setToggle]);
 
 	const addBlock = useCallback(() => {
-		setOrder(order => insertElement(order, index, [keyOfBlock, blockType]));
+		setOrder(order => insertElement(order, index, [keyOfBlock, blockType as BlockType]));
 
 		onCancel();
 	}, [blockType, index, keyOfBlock, onCancel, setOrder]);
 
 	return (
 		<Modal isOpen={isOpen} className={cls.container}>
-			<Select
+			<Select //добавить валидацию, чтобы нельзя было добавить блок без типа
 				className={cls.select}
 				label='Выберите блок'
 				options={blockTypesOptions}

@@ -1,5 +1,7 @@
 .label {
     display: block;
+    margin-left: 8px;
+    margin-bottom: 2px;
 }
 
 .select {
@@ -7,6 +9,21 @@
 
     padding: var(--padding-top-bottom) var(--padding-left-right);
     
-    border: 1px solid var(--accent-color);
+    border: 1px solid rgba(var(--dark-color-transparent), 0.2);
     border-radius: var(--border-radius-min);
+}
+
+.creatsbleSelect {
+    width: 100%;
+
+    padding: 3px var(--padding-left-right) !important;
+    
+    border: 1px solid rgba(var(--dark-color-transparent), 0.2) !important;
+    border-radius: var(--border-radius-min) !important;
+}
+
+.hidden { //make hidden shared class ?
+    opacity: 0;
+    height: 0;
+    z-index: -1;
 }

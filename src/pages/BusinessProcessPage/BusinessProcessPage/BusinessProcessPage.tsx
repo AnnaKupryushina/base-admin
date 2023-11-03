@@ -1,9 +1,9 @@
 import BusinessProcessesIcon from 'shared/assets/icons/businessProcesses.svg';
 import CommunicationsIcon from 'shared/assets/icons/communications.svg';
+import { TabsContainer } from 'shared/ui/Tabs/TabsContainer/TabsContainer';
 
 import BusinessProcessContent from '../BusinessProcessContent/BusinessProcessContent';
 import CommunicationsContent from '../CommunicationsContent/CommunicationsContent';
-import { TabsContainer } from 'shared/ui/Tabs/TabsContainer/TabsContainer';
 
 const tabs = [
 	{
@@ -25,4 +25,3 @@ export const BusinessProcessPage = () => {
 		<TabsContainer tabs={tabs} />
 	);
 };
-

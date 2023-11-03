@@ -3,7 +3,7 @@ import { ChangeEvent, InputHTMLAttributes, RefObject, forwardRef } from 'react';
 import cls from './Radio.module.scss';
 
 export interface RadioProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'value' | 'onChange'> {
-	value?: string;
+	value?: string | number;
     onChange?: (value: string) => void;
 	label?: string;
 	error?: string;
