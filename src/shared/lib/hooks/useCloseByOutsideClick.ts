@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 
 export function useCloseByOutsideClick(
-	ref: React.MutableRefObject<HTMLElement | null>, 
+	ref: React.MutableRefObject<HTMLElement | null>,
 	setOpen: React.Dispatch<React.SetStateAction<boolean>>,
 ) {
 	useEffect(() => {

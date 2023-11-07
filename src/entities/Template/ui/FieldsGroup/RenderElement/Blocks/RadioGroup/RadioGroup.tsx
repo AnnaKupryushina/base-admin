@@ -25,6 +25,7 @@ export const RadioGroup = ({
 				name={`${name}.${BlockPath.Value}`}
 				hidden={status === Status.Editing}
 				disabled={status === Status.Preview}
+				isRegister={status === Status.User}
 			/>
 			<ChangeBlockTypeSelect
 				name={name}

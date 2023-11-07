@@ -39,6 +39,7 @@ export const Input = ({
 				type={getBlockType[type]}
 				hidden={status === Status.Editing}
 				readOnly={status === Status.Preview}
+				isRegister={status === Status.User}
 			/>
 			<ChangeBlockTypeSelect
 				name={name}

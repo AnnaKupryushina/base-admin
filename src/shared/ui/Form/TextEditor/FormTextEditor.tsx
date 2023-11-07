@@ -11,32 +11,45 @@ import cls from '../Form.module.scss';
 export interface FormTextEditorProps extends TextEditorProps {
 	name: string;
 	label?: string;
+	isRegister?: boolean;
 }
 
 const FormTextEditorBase = ({
 	name,
 	label,
+	isRegister = true,
 	...rest
 }: FormTextEditorProps,
 ref: RefObject<ReactQuill>): JSX.Element => {
-	const { control, register, getValues } = useFormContext();
+	const { control, getValues } = useFormContext();
 
 	return (
-		<Controller
-			name={name}
-			control={control}
-			render={({ field, fieldState: { error } }) => (
-				<TextEditor
+		<>
+			{isRegister
+				? 	<Controller
+					name={name}
+					control={control}
+					render={({ field, fieldState: { error } }) => (
+						<TextEditor
+							{...rest}
+							{...field}
+							//ref={ref}
+							label={label ?? getLabel(getValues, name)}
+							error={error?.message}
+							className={cn({ [cls.indents]: !rest.hidden })}
+						/>
+					)}
+				/>
+				:  <TextEditor
 					{...rest}
-					{...register(name)}
-					{...field}
+					name={name}
 					ref={ref}
 					label={label ?? getLabel(getValues, name)}
-					error={error?.message}
+					//error={error?.message}
 					className={cn({ [cls.indents]: !rest.hidden })}
 				/>
-			)}
-		/>
+			}
+		</>
 	);
 };
 

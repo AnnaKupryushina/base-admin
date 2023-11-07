@@ -1,5 +1,6 @@
-import { useState, useCallback } from 'react';
+import { useState, useCallback, useEffect } from 'react';
 import cn from 'classnames';
+import { useForm } from 'react-hook-form';
 
 import { useToggle } from 'shared/lib/hooks/useToggle';
 import { getKey } from 'shared/lib/helpers/getKey';
@@ -12,6 +13,8 @@ import { BlockType } from '../../model/types/Template';
 import cls from './FieldsGroup.module.scss';
 
 export const FieldsGroup = ({ className }: { className: string }) => {
+	const { register } = useForm();
+
 	const [order, setOrder] = useState<[string, BlockType][]>([]);
 	const [newBlockKey, setNewBlockKey] = useState<string>('');
 	const [index, setIndex] = useState<number>(order.length);
@@ -26,6 +29,12 @@ export const FieldsGroup = ({ className }: { className: string }) => {
 		toggleIsOpen();
 	}, [toggleIsOpen]);
 
+	// useEffect(() => {
+	// 	console.log();
+
+	// 	register('order', { value: order });
+	// }, [order, register]);
+
 	return (
 		<div className={cn(cls.form, className)}>
 			{/* <ScrollToError /> */}
@@ -37,6 +46,7 @@ export const FieldsGroup = ({ className }: { className: string }) => {
 					/>
 				</div>
 			}
+			<input {...register('order', { value: order })} style={{ opacity: 0, height: 0 }} />
 			{order.map(([keyOfBlock, type], index) => (
 				<RenderElement
 					key={keyOfBlock}
