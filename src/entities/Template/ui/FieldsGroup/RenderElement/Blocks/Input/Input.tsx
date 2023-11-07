@@ -1,6 +1,6 @@
 import { useContext } from 'react';
 
-import { InputProps as InputPropsShared } from 'shared/ui/Input/Input';
+import { InputProps as InputPropsShared } from 'shared/ui/Input/UncontrolledInput';
 import { FormInput, BlockPath, FormMultiSelect} from 'shared/ui/Form';
 
 import { ChangeBlockTypeSelect } from '../../ChangeBlockTypeSelect/ChangeBlockTypeSelect';

@@ -33,7 +33,6 @@ ref: RefObject<ReactQuill>): JSX.Element => {
 						<TextEditor
 							{...rest}
 							{...field}
-							//ref={ref}
 							label={label ?? getLabel(getValues, name)}
 							error={error?.message}
 							className={cn({ [cls.indents]: !rest.hidden })}

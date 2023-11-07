@@ -1,12 +1,10 @@
-import { InputHTMLAttributes, ChangeEvent, RefObject, forwardRef } from 'react';
+import { InputHTMLAttributes, RefObject, forwardRef } from 'react';
 import cn from 'classnames';
 
 import cls from './Input.module.scss';
 
-export interface InputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'value' | 'onChange'> {
+export interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
     className?: string;
-    value?: string;
-    onChange?: (value: string) => void;
     type?: string;
 	label?: string;
 	error?: string;
@@ -14,8 +12,6 @@ export interface InputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 
 
 export const Input = forwardRef(({
 	className,
-	value,
-	onChange,
 	type = 'text',
 	label,
 	error,
@@ -23,10 +19,6 @@ export const Input = forwardRef(({
 	hidden,
 	...otherProps
 }: InputProps, ref: RefObject<HTMLInputElement>) => {
-	const onChangeHandler = (event: ChangeEvent<HTMLInputElement>) => {
-		onChange?.(event.target.value);
-	};
-
 	return (
 		<div className={className}>
 			{label && !hidden &&
@@ -39,8 +31,6 @@ export const Input = forwardRef(({
 				id={`${name}-input`}
 				name={name}
 				type={type}
-				value={value ?? ''}
-				onChange={onChangeHandler}
 				hidden={hidden}
 			/>
 			{error && <div>{error}</div>}

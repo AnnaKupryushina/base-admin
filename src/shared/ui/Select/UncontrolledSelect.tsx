@@ -1,4 +1,4 @@
-import { SelectHTMLAttributes, ChangeEvent, RefObject, forwardRef } from 'react';
+import { SelectHTMLAttributes, RefObject, forwardRef } from 'react';
 import cn from 'classnames';
 
 import { SelectItem } from './type';
@@ -19,10 +19,8 @@ export enum SelectSize {
 	S = 'size_s'
 }
 
-export interface SelectProps extends Omit<SelectHTMLAttributes<HTMLSelectElement>, 'value' | 'onChange' | 'size'> {
+export interface SelectProps extends Omit<SelectHTMLAttributes<HTMLSelectElement>, 'size'> {
     className?: string;
-    value?: string | number;
-    onChange?: (value: string) => void;
     options: SelectItem[];
     theme?: SelectTheme;
 	size?: SelectSize;
@@ -34,8 +32,6 @@ export interface SelectProps extends Omit<SelectHTMLAttributes<HTMLSelectElement
 
 export const Select = forwardRef(({
 	className,
-	value,
-	onChange,
 	options = [],
 	theme,
 	size,
@@ -44,13 +40,8 @@ export const Select = forwardRef(({
 	name,
 	error,
 	hidden,
-	defaultValue,
 	...otherProps
 }: SelectProps, ref: RefObject<HTMLSelectElement>) => {
-	const onChangeHandler = (event: ChangeEvent<HTMLSelectElement>) => {
-		onChange?.(event.target.value);
-	};
-
 	return (
 		<div className={className}>
 			{label && !hidden &&
@@ -60,9 +51,7 @@ export const Select = forwardRef(({
 				ref={ref}
 				name={name}
 				id={name}
-				onChange={onChangeHandler}
 				className={cn(cls.select, cls[theme], cls[size], { [cls.disabled]: disabled })}
-				value={value ?? defaultValue}
 				disabled={disabled}
 				hidden={hidden}
 				{ ...otherProps }

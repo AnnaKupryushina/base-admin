@@ -5,7 +5,7 @@ import cn from 'classnames';
 import { getSubstrBeforeLastDot } from 'shared/lib/helpers/string/getSubstrBeforeDot';
 import { SelectItem } from 'shared/ui/Select/type';
 
-import { Select, SelectProps } from '../../Select/Select';
+import { Select, SelectProps } from '../../Select/UncontrolledSelect';
 import { BlockPath } from '../types';
 import { getLabel } from '../utils';
 
@@ -22,7 +22,6 @@ export const FormSelectBase = ({
 	name,
 	label,
 	options,
-	onChange,
 	isRegister = true,
 	...rest
 }: FormSelectProps,
@@ -33,8 +32,6 @@ ref: RefObject<HTMLSelectElement>): JSX.Element => {
 		<Select
 			{...rest}
 			{...isRegister ? register(name) : {}}
-			onChange={onChange}
-			disabled={rest.disabled}
 			ref={ref}
 			label={label ?? getLabel(getValues, name)}
 			options={options ?? getValues(`${getSubstrBeforeLastDot(name)}.${BlockPath.Options}`)}

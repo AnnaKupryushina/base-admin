@@ -1,7 +1,7 @@
 import { useContext, useEffect } from 'react';
 import { useFormContext } from 'react-hook-form';
 
-import { BlockPath, FormSelect } from 'shared/ui/Form';
+import { BlockPath, ControlledFormSelect } from 'shared/ui/Form';
 
 import { BlockType } from '../../../../model/types/Template';
 import { blockTypesOptions } from '../../constants';
@@ -22,7 +22,7 @@ export const ChangeBlockTypeSelect = ({ name, defaultValue, hidden }: { name: st
 	}, [defaultValue, path, setValue]);
 
 	return (
-		<FormSelect
+		<ControlledFormSelect
 			name={path}
 			label='Тип блока'
 			defaultValue={defaultValue}
