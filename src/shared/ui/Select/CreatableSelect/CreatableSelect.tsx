@@ -130,6 +130,13 @@ export const CreatableSelect = forwardRef(({
 				styles={colourStyles}
 				isSearchable
 				placeholder='выберите или создайте'
+				getOptionValue={(option: Option) => option.label}
+				getOptionLabel={(option: Option) => option.value}
+				getNewOptionData={(inputValue, optionLabel) => ({
+					id: optionLabel,
+					name: inputValue,
+					__isNew__: true
+				})}
 				//isClearable
 			/>
 		</div>

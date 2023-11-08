@@ -5,18 +5,18 @@ import { useFormContext } from 'react-hook-form';
 import { useToggle } from 'shared/lib/hooks/useToggle';
 import { getKey } from 'shared/lib/helpers/getKey';
 import { AddButtonIcon } from 'shared/ui/Button/IconButton/AddIconButton';
+import { BlockPath } from 'shared/ui/Form';
 
 import { ChooseElementTypeModal } from './ChooseElementModal/ChooseElementTypeModal';
 import { RenderElement } from './RenderElement/RenderElement';
-import { BlockType } from '../../model/types/Template';
 
 import cls from './FieldsGroup.module.scss';
 
 export const FieldsGroup = ({ className }: { className: string }) => {
 	const { register, setValue } = useFormContext();
 
-	const [order, setOrder] = useState<[string, BlockType][]>([]);
-	const [newBlockKey, setNewBlockKey] = useState<string>('');
+	const [order, setOrder] = useState<string[]>([]);
+	const [newBlockKey, setNewBlockKey] = useState('');
 	const [index, setIndex] = useState<number>(order.length);
 
 	const [isOpen, toggleIsOpen] = useToggle(false);
@@ -30,8 +30,10 @@ export const FieldsGroup = ({ className }: { className: string }) => {
 	}, [toggleIsOpen]);
 
 	useEffect(() => {
-		register('order');
-		setValue('order', order);
+		console.log(order);
+
+		register(BlockPath.Order);
+		setValue(BlockPath.Order, [...order]);
 	}, [order, register, setValue]);
 
 	return (
@@ -45,11 +47,10 @@ export const FieldsGroup = ({ className }: { className: string }) => {
 					/>
 				</div>
 			}
-			{order.map(([keyOfBlock, type], index) => (
+			{order.map((keyOfBlock, index) => (
 				<RenderElement
 					key={keyOfBlock}
 					keyOfBlock={keyOfBlock}
-					type={type}
 					onAddButtonClick={onAddButtonClick}
 					index={index}
 					setOrder={setOrder}

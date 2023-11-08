@@ -1,4 +1,3 @@
-import { forwardRef, RefObject } from 'react';
 import { useFormContext } from 'react-hook-form';
 import cn from 'classnames';
 
@@ -18,21 +17,19 @@ export interface FormSelectProps extends Omit<SelectProps, 'label' | 'options' |
 	isRegister?: boolean;
 }
 
-export const FormSelectBase = ({
+export const FormSelect = ({
 	name,
 	label,
 	options,
 	isRegister = true,
 	...rest
-}: FormSelectProps,
-ref: RefObject<HTMLSelectElement>): JSX.Element => {
+}: FormSelectProps): JSX.Element => {
 	const { getValues, register } = useFormContext();
 
 	return (
 		<Select
 			{...rest}
 			{...isRegister ? register(name) : {}}
-			ref={ref}
 			label={label ?? getLabel(getValues, name)}
 			options={options ?? getValues(`${getSubstrBeforeLastDot(name)}.${BlockPath.Options}`)}
 			//error={error?.message}
@@ -40,5 +37,3 @@ ref: RefObject<HTMLSelectElement>): JSX.Element => {
 		/>
 	);
 };
-
-export const FormSelect = forwardRef(FormSelectBase);

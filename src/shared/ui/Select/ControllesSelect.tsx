@@ -1,4 +1,4 @@
-import { SelectHTMLAttributes, ChangeEvent, forwardRef } from 'react';
+import { SelectHTMLAttributes, ChangeEvent, forwardRef, RefObject } from 'react';
 
 import { SelectItem } from './type';
 
@@ -17,7 +17,7 @@ export const Select = forwardRef(({
 	onChange,
 	defaultValue,
 	...otherProps
-}: SelectProps) => {
+}: SelectProps, ref: RefObject<HTMLSelectElement>) => {
 	const onChangeHandler = (event: ChangeEvent<HTMLSelectElement>) => {
 		onChange?.(event.target.value);
 	};
@@ -27,6 +27,7 @@ export const Select = forwardRef(({
 			{...otherProps}
 			onChange={onChangeHandler}
 			value={value ?? defaultValue}
+			ref={ref}
 		/>
 	);
 });

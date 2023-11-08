@@ -1,14 +1,13 @@
-import { FormProvider, UseFormReturn, FieldValues } from 'react-hook-form';
+import { FormProvider, UseFormReturn } from 'react-hook-form';
 
 import { FormInput } from 'shared/ui/Form';
 
 import { FieldsGroup } from './FieldsGroup';
+import { FormData } from '../model/types/FormData';
 
 import cls from './Template.module.scss';
 
-//{ title: string, values: FieldValues, order: string[] }
-
-export const Template = ({ methods }: { methods: UseFormReturn<FieldValues> }) => {
+export const Template = ({ methods }: { methods: UseFormReturn<FormData> }) => {
 	return (
 		<FormProvider {...methods}>
 			<div className={cls.container}>

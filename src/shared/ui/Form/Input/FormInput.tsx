@@ -1,4 +1,3 @@
-import { RefObject, forwardRef } from 'react';
 import { useFormContext } from 'react-hook-form';
 import cn from 'classnames';
 
@@ -13,13 +12,13 @@ export interface FormInputProps extends InputProps {
 	isRegister?: boolean;
 }
 
-const FormInputBase = ({
+export const FormInput = ({
 	name,
 	label,
 	className,
 	isRegister = true,
 	...rest
-}: FormInputProps, ref: RefObject<HTMLInputElement>): JSX.Element => {
+}: FormInputProps): JSX.Element => {
 	const { register, getValues } = useFormContext();
 
 	return (
@@ -32,5 +31,3 @@ const FormInputBase = ({
 		/>
 	);
 };
-
-export const FormInput = forwardRef(FormInputBase);

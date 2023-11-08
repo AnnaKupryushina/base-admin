@@ -5,6 +5,7 @@ import { useFormContext } from 'react-hook-form';
 import { EditButtonIcon } from 'shared/ui/Button/IconButton/EditIconButton';
 import { DeleteButtonIcon } from 'shared/ui/Button/IconButton/DeleteIconButton';
 import { AddButtonIcon } from 'shared/ui/Button/IconButton/AddIconButton';
+import { BlockPath } from 'shared/ui/Form';
 
 import { EditingContext } from '../context';
 import { Input } from './Blocks/Input/Input';
@@ -18,7 +19,11 @@ import { Status } from '../../../model/types/Status';
 
 import cls from '../FieldsGroup.module.scss';
 
-const RenderBlock = ({ type, path }: { type: BlockType, path: string }) => {
+const RenderBlock = ({ path }: { path: string }) => {
+	const { watch } = useFormContext();
+
+	const type: BlockType = watch(`${path}.${BlockPath.Type}`);
+
 	const blocks = {
 		[BlockType.Input]: <Input name={path} />,
 		[BlockType.Select]: <Select name={path} />,
@@ -37,18 +42,17 @@ const RenderBlock = ({ type, path }: { type: BlockType, path: string }) => {
 
 interface RenderBlockProps {
     keyOfBlock: string;
-	type: BlockType;
 	onAddButtonClick: (index: number) => void;
 	index: number;
-	setOrder: Dispatch<SetStateAction<[string, BlockType][]>>;
+	setOrder: Dispatch<SetStateAction<string[]>>;
 }
 
-export const RenderElement = ({ keyOfBlock, type, onAddButtonClick, index, setOrder }: RenderBlockProps) => {
+export const RenderElement = ({ keyOfBlock, onAddButtonClick, index, setOrder }: RenderBlockProps) => {
 	const [status, setStatus] = useState(Status.Editing);
 
 	const { unregister } = useFormContext();
 
-	const path = `values.${keyOfBlock}`;
+	const path = `${BlockPath.Fields}.${keyOfBlock}`;
 
 	return (
 		<EditingContext.Provider value={{ status, index, setOrder }} key={keyOfBlock}>
@@ -58,10 +62,7 @@ export const RenderElement = ({ keyOfBlock, type, onAddButtonClick, index, setOr
 					onClick={() => onAddButtonClick(index - 1)}
 					hidden={status !== Status.Editing}
 				/>
-				<RenderBlock
-					path={path}
-					type={type}
-				/>
+				<RenderBlock path={path} />
 				<EditButtonIcon
 					className={cls.edit}
 					onClick={() => setStatus(status => status === Status.Editing ? Status.Preview : Status.Editing)}
@@ -71,7 +72,7 @@ export const RenderElement = ({ keyOfBlock, type, onAddButtonClick, index, setOr
 					className={cls.delete}
 					onClick={() => {
 						unregister(path);
-						setOrder(order => order.filter(([key]) => key !== keyOfBlock));
+						setOrder(order => order.filter(key => key !== keyOfBlock));
 					}}
 					hidden={status !== Status.Editing}
 				/>
