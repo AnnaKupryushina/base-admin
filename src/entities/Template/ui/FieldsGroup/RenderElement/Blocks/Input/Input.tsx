@@ -46,10 +46,9 @@ export const Input = ({
 				defaultValue={type}
 				hidden={status !== Status.Editing}
 			/>
-			<FormMultiSelect
+			<FormInput
 				label={Labels.Label}
 				name={`${name}.${BlockPath.Label}`}
-				initialOptions={[]}
 				hidden={status !== Status.Editing}
 			/>
 		</>

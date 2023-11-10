@@ -21,7 +21,7 @@ export enum SelectSize {
 
 export interface SelectProps extends Omit<SelectHTMLAttributes<HTMLSelectElement>, 'size'> {
     className?: string;
-    options: SelectItem[];
+    options: (string | SelectItem)[];
     theme?: SelectTheme;
 	size?: SelectSize;
 	disabled?: boolean;
@@ -56,7 +56,13 @@ export const Select = forwardRef(({
 				hidden={hidden}
 				{ ...otherProps }
 			>
-				{options.map(option => <option key={option.value} value={option.value}>{option.label}</option>)}
+				{options.map(option => {
+					if (typeof option === 'string') {
+						return <option key={option} value={option}>{option}</option>;
+					} else {
+						return <option key={option.value} value={option.value}>{option.label}</option>;
+					}
+				})}
 			</select>
 			{error && <div>{error}</div>}
 		</div>

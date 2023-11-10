@@ -74,11 +74,11 @@ const colourStyles: StylesConfig<SelectItem, true> = {
 	}),
 };
 
-const getOption = (value: string): Option => ({ value, label: value });
+const getOption = (value: string): Option => ({ id: value, label: value });
 
 interface Option {
+	id: string;
 	label: string;
-	value: string;
 }
 
 export interface CreatableSelectProps extends Omit<CreatableProps<Option, true, GroupBase<Option>>, 'onChange' | 'isMulti' | 'value'> {
@@ -86,8 +86,8 @@ export interface CreatableSelectProps extends Omit<CreatableProps<Option, true, 
 	label?: string;
 	className?: string;
 	name?: string;
-	onChange?: (value: Option[] | Option) => void;
-	value?: Option[];
+	onChange?: (value: string[] | string) => void;
+	value?: string[] | string;
 	hidden: boolean;
 	isMulti?: boolean;
 }
@@ -105,11 +105,33 @@ export const CreatableSelect = forwardRef(({
 }: CreatableSelectProps, ref: RefObject<Select>) => {
 	const [options, setOptions] = useState(initialOptions);
 
+	const handleChange = (value: Option | Option[]) => {
+		onChange(Array.isArray(value) ? value.map(element => element.id) : value.id);
+	};
+
 	const onCreateOption = (created: string) => {
 		const newOption = getOption(created);
 
-		onChange?.(isMulti ? [...(value ?? []), { ...newOption }] : { ...newOption });
 		setOptions([...options, { ...newOption }]);
+
+		const newValue = isMulti
+			? typeof value === 'string'
+				? [newOption.id]
+				: [...(value ?? []), newOption.id]
+			: newOption.id;
+
+		onChange(newValue);
+	};
+
+	const cleanValue = (value: string | string[]) => {
+		if (typeof value === 'string' && value?.length && !isMulti) {
+			return options.find(option => option.id === value);
+		}
+		else if (isMulti) {
+			return typeof value === 'string'
+				? [{ id: value, label: value }]
+				: value?.map(element => ({ id: element, label: element }));
+		}
 	};
 
 	return (
@@ -123,21 +145,22 @@ export const CreatableSelect = forwardRef(({
 				ref={ref}
 				name={name}
 				options={options}
-				value={value}
-				onChange={onChange}
+				value={cleanValue(value)}
+				//defaultValue={isMulti ? [] : ''}
+				onChange={handleChange}
 				onCreateOption={onCreateOption}
 				classNames={{ control: () => cls.creatsbleSelect }}
 				styles={colourStyles}
 				isSearchable
 				placeholder='выберите или создайте'
-				getOptionValue={(option: Option) => option.label}
-				getOptionLabel={(option: Option) => option.value}
+				getOptionValue={(option: Option) => option.id}
+				getOptionLabel={(option: Option) => option.label}
 				getNewOptionData={(inputValue, optionLabel) => ({
 					id: optionLabel,
-					name: inputValue,
+					label: inputValue,
 					__isNew__: true
 				})}
-				//isClearable
+				isClearable
 			/>
 		</div>
 	);

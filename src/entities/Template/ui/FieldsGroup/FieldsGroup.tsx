@@ -30,8 +30,6 @@ export const FieldsGroup = ({ className }: { className: string }) => {
 	}, [toggleIsOpen]);
 
 	useEffect(() => {
-		console.log(order);
-
 		register(BlockPath.Order);
 		setValue(BlockPath.Order, [...order]);
 	}, [order, register, setValue]);

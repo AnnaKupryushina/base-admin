@@ -1,6 +1,6 @@
 import { useContext } from 'react';
 
-import { FormSelect, FormMultiSelect, BlockPath } from 'shared/ui/Form';
+import { FormSelect, FormMultiSelect, BlockPath, FormInput } from 'shared/ui/Form';
 
 import { ChangeBlockTypeSelect } from '../../ChangeBlockTypeSelect/ChangeBlockTypeSelect';
 import { EditingContext } from '../../../context';
@@ -32,10 +32,9 @@ export const Select = ({
 				defaultValue={BlockType.Select}
 				hidden={status !== Status.Editing}
 			/>
-			<FormMultiSelect
+			<FormInput
 				label={Labels.Label}
 				name={`${name}.${BlockPath.Label}`}
-				initialOptions={[]}
 				hidden={status !== Status.Editing}
 			/>
 			<FormMultiSelect

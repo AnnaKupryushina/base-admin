@@ -20,7 +20,6 @@ const FormMultiSelectBase = ({
 	name,
 	label,
 	hidden,
-	//isMulti,
 	isRegister = true,
 	...rest
 }: FormSelectProps,
@@ -41,7 +40,6 @@ ref: RefObject<Select>): JSX.Element => {
 							//error={error?.message}
 							className={cn({ [cls.indents]: !hidden })}
 							hidden={hidden}
-							//isMulti={isMulti}
 						/>
 					)}
 				/>
@@ -52,7 +50,6 @@ ref: RefObject<Select>): JSX.Element => {
 					//error={error?.message}
 					className={cn({ [cls.indents]: !hidden })}
 					hidden={hidden}
-					//isMulti={isMulti}
 				/>
 			}
 		</>
