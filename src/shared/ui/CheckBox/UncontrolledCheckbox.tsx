@@ -1,0 +1,32 @@
+import { InputHTMLAttributes, RefObject, forwardRef } from 'react';
+import cn from 'classnames';
+
+import cls from './CheckBox.module.scss';
+
+export interface CheckBoxProps extends InputHTMLAttributes<HTMLInputElement> {
+    className?: string;
+	label?: string;
+	error?: string;
+}
+
+export const UncontrolledCheckBox = forwardRef(({
+	className,
+	label,
+	//error,
+	name,
+	hidden,
+	...otherProps
+}: CheckBoxProps, ref: RefObject<HTMLInputElement>) => {
+	return (
+		<div className={cn(className, { [cls.hidden]: hidden })}>
+			<input
+				type='checkbox'
+				id={name}
+				name={name}
+				ref={ref}
+				{ ...otherProps }
+			/>
+			<label htmlFor={name} className={cls.label}>{label}</label>
+		</div>
+	);
+});
