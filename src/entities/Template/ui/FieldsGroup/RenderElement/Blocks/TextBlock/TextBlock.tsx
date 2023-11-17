@@ -7,6 +7,7 @@ import { BlockType } from '../../../../../model/types/Template';
 import { Labels } from '../../../../../model/types/Labels';
 import { Status } from '../../../../../model/types/Status';
 import { EditingContext } from '../../../context';
+import { Validation } from '../../Validation/Validation';
 
 interface TextBlockProps {
 	name: string;
@@ -36,6 +37,10 @@ export const TextBlock = ({
 				label={Labels.Label}
 				name={`${name}.${BlockPath.Label}`}
 				hidden={status !== Status.Editing}
+			/>
+			<Validation
+				name={name}
+				validation={{ required: true }}
 			/>
 		</>
 	);

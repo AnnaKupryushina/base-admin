@@ -7,6 +7,7 @@ import { EditingContext } from '../../../context';
 import { BlockType } from '../../../../../model/types/Template';
 import { Labels } from '../../../../../model/types/Labels';
 import { Status } from '../../../../../model/types/Status';
+import { Validation } from '../../Validation/Validation';
 
 interface CheckBoxProps {
 	name: string;
@@ -37,6 +38,11 @@ export const CheckBox = ({
 				name={`${name}.${BlockPath.Label}`}
 				hidden={status !== Status.Editing}
 			/>
+			<Validation
+				name={name}
+				validation={{ required: true }}
+			/>
+
 		</>
 	);
 };

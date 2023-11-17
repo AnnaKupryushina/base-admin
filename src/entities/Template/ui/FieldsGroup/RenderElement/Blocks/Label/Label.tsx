@@ -8,6 +8,7 @@ import { EditingContext } from '../../../context';
 import { BlockType } from '../../../../../model/types/Template';
 import { Labels } from '../../../../../model/types/Labels';
 import { Status } from '../../../../../model/types/Status';
+import { Validation } from '../../Validation/Validation';
 
 interface LabelProps {
 	name: string;
@@ -53,6 +54,11 @@ export const Label = ({
 				isMulti={true}
 				hidden={status !== Status.Editing}
 			/>
+			<Validation
+				name={name}
+				validation={{ required: true }}
+			/>
+
 		</>
 	);
 };
