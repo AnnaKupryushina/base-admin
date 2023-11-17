@@ -1,4 +1,4 @@
-import { SelectHTMLAttributes, RefObject, forwardRef } from 'react';
+import { SelectHTMLAttributes, RefObject, forwardRef, useState, Fragment } from 'react';
 import cn from 'classnames';
 
 import { SelectItem } from './type';
@@ -42,6 +42,8 @@ export const Select = forwardRef(({
 	hidden,
 	...otherProps
 }: SelectProps, ref: RefObject<HTMLSelectElement>) => {
+	const [showDescription, setShowDescription] = useState(false);
+
 	return (
 		<div className={className}>
 			{label && !hidden &&
@@ -57,11 +59,26 @@ export const Select = forwardRef(({
 				{ ...otherProps }
 			>
 				{options.map(option => {
-					if (typeof option === 'string') {
-						return <option key={option} value={option}>{option}</option>;
-					} else {
-						return <option key={option.value} value={option.value}>{option.label}</option>;
-					}
+					const element = {
+						value: typeof option === 'string' ? option : option.value,
+						label: typeof option === 'string' ? option : option.label,
+						description: typeof option === 'string' ? '' : option.description,
+					};
+
+					return (
+						// <optgroup key={element.value} className={cls.description}>
+						<option
+							key={element.value}
+							value={element.value}
+							onMouseEnter={() => setShowDescription(true)}
+							onMouseLeave={() => setShowDescription(false)}
+							data-description={element.description}
+						>
+							{element.label}
+						</option>
+					// {/* <option disabled className={cn(cls.description, cls.hidden, { [cls.hidden]: showDescription })}>{element.description}</option> */}
+						// </optgroup>
+					);
 				})}
 			</select>
 			{error && <div>{error}</div>}

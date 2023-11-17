@@ -27,3 +27,15 @@
     height: 0;
     z-index: -1;
 }
+
+.description {
+    font-size: 12px;
+
+    &:hover {
+        background-color: red;
+    }
+}
+
+.description:hover {
+    background-color: red;
+}
