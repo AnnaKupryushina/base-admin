@@ -13,36 +13,46 @@ export interface FormSelectProps extends CreatableSelectProps {
 	label?: string;
 	hidden: boolean;
 	isMulti?: boolean;
+	isRegister?: boolean;
 }
 
 const FormMultiSelectBase = ({
 	name,
 	label,
 	hidden,
-	isMulti,
+	isRegister = true,
 	...rest
 }: FormSelectProps,
 ref: RefObject<Select>): JSX.Element => {
-	const { control, register, getValues } = useFormContext();
+	const { control, getValues } = useFormContext();
 
 	return (
-		<Controller
-			name={name}
-			control={control}
-			render={({ field, fieldState: { error } }) => (
-				<CreatableSelect
+		<>
+			{isRegister
+				? 	<Controller
+					name={name}
+					control={control}
+					render={({ field, fieldState: { error } }) => (
+						<CreatableSelect
+							{...rest}
+							{...field}
+							label={label ?? getLabel(getValues, name)}
+							//error={error?.message}
+							className={cn({ [cls.indents]: !hidden })}
+							hidden={hidden}
+						/>
+					)}
+				/>
+				: <CreatableSelect
 					{...rest}
-					{...register(name)}
-					{...field}
 					ref={ref}
 					label={label ?? getLabel(getValues, name)}
 					//error={error?.message}
 					className={cn({ [cls.indents]: !hidden })}
 					hidden={hidden}
-					isMulti={isMulti}
 				/>
-			)}
-		/>
+			}
+		</>
 	);
 };
 

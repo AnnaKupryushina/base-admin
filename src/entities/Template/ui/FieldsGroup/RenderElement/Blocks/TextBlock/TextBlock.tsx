@@ -25,6 +25,7 @@ export const TextBlock = ({
 				name={`${name}.${BlockPath.Value}`}
 				hidden={status === Status.Editing}
 				readOnly={status === Status.Preview}
+				isRegister={status === Status.User}
 			/>
 			<ChangeBlockTypeSelect
 				name={name}

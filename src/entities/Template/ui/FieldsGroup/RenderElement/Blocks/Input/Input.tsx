@@ -1,6 +1,6 @@
 import { useContext } from 'react';
 
-import { InputProps as InputPropsShared } from 'shared/ui/Input/Input';
+import { InputProps as InputPropsShared } from 'shared/ui/Input/UncontrolledInput';
 import { FormInput, BlockPath, FormMultiSelect} from 'shared/ui/Form';
 
 import { ChangeBlockTypeSelect } from '../../ChangeBlockTypeSelect/ChangeBlockTypeSelect';
@@ -39,16 +39,16 @@ export const Input = ({
 				type={getBlockType[type]}
 				hidden={status === Status.Editing}
 				readOnly={status === Status.Preview}
+				isRegister={status === Status.User}
 			/>
 			<ChangeBlockTypeSelect
 				name={name}
 				defaultValue={type}
 				hidden={status !== Status.Editing}
 			/>
-			<FormMultiSelect
+			<FormInput
 				label={Labels.Label}
 				name={`${name}.${BlockPath.Label}`}
-				initialOptions={[]}
 				hidden={status !== Status.Editing}
 			/>
 		</>

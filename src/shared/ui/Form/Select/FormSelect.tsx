@@ -1,11 +1,10 @@
-import { forwardRef, RefObject } from 'react';
-import { Controller, useFormContext } from 'react-hook-form';
+import { useFormContext } from 'react-hook-form';
 import cn from 'classnames';
 
-import { getSubstrBeforeDot } from 'shared/lib/helpers/string/getSubstrBeforeDot';
+import { getSubstrBeforeLastDot } from 'shared/lib/helpers/string/getSubstrBeforeDot';
 import { SelectItem } from 'shared/ui/Select/type';
 
-import { Select, SelectProps } from '../../Select/Select';
+import { Select, SelectProps } from '../../Select/UncontrolledSelect';
 import { BlockPath } from '../types';
 import { getLabel } from '../utils';
 
@@ -15,41 +14,26 @@ export interface FormSelectProps extends Omit<SelectProps, 'label' | 'options' |
 	name: string;
 	label?: string;
 	options?: SelectItem[];
+	isRegister?: boolean;
 }
 
-const FormSelectBase = ({
+export const FormSelect = ({
 	name,
 	label,
 	options,
-	onChange,
+	isRegister = true,
 	...rest
-}: FormSelectProps,
-ref: RefObject<HTMLSelectElement>): JSX.Element => {
-	const { control, register, getValues } = useFormContext();
+}: FormSelectProps): JSX.Element => {
+	const { getValues, register } = useFormContext();
 
 	return (
-		<Controller
-			name={name}
-			control={control}
-			render={({ field, fieldState: { error } }) => (
-				<Select
-					{...rest}
-					{...register(name)}
-					{...field}
-					onChange={(value) => {
-						field.onChange(value);
-						onChange?.(value);
-					}}
-					disabled={field.disabled || rest.disabled}
-					ref={ref}
-					label={label ?? getLabel(getValues, name)}
-					options={options ?? getValues(`${getSubstrBeforeDot(name)}.${BlockPath.Options}`)}
-					error={error?.message}
-					className={cn({ [cls.indents]: !rest.hidden })}
-				/>
-			)}
+		<Select
+			{...rest}
+			{...isRegister ? register(name) : {}}
+			label={label ?? getLabel(getValues, name)}
+			options={options ?? getValues(`${getSubstrBeforeLastDot(name)}.${BlockPath.Options}`)}
+			//error={error?.message}
+			className={cn({ [cls.indents]: !rest.hidden })}
 		/>
 	);
 };
-
-export const FormSelect = forwardRef(FormSelectBase);

@@ -1,3 +1,4 @@
+import { Route } from 'shared/configs/routes';
 import { ContentHeader, Content, Container } from 'shared/ui/Content';
 
 //import cls from './Templates.module.scss';
@@ -13,6 +14,11 @@ const PRIMARY_BUTTON = {
 	route: '0',
 };
 
+const SECONDARY_BUTTON = {
+	text: 'Компоненты',
+	route: `/${Route.Templates}/${Route.TemplateComponents}`,
+};
+
 interface TemplatesPageProps {
 	className: string;
 }
@@ -23,6 +29,7 @@ export const TemplatesPage = ({ className }: TemplatesPageProps) => {
 			<ContentHeader
 				title='Шаблоны'
 				primaryButton={PRIMARY_BUTTON}
+				secondaryButton={SECONDARY_BUTTON}
 			/>
 			<Content>
 				<div>

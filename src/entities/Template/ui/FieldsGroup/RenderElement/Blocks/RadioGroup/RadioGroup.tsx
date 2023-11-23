@@ -1,6 +1,6 @@
 import { useContext } from 'react';
 
-import { FormRadioGroup, BlockPath, FormMultiSelect } from 'shared/ui/Form';
+import { FormRadioGroup, BlockPath, FormMultiSelect, FormInput } from 'shared/ui/Form';
 
 import { ChangeBlockTypeSelect } from '../../ChangeBlockTypeSelect/ChangeBlockTypeSelect';
 import { EditingContext } from '../../../context';
@@ -25,16 +25,16 @@ export const RadioGroup = ({
 				name={`${name}.${BlockPath.Value}`}
 				hidden={status === Status.Editing}
 				disabled={status === Status.Preview}
+				isRegister={status === Status.User}
 			/>
 			<ChangeBlockTypeSelect
 				name={name}
 				defaultValue={BlockType.RadioButton}
 				hidden={status !== Status.Editing}
 			/>
-			<FormMultiSelect
+			<FormInput
 				label={Labels.Label}
 				name={`${name}.${BlockPath.Label}`}
-				initialOptions={[]}
 				hidden={status !== Status.Editing}
 			/>
 			<FormMultiSelect

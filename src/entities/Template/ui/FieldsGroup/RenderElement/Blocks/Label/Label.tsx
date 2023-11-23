@@ -22,8 +22,10 @@ export const Label = ({
 	const { status } = useContext(EditingContext);
 
 	useEffect(() => {
-		register(`${name}.${BlockPath.Label}`, { [name]: { label: 'Label' } });
-		setValue(`${name}.${BlockPath.Label}`, 'Label');
+		const path = `${name}.${BlockPath.Label}`;
+
+		register(path, { [name]: { label: 'Label' } });
+		setValue(path, 'Label');
 	}, [name, register, getValues, setValue]);
 
 	return (
@@ -36,6 +38,7 @@ export const Label = ({
 				isMulti={true}
 				hidden={status === Status.Editing}
 				isDisabled={status === Status.Preview}
+				isRegister={status === Status.User}
 			/>
 			<ChangeBlockTypeSelect
 				name={name}

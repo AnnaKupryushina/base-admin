@@ -21,7 +21,7 @@ const FormMultiInputBase = ({ //TODO check and fix
 	...rest
 }: FormInputProps,
 ref: RefObject<Select>): JSX.Element => {
-	const { control, register, getValues } = useFormContext();
+	const { control, getValues } = useFormContext();
 
 	return (
 		<Controller
@@ -30,7 +30,6 @@ ref: RefObject<Select>): JSX.Element => {
 			render={({ field, fieldState: { error } }) => (
 				<CreatableSelect
 					{...rest}
-					{...register(name)}
 					{...field}
 					ref={ref}
 					label={label ?? getLabel(getValues, name)}

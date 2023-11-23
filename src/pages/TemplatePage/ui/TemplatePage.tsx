@@ -3,7 +3,7 @@ import { useForm, UseFormProps } from 'react-hook-form';
 
 import { ContentHeader, Content, Container } from 'shared/ui/Content';
 import { Route } from 'shared/configs/routes';
-import { Template } from 'entities/Template';
+import { Template, FormData } from 'entities/Template';
 
 //import { validationSchema } from './FieldsGroup/validationSchema';
 
@@ -25,12 +25,12 @@ interface TemplatePageProps {
 }
 
 export const TemplatePage = ({ className }: TemplatePageProps) => {
-	const onSubmit = (data: object) => {
+	const onSubmit = (data: FormData) => {
 		console.log(data);
 		//navigate(`/${Route.Templates}`);
 	};
 
-	const methods = useForm({
+	const methods = useForm<FormData>({
 		...FORM_CONFIG,
 		//resolver: yupResolver(validationSchema),
 	});

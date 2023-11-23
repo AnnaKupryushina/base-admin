@@ -1,10 +1,11 @@
 import { Dispatch, SetStateAction, useState } from 'react';
 import cn from 'classnames';
-import { useForm } from 'react-hook-form';
+import { useFormContext } from 'react-hook-form';
 
 import { EditButtonIcon } from 'shared/ui/Button/IconButton/EditIconButton';
 import { DeleteButtonIcon } from 'shared/ui/Button/IconButton/DeleteIconButton';
 import { AddButtonIcon } from 'shared/ui/Button/IconButton/AddIconButton';
+import { BlockPath } from 'shared/ui/Form';
 
 import { EditingContext } from '../context';
 import { Input } from './Blocks/Input/Input';
@@ -18,19 +19,22 @@ import { Status } from '../../../model/types/Status';
 
 import cls from '../FieldsGroup.module.scss';
 
-const RenderBlock = ({ type, keyOfBlock }: { type: BlockType, keyOfBlock: string }) => {
-	const blocks = {
-		[BlockType.Input]: <Input name={keyOfBlock} />,
-		[BlockType.Select]: <Select name={keyOfBlock} />,
-		[BlockType.TextEditor]: <TextBlock name={keyOfBlock} />,
-		[BlockType.Date]: <Input name={keyOfBlock} type={BlockType.Date} />,
-		[BlockType.DateTime]: <Input name={keyOfBlock} type={BlockType.DateTime} />,
-		[BlockType.Number]: <Input name={keyOfBlock} type={BlockType.Number} />,
-		[BlockType.Label]: <Label name={keyOfBlock} />,
-		[BlockType.CheckBox]: <CheckBox name={keyOfBlock} />,
-		[BlockType.RadioButton]: <RadioGroup name={keyOfBlock} />,
-		[BlockType.File]: <Input name={keyOfBlock} type={BlockType.File} />,
+const RenderBlock = ({ path }: { path: string }) => {
+	const { watch } = useFormContext();
 
+	const type: BlockType = watch(`${path}.${BlockPath.Type}`);
+
+	const blocks = {
+		[BlockType.Input]: <Input name={path} />,
+		[BlockType.Select]: <Select name={path} />,
+		[BlockType.TextEditor]: <TextBlock name={path} />,
+		[BlockType.Date]: <Input name={path} type={BlockType.Date} />,
+		[BlockType.DateTime]: <Input name={path} type={BlockType.DateTime} />,
+		[BlockType.Number]: <Input name={path} type={BlockType.Number} />,
+		[BlockType.Label]: <Label name={path} />,
+		[BlockType.CheckBox]: <CheckBox name={path} />,
+		[BlockType.RadioButton]: <RadioGroup name={path} />,
+		[BlockType.File]: <Input name={path} type={BlockType.File} />,
 	};
 
 	return blocks[type];
@@ -38,16 +42,17 @@ const RenderBlock = ({ type, keyOfBlock }: { type: BlockType, keyOfBlock: string
 
 interface RenderBlockProps {
     keyOfBlock: string;
-	type: BlockType;
 	onAddButtonClick: (index: number) => void;
 	index: number;
-	setOrder: Dispatch<SetStateAction<[string, BlockType][]>>;
+	setOrder: Dispatch<SetStateAction<string[]>>;
 }
 
-export const RenderElement = ({ keyOfBlock, type, onAddButtonClick, index, setOrder }: RenderBlockProps) => {
+export const RenderElement = ({ keyOfBlock, onAddButtonClick, index, setOrder }: RenderBlockProps) => {
 	const [status, setStatus] = useState(Status.Editing);
 
-	const { unregister } = useForm();
+	const { unregister } = useFormContext();
+
+	const path = `${BlockPath.Fields}.${keyOfBlock}`;
 
 	return (
 		<EditingContext.Provider value={{ status, index, setOrder }} key={keyOfBlock}>
@@ -57,10 +62,7 @@ export const RenderElement = ({ keyOfBlock, type, onAddButtonClick, index, setOr
 					onClick={() => onAddButtonClick(index - 1)}
 					hidden={status !== Status.Editing}
 				/>
-				<RenderBlock
-					keyOfBlock={keyOfBlock}
-					type={type}
-				/>
+				<RenderBlock path={path} />
 				<EditButtonIcon
 					className={cls.edit}
 					onClick={() => setStatus(status => status === Status.Editing ? Status.Preview : Status.Editing)}
@@ -69,8 +71,8 @@ export const RenderElement = ({ keyOfBlock, type, onAddButtonClick, index, setOr
 				<DeleteButtonIcon
 					className={cls.delete}
 					onClick={() => {
-						unregister(keyOfBlock);
-						setOrder(order => order.filter(([key]) => key !== keyOfBlock));
+						unregister(path);
+						setOrder(order => order.filter(key => key !== keyOfBlock));
 					}}
 					hidden={status !== Status.Editing}
 				/>

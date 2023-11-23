@@ -1,8 +1,8 @@
 import { forwardRef, RefObject } from 'react';
-import { Controller, useFormContext } from 'react-hook-form';
+import { useFormContext } from 'react-hook-form';
 import cn from 'classnames';
 
-import { getSubstrBeforeDot } from 'shared/lib/helpers/string/getSubstrBeforeDot';
+import { getSubstrBeforeLastDot } from 'shared/lib/helpers/string/getSubstrBeforeDot';
 
 import { RadioGroup, RadioGroupProps } from '../../Radio/RadioGroup/RadioGroup';
 import { BlockPath } from '../types';
@@ -13,32 +13,27 @@ import cls from '../Form.module.scss';
 export interface FormRadioGroupProps extends RadioGroupProps {
 	name: string;
 	label?: string;
+	isRegister?: boolean;
 }
 
 const FormRadioGroupBase = ({
 	name,
 	label,
+	isRegister,
 	...rest
 }: FormRadioGroupProps,
 ref: RefObject<HTMLInputElement>): JSX.Element => {
-	const { control, register, getValues } = useFormContext();
+	const { register, getValues } = useFormContext();
 
 	return (
-		<Controller
-			name={name}
-			control={control}
-			render={({ field, fieldState: { error } }) => (
-				<RadioGroup
-					{...rest}
-					{...register(name)}
-					{...field}
-					ref={ref}
-					label={label ?? getLabel(getValues, name)}
-					options={getValues(`${getSubstrBeforeDot(name)}.${BlockPath.Options}`)}
-					error={error?.message}
-					className={cn({ [cls.indents]: !rest.hidden })}
-				/>
-			)}
+		<RadioGroup
+			{...rest}
+			{...isRegister ? register(name) : {}}
+			ref={ref}
+			label={label ?? getLabel(getValues, name)}
+			options={getValues(`${getSubstrBeforeLastDot(name)}.${BlockPath.Options}`)}
+			//error={error?.message}
+			className={cn({ [cls.indents]: !rest.hidden })}
 		/>
 	);
 };
