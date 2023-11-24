@@ -11,12 +11,14 @@ const tabs = [
 		icon: BusinessProcessesIcon,
 		content: BusinessProcessContent,
 		buttonText: 'Добавить Бизнес-процесс',
+		dropdownChoices: ['Служебная записка', 'Заявка на приобретение', 'Послание'],
 	},
 	{ 
 		title: 'Коммуникации', 
 		icon: CommunicationsIcon, 
 		content: CommunicationsContent, 
 		buttonText: 'Добавить Коммуникацию',
+		dropdownChoices: ['Задача'],
 	}
 ];
 

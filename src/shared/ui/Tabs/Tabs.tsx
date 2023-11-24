@@ -8,6 +8,7 @@ export interface Tab {
   icon: FC<React.SVGProps<SVGSVGElement>>;
   content: () => JSX.Element;
   buttonText: string;
+  dropdownChoices?: string[];
 }
 
 interface TabsProps {
