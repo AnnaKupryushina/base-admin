@@ -6,7 +6,7 @@ import { getSubstrBeforeLastDot } from 'shared/lib/helpers/string/getSubstrBefor
 
 import { RadioGroup, RadioGroupProps } from '../../Radio/RadioGroup/RadioGroup';
 import { BlockPath } from '../types';
-import { getLabel } from '../utils';
+import { getLabel, getValidation } from '../utils';
 
 import cls from '../Form.module.scss';
 
@@ -28,7 +28,7 @@ ref: RefObject<HTMLInputElement>): JSX.Element => {
 	return (
 		<RadioGroup
 			{...rest}
-			{...isRegister ? register(name) : {}}
+			{...isRegister ? register(name, getValidation(getValues, name)) : {}}
 			ref={ref}
 			label={label ?? getLabel(getValues, name)}
 			options={getValues(`${getSubstrBeforeLastDot(name)}.${BlockPath.Options}`)}

@@ -2,7 +2,7 @@ import { useFormContext } from 'react-hook-form';
 import cn from 'classnames';
 
 import { UncontrolledCheckBox as CheckBox, CheckBoxProps } from '../../CheckBox/UncontrolledCheckbox';
-import { getLabel } from '../utils';
+import { getLabel, getValidation } from '../utils';
 
 import cls from '../Form.module.scss';
 
@@ -23,7 +23,7 @@ export const FormCheckBox = ({
 	return (
 		<CheckBox
 			{...rest}
-			{...isRegister ? register(name) : {}}
+			{...isRegister ? register(name, getValidation(getValues, name)) : {}}
 			label={label ?? getLabel(getValues, name)}
 			//error={error?.message}
 			className={cn({ [cls.indents]: !rest.hidden })}

@@ -81,7 +81,7 @@ export const Select = forwardRef(({
 					);
 				})}
 			</select>
-			{error && <div>{error}</div>}
+			{error && <div role='alert'>{error}</div>}
 		</div>
 	);
 });

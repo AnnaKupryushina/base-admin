@@ -7,7 +7,7 @@ export enum BlockPath {
     Order = 'order',
 }
 
-export enum ValidaionPath {
+export enum ValidationPath {
     Required = 'required',
     MaxLength = 'maxLength'
 }

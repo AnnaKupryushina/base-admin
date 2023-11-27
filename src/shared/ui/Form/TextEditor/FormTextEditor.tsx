@@ -4,7 +4,7 @@ import ReactQuill from 'react-quill';
 import cn from 'classnames';
 
 import { TextEditor, TextEditorProps } from '../../TextEditor/TextEditor';
-import { getLabel } from '../utils';
+import { getLabel, getValidation } from '../utils';
 
 import cls from '../Form.module.scss';
 
@@ -29,6 +29,7 @@ ref: RefObject<ReactQuill>): JSX.Element => {
 				? 	<Controller
 					name={name}
 					control={control}
+					rules={getValidation(getValues, name)}
 					render={({ field, fieldState: { error } }) => (
 						<TextEditor
 							{...rest}

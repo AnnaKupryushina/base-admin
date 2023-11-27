@@ -2,7 +2,7 @@ import { useFormContext } from 'react-hook-form';
 import cn from 'classnames';
 
 import { Input, InputProps } from '../../Input/UncontrolledInput';
-import { getLabel } from '../utils';
+import { getLabel, getValidation } from '../utils';
 
 import cls from '../Form.module.scss';
 
@@ -19,14 +19,17 @@ export const FormInput = ({
 	isRegister = true,
 	...rest
 }: FormInputProps): JSX.Element => {
-	const { register, getValues } = useFormContext();
+	const { register, getValues, formState: { errors } } = useFormContext();
+
+	//console.log(getValidation(getValues, name));
+	//console.log(errors);
 
 	return (
 		<Input
 			{...rest}
-			{...isRegister ? register(name) : {}}
+			{...isRegister ? register(name, getValidation(getValues, name)) : {}}
 			label={label ?? getLabel(getValues, name)}
-			//error={error?.message}
+			error={errors?.[name]?.message}
 			className={cn(className, { [cls.indents]: !rest.hidden })}
 		/>
 	);

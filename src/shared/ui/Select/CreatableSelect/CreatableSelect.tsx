@@ -90,6 +90,7 @@ export interface CreatableSelectProps extends Omit<CreatableProps<Option, true, 
 	value?: string[] | string;
 	hidden: boolean;
 	isMulti?: boolean;
+	error?: string;
 }
 
 export const CreatableSelect = forwardRef(({
@@ -101,9 +102,12 @@ export const CreatableSelect = forwardRef(({
 	value,
 	hidden,
 	isMulti = false,
+	error,
 	...rest
 }: CreatableSelectProps, ref: RefObject<Select>) => {
 	const [options, setOptions] = useState(initialOptions);
+
+	//console.log(error);
 
 	const handleChange = (value: Option | Option[]) => {
 		onChange(Array.isArray(value) ? value.map(element => element.id) : value.id);
@@ -162,6 +166,9 @@ export const CreatableSelect = forwardRef(({
 				})}
 				isClearable
 			/>
+			{typeof error === 'string' &&
+				<div role='alert' className={cls.error}>{error}</div>
+			}
 		</div>
 	);
 });

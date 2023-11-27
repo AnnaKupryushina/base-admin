@@ -42,7 +42,6 @@ export const CheckBox = ({
 				name={name}
 				validation={{ required: true }}
 			/>
-
 		</>
 	);
 };

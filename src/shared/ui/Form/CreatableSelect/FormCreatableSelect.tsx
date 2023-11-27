@@ -4,7 +4,7 @@ import cn from 'classnames';
 import Select from 'react-select/dist/declarations/src/Select';
 
 import { CreatableSelect, CreatableSelectProps } from '../../Select/CreatableSelect/CreatableSelect';
-import { getLabel } from '../utils';
+import { getLabel, getValidation } from '../utils';
 
 import cls from '../Form.module.scss';
 
@@ -32,12 +32,13 @@ ref: RefObject<Select>): JSX.Element => {
 				? 	<Controller
 					name={name}
 					control={control}
+					rules={getValidation(getValues, name)}
 					render={({ field, fieldState: { error } }) => (
 						<CreatableSelect
 							{...rest}
 							{...field}
 							label={label ?? getLabel(getValues, name)}
-							//error={error?.message}
+							error={error?.message}
 							className={cn({ [cls.indents]: !hidden })}
 							hidden={hidden}
 						/>

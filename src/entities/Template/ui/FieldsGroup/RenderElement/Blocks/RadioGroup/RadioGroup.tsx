@@ -49,7 +49,6 @@ export const RadioGroup = ({
 				name={name}
 				validation={{ required: true }}
 			/>
-
 		</>
 	);
 };

@@ -6,7 +6,7 @@ import { SelectItem } from 'shared/ui/Select/type';
 
 import { Select, SelectProps } from '../../Select/UncontrolledSelect';
 import { BlockPath } from '../types';
-import { getLabel } from '../utils';
+import { getLabel, getValidation } from '../utils';
 
 import cls from '../Form.module.scss';
 
@@ -29,7 +29,7 @@ export const FormSelect = ({
 	return (
 		<Select
 			{...rest}
-			{...isRegister ? register(name) : {}}
+			{...isRegister ? register(name, getValidation(getValues, name)) : {}}
 			label={label ?? getLabel(getValues, name)}
 			options={options ?? getValues(`${getSubstrBeforeLastDot(name)}.${BlockPath.Options}`)}
 			//error={error?.message}

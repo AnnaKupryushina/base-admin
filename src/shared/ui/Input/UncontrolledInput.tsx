@@ -1,5 +1,6 @@
 import { InputHTMLAttributes, RefObject, forwardRef } from 'react';
 import cn from 'classnames';
+import { FieldError, Merge, FieldErrorsImpl } from 'react-hook-form';
 
 import cls from './Input.module.scss';
 
@@ -7,7 +8,7 @@ export interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
     className?: string;
     type?: string;
 	label?: string;
-	error?: string;
+	error?: string | FieldError | Merge<FieldError, FieldErrorsImpl<any>>;
 }
 
 export const Input = forwardRef(({
@@ -19,6 +20,9 @@ export const Input = forwardRef(({
 	hidden,
 	...otherProps
 }: InputProps, ref: RefObject<HTMLInputElement>) => {
+
+	//console.log(error);
+
 	return (
 		<div className={className}>
 			{label && !hidden &&
@@ -33,7 +37,9 @@ export const Input = forwardRef(({
 				type={type}
 				hidden={hidden}
 			/>
-			{error && <div>{error}</div>}
+			{typeof error === 'string' &&
+				<div role='alert' className={cls.error}>{error}</div>
+			}
 		</div>
 	);
 });

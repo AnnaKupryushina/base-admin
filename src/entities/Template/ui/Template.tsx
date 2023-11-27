@@ -15,6 +15,7 @@ export const Template = ({ methods }: { methods: UseFormReturn<FormData> }) => {
 					className={cls.title}
 					label={'Введите название шаблона'}
 					name={'title'}
+					//validation={{ required: true,  }}
 				/>
 				<FieldsGroup className={cls.fieldsGroup} />
 			</div>

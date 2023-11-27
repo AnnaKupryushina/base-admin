@@ -1,15 +1,16 @@
 import { useContext } from 'react';
-import { useFormContext } from 'react-hook-form';
 
-import { FormCheckBox } from 'shared/ui/Form';
-import { ValidaionPath } from 'shared/ui/Form/types';
+import { FormCheckBox, FormInput } from 'shared/ui/Form';
+import { ValidationPath } from 'shared/ui/Form/types';
 
 import { EditingContext } from '../../context';
 import { Status } from '../../../../model/types/Status';
+import { Labels } from '../../../../model/types/Labels';
 
-interface Validation {
+export interface Validation {
 	required?: boolean;
-	length?: string;
+	minLength?: number;
+	maxLength?: number;
 }
 
 interface ValidationProps {
@@ -24,11 +25,19 @@ export const Validation = ({ name, validation }: ValidationProps) => {
 		<>
 			{validation.required &&
 				<FormCheckBox
-					name={`${name}.${ValidaionPath.Required}`}
-					label='обязательный блок'
+					name={`${name}.${ValidationPath.Required}`}
+					label={Labels.Required}
 					hidden={status !== Status.Editing}
 				/>
 			}
+			{/* {validation.length &&
+				<FormInput
+					name={`${name}.${ValidaionPath.MaxLength}`}
+					label='введите максимальную длину значения'
+					defaultValue={150}
+					hidden={status !== Status.Editing}
+				/>
+			} */}
 		</>
 	);
 };

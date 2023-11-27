@@ -18,16 +18,16 @@ export const Label = ({
 	name,
 	...restProps
 }: LabelProps) => {
-	const { register, getValues, setValue } = useForm();
+	const { register, setValue } = useForm();
 
 	const { status } = useContext(EditingContext);
 
 	useEffect(() => {
 		const path = `${name}.${BlockPath.Label}`;
 
-		register(path, { [name]: { label: 'Label' } });
+		register(path, { [name]: { label: 'Label' } }); //!
 		setValue(path, 'Label');
-	}, [name, register, getValues, setValue]);
+	}, [name, register, setValue]);
 
 	return (
 		<>

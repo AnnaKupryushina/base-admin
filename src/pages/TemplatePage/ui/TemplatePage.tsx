@@ -1,10 +1,41 @@
+import { useCallback } from 'react';
 import { useForm, UseFormProps } from 'react-hook-form';
 //import { yupResolver } from '@hookform/resolvers/yup';
 
 import { ContentHeader, Content, Container } from 'shared/ui/Content';
 import { Template, FormData } from 'entities/Template';
+import { validationSchema, ValidationSchemaType } from 'entities/Template/ui/FieldsGroup/validationSchema';
 
-//import { validationSchema } from './FieldsGroup/validationSchema';
+const useYupValidationResolver = (validationSchema: ValidationSchemaType) =>
+	useCallback(
+		async (data: FormData) => {
+			try {
+				const values = await validationSchema.validate(data, {
+					abortEarly: false,
+				});
+
+				return {
+					values,
+					errors: {},
+				};
+			} catch (errors) {
+				return {
+					values: {},
+					errors: errors.inner?.reduce(
+						(allErrors: any, currentError: { path: any; type: any; message: any; }) => ({
+							...allErrors,
+							[currentError.path]: {
+								type: currentError.type ?? 'validation',
+								message: currentError.message,
+							},
+						}),
+						{}
+					),
+				};
+			}
+		},
+		[validationSchema]
+	);
 
 export const FORM_CONFIG: {
 	mode: UseFormProps['mode'];
@@ -26,7 +57,7 @@ export const TemplatePage = ({ className }: TemplatePageProps) => {
 
 	const methods = useForm<FormData>({
 		...FORM_CONFIG,
-		//resolver: yupResolver(validationSchema),
+		//resolver: useYupValidationResolver(validationSchema),
 	});
 
 	const { reset, handleSubmit } = methods;
