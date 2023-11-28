@@ -32,7 +32,7 @@ const CommunicationsContent = () => {
 			priority: 'Medium',
 			decision: 'Decision 2',
 		},
-	]
+	];
 
 	const [columns, setColumns] = useState([
 		{

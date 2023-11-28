@@ -97,16 +97,15 @@ const BusinessProcessContent = () => {
 			accessor: 'decision',
 		},
 	]);
-	console.log(setColumns);
 
 	return (
-		<DragDropContext onDragEnd={() => {console.log('drag-drop event occur');}}>
-			<div className={cls.tableContainer}>
-				<div className={cls.scrollTableContainer}>
-					<Table columns={columns} data={items}/>
-				</div>
+		// <DragDropContext onDragEnd={() => {console.log('drag-drop event occur');}}>
+		<div className={cls.tableContainer}>
+			<div className={cls.scrollTableContainer}>
+				<Table columns={columns} data={items}/>
 			</div>
-		</DragDropContext>
+		</div>
+		// </DragDropContext>
 	);
 };
 

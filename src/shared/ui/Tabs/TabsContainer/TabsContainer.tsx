@@ -1,11 +1,11 @@
 import { useState } from 'react';
 
 import { Button, ButtonTheme, ButtonSize } from 'shared/ui/Button/Button';
-
+import BusinessProcessModal from 'pages/BusinessProcessPage/BusinessProcessModal/BusinessProcessModal';
+import { BusinessProcess, businessProcessOptions } from 'pages/BusinessProcessPage/BusinessProcessPage/BusinessProcessPage';
 import Tabs, { Tab } from '../Tabs';
 
 import cls from './TabsContainer.module.scss';
-import { ChooseElementTypeModal } from 'entities/Template/ui/FieldsGroup';
 
 
 
@@ -14,14 +14,13 @@ export const TabsContainer = ({ tabs }: { tabs: Tab[] }) => {
 	const [isChooseElementTypeModalOpen, setChooseElementTypeModalOpen] = useState(false);
 
 	const handleButtonClick = () => {
-		setChooseElementTypeModalOpen(true);
+		setChooseElementTypeModalOpen(!isChooseElementTypeModalOpen);
 	};
-	
-	const closeChooseElementTypeModal = () => {
-		setChooseElementTypeModalOpen(false);
-	};
-	
 
+	const handleAddDocument = (selectedValue: BusinessProcess, selectedTemplate: string) => {
+		console.log('Adding document:', selectedValue, selectedTemplate);
+	};
+	
 	return (
 		<>
 			<div className={cls.heading}>
@@ -48,15 +47,8 @@ export const TabsContainer = ({ tabs }: { tabs: Tab[] }) => {
 			</div>
 			<activeTab.content />
 			{isChooseElementTypeModalOpen && (
-				<ChooseElementTypeModal
-					isOpen={isChooseElementTypeModalOpen}
-					keyOfBlock="?" 
-					setToggle={closeChooseElementTypeModal}
-					onAdd={() => {
-						
-						closeChooseElementTypeModal();
-					}}
-				/>
+				<BusinessProcessModal isOpen={true} dropdownOptions={businessProcessOptions} onClose={handleButtonClick} onAddDocument={handleAddDocument}/>
+
 			)}
 		</>
 	);

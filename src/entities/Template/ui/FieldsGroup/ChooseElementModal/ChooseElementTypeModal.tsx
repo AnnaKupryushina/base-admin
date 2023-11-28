@@ -9,7 +9,7 @@ import { blockTypes } from '../constants';
 import cls from './ChooseElementTypeModal.module.scss';
 
 export interface SelectItem {
-	value: string;
+	value: string | number;
 	displayName: string;
 }
 

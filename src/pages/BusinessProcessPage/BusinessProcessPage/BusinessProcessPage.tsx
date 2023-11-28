@@ -12,12 +12,16 @@ export enum BusinessProcess {
 	Message = 3,
 	Task = 4
   }
+export interface BusinessProcessOptionsItem {   
+	displayName: BusinessProcess;
+    value: string;
+ }
 
-export const businessProcessOptions = [
-	{ value: BusinessProcess.ServiceNote, label: 'Служебная записка' },
-	{ value: BusinessProcess.AcquisitionRequest, label: 'Заявка на приобретение' },
-	{ value: BusinessProcess.Message, label: 'Послание' },
-	{ value: BusinessProcess.Task, label: 'Задача' },
+export const businessProcessOptions: BusinessProcessOptionsItem[] = [
+	{ displayName: BusinessProcess.ServiceNote, value: 'Служебная записка' },
+	{ displayName: BusinessProcess.AcquisitionRequest, value: 'Заявка на приобретение' },
+	{ displayName: BusinessProcess.Message, value: 'Послание' },
+	{ displayName: BusinessProcess.Task, value: 'Задача' },
 ];
 
 const tabs = [

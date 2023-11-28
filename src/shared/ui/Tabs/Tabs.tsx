@@ -6,12 +6,12 @@ import { BusinessProcess } from 'pages/BusinessProcessPage/BusinessProcessPage/B
 import cn from 'classnames';
 
 export interface Tab {
-  title: string;
-  icon: FC<React.SVGProps<SVGSVGElement>>;
-  content: () => JSX.Element;
-  buttonText: string;
-  dropdownChoices: { value: BusinessProcess; label: string }[];
-}
+	title: string;
+	icon: FC<React.SVGProps<SVGSVGElement>>;
+	content: () => JSX.Element;
+	buttonText: string;
+	dropdownChoices: { displayName: BusinessProcess; value: string }[];
+  }
 
 interface TabsProps {
     items: Tab[];
