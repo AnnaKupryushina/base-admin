@@ -5,20 +5,35 @@ import BusinessProcessContent from '../BusinessProcessContent/BusinessProcessCon
 import CommunicationsContent from '../CommunicationsContent/CommunicationsContent';
 import { TabsContainer } from 'shared/ui/Tabs/TabsContainer/TabsContainer';
 
+
+export enum BusinessProcess {
+	ServiceNote = 1,
+	AcquisitionRequest = 2,
+	Message = 3,
+	Task = 4
+  }
+
+export const businessProcessOptions = [
+	{ value: BusinessProcess.ServiceNote, label: 'Служебная записка' },
+	{ value: BusinessProcess.AcquisitionRequest, label: 'Заявка на приобретение' },
+	{ value: BusinessProcess.Message, label: 'Послание' },
+	{ value: BusinessProcess.Task, label: 'Задача' },
+];
+
 const tabs = [
 	{
 		title: 'Бизнес-процессы',
 		icon: BusinessProcessesIcon,
 		content: BusinessProcessContent,
 		buttonText: 'Добавить Бизнес-процесс',
-		dropdownChoices: ['Служебная записка', 'Заявка на приобретение', 'Послание'],
+		dropdownChoices: businessProcessOptions,
 	},
 	{ 
 		title: 'Коммуникации', 
 		icon: CommunicationsIcon, 
 		content: CommunicationsContent, 
 		buttonText: 'Добавить Коммуникацию',
-		dropdownChoices: ['Задача'],
+		dropdownChoices: businessProcessOptions,
 	}
 ];
 
@@ -27,4 +42,3 @@ export const BusinessProcessPage = () => {
 		<TabsContainer tabs={tabs} />
 	);
 };
-

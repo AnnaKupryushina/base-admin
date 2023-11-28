@@ -1,3 +1,4 @@
+import { DragDropContext, Droppable } from 'react-beautiful-dnd';
 import { useTable, useSortBy } from 'react-table';
 
 interface Column {
@@ -30,9 +31,15 @@ const Table: React.FC<TableProps> = ({ columns, data }) => {
     );
 
     return (
+        <DragDropContext onDragEnd={() => {console.log('drag-drop event occur')}}>
         <table {...getTableProps()}>
+            
             <thead>
-                {headerGroups.map((headerGroup) => (
+            <Droppable droppableId='ROOT' type='group'>
+               {(provided) => (
+
+                <div>
+ {headerGroups.map((headerGroup) => (
                     <tr {...headerGroup.getHeaderGroupProps()}>
                         {headerGroup.headers.map((column: any) => (
                             <th {...column.getHeaderProps(column.getSortByToggleProps())}>
@@ -44,7 +51,11 @@ const Table: React.FC<TableProps> = ({ columns, data }) => {
                         ))}
                     </tr>
                 ))}
+                </div>
+               )}
+                   </Droppable>
             </thead>
+         
             <tbody {...getTableBodyProps()}>
                 {rows.map((row, i) => {
                     prepareRow(row);
@@ -58,7 +69,8 @@ const Table: React.FC<TableProps> = ({ columns, data }) => {
                 })}
             </tbody>
         </table>
-    );
+        </DragDropContext>
+              );
 };
 
 export default Table;

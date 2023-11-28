@@ -1,6 +1,8 @@
 import React, { Dispatch, FC, SetStateAction } from 'react';
 import cls from './Tabs.module.scss';
 
+import { BusinessProcess } from 'pages/BusinessProcessPage/BusinessProcessPage/BusinessProcessPage';
+
 import cn from 'classnames';
 
 export interface Tab {
@@ -8,14 +10,13 @@ export interface Tab {
   icon: FC<React.SVGProps<SVGSVGElement>>;
   content: () => JSX.Element;
   buttonText: string;
-  dropdownChoices?: string[];
+  dropdownChoices: { value: BusinessProcess; label: string }[];
 }
 
 interface TabsProps {
     items: Tab[];
     activeTabTitle: string;
     onTabChange: Dispatch<SetStateAction<Tab>>;
-
     tabsContainerClass: string;
   }
   

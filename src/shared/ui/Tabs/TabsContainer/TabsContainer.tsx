@@ -5,18 +5,22 @@ import { Button, ButtonTheme, ButtonSize } from 'shared/ui/Button/Button';
 import Tabs, { Tab } from '../Tabs';
 
 import cls from './TabsContainer.module.scss';
+import { ChooseElementTypeModal } from 'entities/Template/ui/FieldsGroup';
+
+
 
 export const TabsContainer = ({ tabs }: { tabs: Tab[] }) => {
 	const [activeTab, setActive] = useState(tabs[0]);
-	const [showDropdown, setShowDropdown] = useState(false);
-	const [selectedOption, setSelectedOption] = useState('');
+	const [isChooseElementTypeModalOpen, setChooseElementTypeModalOpen] = useState(false);
 
-	const handleOptionClick = (option: string) => {
-		setSelectedOption(option);
-		setShowDropdown(false);
-	
-		console.log('Selected option:', option);
+	const handleButtonClick = () => {
+		setChooseElementTypeModalOpen(true);
 	};
+	
+	const closeChooseElementTypeModal = () => {
+		setChooseElementTypeModalOpen(false);
+	};
+	
 
 	return (
 		<>
@@ -34,32 +38,26 @@ export const TabsContainer = ({ tabs }: { tabs: Tab[] }) => {
 								className={cls.createButton}
 								theme={ButtonTheme.Contained}
 								size={ButtonSize.M}
-								onClick={() => setShowDropdown(!showDropdown)}
+								onClick={handleButtonClick}
 							>
-								{activeTab.buttonText} <span>▼</span>
+								{activeTab.buttonText}
 							</Button>
-							{showDropdown && (
-								<div className={cls.dropdownList}>
-									{activeTab.dropdownChoices &&
-                    activeTab.dropdownChoices.map((choice, index) => (
-                    	<div
-                    		key={index}
-                    		className={cls.dropdownItem}
-                    		onClick={() => handleOptionClick(choice)}
-                    	>
-                    		{choice}
-                    	</div>
-                    ))}
-								</div>
-							)}
 						</div>
 					</div>
 				)}
 			</div>
-			{activeTab.content && <activeTab.content />}
+			<activeTab.content />
+			{isChooseElementTypeModalOpen && (
+				<ChooseElementTypeModal
+					isOpen={isChooseElementTypeModalOpen}
+					keyOfBlock="?" 
+					setToggle={closeChooseElementTypeModal}
+					onAdd={() => {
+						
+						closeChooseElementTypeModal();
+					}}
+				/>
+			)}
 		</>
 	);
 };
-
-
-

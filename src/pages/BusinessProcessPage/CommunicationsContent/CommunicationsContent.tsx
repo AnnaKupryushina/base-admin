@@ -1,3 +1,4 @@
+import React, { useState } from 'react';
 import cls from './CommunicationsContent.module.scss';
 import Table from 'shared/ui/Table/Table';
 
@@ -5,6 +6,7 @@ const CommunicationsContent = () => {
 
 	const data = [
 		{
+			id: '1',
 			name: 'Communication 1',
 			recipient: 'Recipient 1',
 			post: 'Post 1',
@@ -13,6 +15,7 @@ const CommunicationsContent = () => {
 			decision: 'Decision 1',
 		},
 		{
+			id: '2',
 			name: 'Communication 2',
 			recipient: 'Recipient 2',
 			post: 'Post 2',
@@ -21,6 +24,7 @@ const CommunicationsContent = () => {
 			decision: 'Decision 2',
 		},
 		{
+			id: '3',
 			name: 'Communication 2',
 			recipient: 'Recipient 2',
 			post: 'Post 2',
@@ -30,16 +34,19 @@ const CommunicationsContent = () => {
 		},
 	]
 
-	const columns = [
+	const [columns, setColumns] = useState([
 		{
+			id: '17584',
 			Header: 'Наименование',
 			accessor: 'name',
 		},
 		{
+			id: '2758',
 			Header: 'Кому',
 			accessor: 'recipient',
 		},
 		{
+			id: '389675',
 			Header: 'Пост',
 			accessor: 'post',
 		},
@@ -55,13 +62,13 @@ const CommunicationsContent = () => {
 			Header: 'Решение',
 			accessor: 'decision',
 		},
-	]
+	]);
 
 	return (
 		<div className={cls.tableContainer}>
 			<div className={cls.scrollContainer}>
 				<div className={cls.scrollTableContainer}>
-					<Table columns={columns} data={data} />
+					<Table columns={columns} data={data}/>
 				</div>
 			</div>
 		</div>

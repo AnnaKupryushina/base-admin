@@ -1,3 +1,5 @@
+import React, { useState } from 'react';
+import { DragDropContext } from 'react-beautiful-dnd';
 import cls from './BusinessProcessContent.module.scss';
 import Table from 'shared/ui/Table/Table';
 
@@ -5,6 +7,7 @@ const BusinessProcessContent = () => {
 
 	const items = [
 		{
+			id: '1',
 			name: 'Item 1',
 			creator: 'User 1',
 			subject: 'Subject 1',
@@ -20,6 +23,7 @@ const BusinessProcessContent = () => {
 			decision: 'Decision 1',
 		},
 		{
+			id: '2',
 			name: 'Item 2',
 			creator: 'User 3',
 			subject: 'Subject 2',
@@ -36,16 +40,19 @@ const BusinessProcessContent = () => {
 		},
 	];
 
-	const columns = [
+	const [columns, setColumns] = useState([
 		{
+			id: '14574',
 			Header: 'Наименование',
 			accessor: 'name',
 		},
 		{
+			id: '27457',
 			Header: 'Создатель',
 			accessor: 'creator',
 		},
 		{
+			id: '357842',
 			Header: 'Предмет заказа',
 			accessor: 'subject',
 		},
@@ -89,14 +96,17 @@ const BusinessProcessContent = () => {
 			Header: 'Решение',
 			accessor: 'decision',
 		},
-	]
+	]);
+	console.log(setColumns);
 
 	return (
-		<div className={cls.tableContainer}>
-			<div className={cls.scrollTableContainer}>
-				<Table columns={columns} data={items} />
+		<DragDropContext onDragEnd={() => {console.log('drag-drop event occur');}}>
+			<div className={cls.tableContainer}>
+				<div className={cls.scrollTableContainer}>
+					<Table columns={columns} data={items}/>
+				</div>
 			</div>
-		</div>
+		</DragDropContext>
 	);
 };
 
