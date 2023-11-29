@@ -1,18 +1,19 @@
-import { DragDropContext, Droppable } from 'react-beautiful-dnd';
+import React from 'react';
 import { useTable, useSortBy } from 'react-table';
+import { Droppable, Draggable } from 'react-beautiful-dnd';
 
 interface Column {
-    Header: string;
-    accessor: string;
+  Header: string;
+  accessor: string;
 }
-
 interface Row {
-    [key: string]: string | number;
+  id: string;
+  [key: string]: string | number;
 }
 
 interface TableProps {
-    columns: Column[];
-    data: Row[];
+  columns: Column[];
+  data: Row[];
 }
 
 const Table: React.FC<TableProps> = ({ columns, data }) => {
@@ -30,46 +31,50 @@ const Table: React.FC<TableProps> = ({ columns, data }) => {
 		useSortBy
 	);
 
-	return (
-	// <DragDropContext onDragEnd={() => {console.log('drag-drop event occur')}}>
-		<table {...getTableProps()}>
-            
-			<thead>
-				{/* <Droppable droppableId='ROOT' type='group'>
-               {(provided) => ( */}
+	console.log('Table Rows:', rows);
 
-				{/* <div> */}
+	return (
+		<table {...getTableProps()}>
+			<thead>
 				{headerGroups.map((headerGroup) => (
-					<tr {...headerGroup.getHeaderGroupProps()}>
+					<tr key={headerGroup.id} {...headerGroup.getHeaderGroupProps()}>
 						{headerGroup.headers.map((column: any) => (
-							<th {...column.getHeaderProps(column.getSortByToggleProps())}>
+							<th key={column.id} {...column.getHeaderProps(column.getSortByToggleProps())}>
 								{column.render('Header')}
-								<span>
-									{column.isSorted ? (column.isSortedDesc ? ' 🔽' : ' 🔼') : ''}
-								</span>
+								<span>{column.isSorted ? (column.isSortedDesc ? ' 🔽' : ' 🔼') : ''}</span>
 							</th>
 						))}
 					</tr>
 				))}
-				{/* </div> */}
-				{/* )}
-                   </Droppable> */}
 			</thead>
-         
-			<tbody {...getTableBodyProps()}>
-				{rows.map((row, i) => {
-					prepareRow(row);
-					return (
-						<tr {...row.getRowProps()}>
-							{row.cells.map((cell) => {
-								return <td {...cell.getCellProps()}>{cell.render('Cell')}</td>;
-							})}
-						</tr>
-					);
-				})}
-			</tbody>
+			<Droppable droppableId='ROOT' type="group">
+				{(provided) => (
+					<tbody {...getTableBodyProps()} ref={provided.innerRef}>
+						{rows.map((row, index) => {
+							prepareRow(row);
+							const item = row.original as Row;
+	
+							return (
+								<Draggable key={item.id} draggableId={item.id.toString()} index={index}>
+									{(provided) => (
+										<tr
+											{...provided.draggableProps}
+											{...provided.dragHandleProps}
+											ref={provided.innerRef}
+										>
+											{row.cells.map((cell) => (
+												<td key={cell.column.id} {...cell.getCellProps()}>{cell.render('Cell')}</td>
+											))}
+										</tr>
+									)}
+								</Draggable>
+							);
+						})}
+						{provided.placeholder}
+					</tbody>
+				)}
+			</Droppable>
 		</table>
-	// </DragDropContext>
 	);
 };
 
