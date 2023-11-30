@@ -68,7 +68,7 @@ const CommunicationsContent = () => {
 		<div className={cls.tableContainer}>
 			<div className={cls.scrollContainer}>
 				<div className={cls.scrollTableContainer}>
-					<Table columns={columns} data={data}/>
+					<Table columns={columns} data={data} />
 				</div>
 			</div>
 		</div>
