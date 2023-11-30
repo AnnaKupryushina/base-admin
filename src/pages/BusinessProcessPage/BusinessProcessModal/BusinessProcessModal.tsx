@@ -73,7 +73,7 @@ const BusinessProcessModal = ({
 				className={cls.select}
 				label='Select a value'
 				options={[{ value: '', displayName: '' }, ...dropdownOptions]}
-				onChange={(value) => setSelectedValue(value)}
+				onChange={setSelectedValue}
 				value={selectedValue}
 			/>
 			{selectedValue && (
