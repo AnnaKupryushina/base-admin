@@ -7,10 +7,10 @@ import { TabsContainer } from 'shared/ui/Tabs/TabsContainer/TabsContainer';
 
 
 export enum BusinessProcess {
-	ServiceNote = 1,
-	AcquisitionRequest = 2,
-	Message = 3,
-	Task = 4
+	ServiceNote ,
+	AcquisitionRequest,
+	Message,
+	Task,
   }
 export interface BusinessProcessOptionsItem {   
 	displayName: BusinessProcess;
