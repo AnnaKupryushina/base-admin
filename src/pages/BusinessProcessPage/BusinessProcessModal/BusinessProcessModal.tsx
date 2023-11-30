@@ -84,7 +84,7 @@ const BusinessProcessModal = ({
 						{ value: '', displayName: '' },
 						...templateOptions,
 					]}
-					onChange={(template) => setSelectedTemplate(template)}
+					onChange={setSelectedTemplate}
 					value={selectedTemplate}
 				/>
 			)}
