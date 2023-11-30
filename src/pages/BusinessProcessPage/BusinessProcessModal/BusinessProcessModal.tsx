@@ -62,7 +62,7 @@ const BusinessProcessModal = ({
 			setTemplateOptions(templatesFromBackend);
 		};
 
-		if(selectedValue){
+		if (selectedValue) {
 			fetchTemplates();
 		}
 	}, [selectedValue]);
