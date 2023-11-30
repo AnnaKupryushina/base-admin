@@ -1,12 +1,15 @@
-import React, { useState } from 'react';
-import cls from './CommunicationsContent.module.scss';
+import { useState, useEffect } from 'react';
+import { DropResult, DragDropContext, Droppable } from 'react-beautiful-dnd';
+
 import Table from 'shared/ui/Table/Table';
+
+import cls from './CommunicationsContent.module.scss';
 
 const CommunicationsContent = () => {
 
-	const data = [
+	const initCommunicationRows = [
 		{
-			id: '1',
+			id: '85',
 			name: 'Communication 1',
 			recipient: 'Recipient 1',
 			post: 'Post 1',
@@ -15,7 +18,7 @@ const CommunicationsContent = () => {
 			decision: 'Decision 1',
 		},
 		{
-			id: '2',
+			id: '86',
 			name: 'Communication 2',
 			recipient: 'Recipient 2',
 			post: 'Post 2',
@@ -24,7 +27,7 @@ const CommunicationsContent = () => {
 			decision: 'Decision 2',
 		},
 		{
-			id: '3',
+			id: '48',
 			name: 'Communication 2',
 			recipient: 'Recipient 2',
 			post: 'Post 2',
@@ -34,7 +37,7 @@ const CommunicationsContent = () => {
 		},
 	];
 
-	const [columns, setColumns] = useState([
+	const initCommunicationColumns = [
 		{
 			id: '17584',
 			Header: 'Наименование',
@@ -62,16 +65,55 @@ const CommunicationsContent = () => {
 			Header: 'Решение',
 			accessor: 'decision',
 		},
-	]);
+	];
+
+	const [communicationRows, setCommunicationRows] = useState(() => {
+		const storedCommunicationRows = localStorage.getItem('communicationRows');
+		return storedCommunicationRows ? JSON.parse(storedCommunicationRows) : initCommunicationRows;
+	});
+
+	const [communicationColumns, setCommunicationColumns] = useState(() => {
+		const storedCommunicationColumns = localStorage.getItem('communicationColumns');
+		return storedCommunicationColumns ? JSON.parse(storedCommunicationColumns) : initCommunicationColumns;
+	});
+
+	useEffect(() => {
+		localStorage.setItem('communicationRows', JSON.stringify(communicationRows));
+		localStorage.setItem('communicationColumns', JSON.stringify(communicationColumns));
+	}, [communicationRows, communicationColumns]);
+
+	const handleDragEnd = (result: DropResult) => {
+
+		if (!result.destination) {
+			return; 
+		}
+		if (result.type === 'COLUMN') {
+			const newCommunicationColumns = Array.from(communicationColumns);
+			const [reorderedColumn] = newCommunicationColumns.splice(result.source.index, 1);
+			newCommunicationColumns.splice(result.destination.index, 0, reorderedColumn);
+			setCommunicationColumns(newCommunicationColumns);
+		} else {
+			const newCommunicationRows = Array.from(communicationRows);
+			const [reorderedRows] = newCommunicationRows.splice(result.source.index, 1);
+			newCommunicationRows.splice(result.destination.index, 0, reorderedRows);
+			setCommunicationRows(newCommunicationRows);
+		}
+	};
 
 	return (
-		<div className={cls.tableContainer}>
-			<div className={cls.scrollContainer}>
-				<div className={cls.scrollTableContainer}>
-					<Table columns={columns} data={data} />
+		<DragDropContext onDragEnd={handleDragEnd}>
+			<div className={cls.tableContainer}>
+				<div className={cls.scrollContainer}>
+					<Droppable droppableId='ROOT' type="group">
+						{(provided: any) => (
+							<div ref={provided.innerRef} {...provided.droppableProps}>
+								<Table columns={communicationColumns} data={communicationRows}/>
+							</div>
+						)}
+					</Droppable>
 				</div>
 			</div>
-		</div>
+		</DragDropContext>
 	);
 };
 

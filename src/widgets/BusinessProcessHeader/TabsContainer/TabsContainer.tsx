@@ -1,14 +1,14 @@
 import { useState } from 'react';
 
-import { useToggle } from '../../../../shared/lib/hooks/useToggle';
+import { useToggle } from '../../../shared/lib/hooks/useToggle';
 
 import { Button, ButtonTheme, ButtonSize } from 'shared/ui/Button/Button';
-import BusinessProcessModal from 'pages/BusinessProcessPage/BusinessProcessModal/BusinessProcessModal';
-import { BusinessProcess, businessProcessOptions } from 'pages/BusinessProcessPage/BusinessProcessPage/BusinessProcessPage';
-import Tabs, { Tab } from '../Tabs';
+import BusinessProcessModal from '../BusinessProcessModal/BusinessProcessModal';
+
+import Tabs, { Tab } from '../../../shared/ui/Tabs/Tabs';
 
 import cls from './TabsContainer.module.scss';
-
+import { BusinessProcess, businessProcessOptions } from 'pages/BusinessProcessPage/BusinessProcessPage/BusinessProcessPage';
 
 
 export const TabsContainer = ({ tabs }: { tabs: Tab[] }) => {

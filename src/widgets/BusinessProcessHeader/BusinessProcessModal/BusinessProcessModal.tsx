@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 
 import { Button, ButtonTheme } from 'shared/ui/Button/Button';
-import { BusinessProcess } from '../BusinessProcessPage/BusinessProcessPage';
+import { BusinessProcess } from '../../../pages/BusinessProcessPage/BusinessProcessPage/BusinessProcessPage';
 import { Modal } from 'shared/ui/Modal/Modal';
 import { Select } from 'shared/ui/Select/Select';
 

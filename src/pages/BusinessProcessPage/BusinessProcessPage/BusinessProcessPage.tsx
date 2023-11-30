@@ -3,7 +3,7 @@ import CommunicationsIcon from 'shared/assets/icons/communications.svg';
 
 import BusinessProcessContent from '../BusinessProcessContent/BusinessProcessContent';
 import CommunicationsContent from '../CommunicationsContent/CommunicationsContent';
-import { TabsContainer } from 'shared/ui/Tabs/TabsContainer/TabsContainer';
+import { TabsContainer } from 'widgets/BusinessProcessHeader/TabsContainer/TabsContainer';
 
 
 export enum BusinessProcess {
