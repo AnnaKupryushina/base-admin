@@ -46,10 +46,15 @@ export const TabsContainer = ({ tabs }: { tabs: Tab[] }) => {
 				)}
 			</div>
 			<activeTab.content />
-			{isChooseElementTypeModalOpen && (
-				<BusinessProcessModal isOpen={true} dropdownOptions={businessProcessOptions} onClose={handleButtonClick} onAddDocument={handleAddDocument}/>
+			
+				<BusinessProcessModal 
+				    isOpen={isChooseElementTypeModalOpen} 
+				    dropdownOptions={businessProcessOptions} 
+				    onClose={handleButtonClick} 
+				    onAddDocument={handleAddDocument}
+				/>
 
-			)}
+			
 		</>
 	);
 };
