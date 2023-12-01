@@ -23,6 +23,8 @@ export const TabsContainer = ({ tabs }: { tabs: Tab[] }) => {
 	const handleAddDocument = (selectedValue: BusinessProcess, selectedTemplate: string) => {
 		console.log('Adding document:', selectedValue, selectedTemplate);
 	};
+
+	const filteredOptions = businessProcessOptions.filter(option => option.tab === activeTab.tabType);
 	
 	return (
 		<>
@@ -51,7 +53,7 @@ export const TabsContainer = ({ tabs }: { tabs: Tab[] }) => {
 			<activeTab.content />			
 			<BusinessProcessModal 
 				isOpen={isChooseElTypeModalOpen} 
-				dropdownOptions={businessProcessOptions} 
+				dropdownOptions={filteredOptions} 
 				onClose={handleButtonClick} 
 				onAddDocument={handleAddDocument}
 			/>

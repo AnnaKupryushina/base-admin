@@ -15,13 +15,14 @@ export enum BusinessProcess {
 export interface BusinessProcessOptionsItem {   
 	displayName: BusinessProcess;
     value: string;
+	tab: string;
  }
 
 export const businessProcessOptions: BusinessProcessOptionsItem[] = [
-	{ displayName: BusinessProcess.ServiceNote, value: 'Служебная записка' },
-	{ displayName: BusinessProcess.AcquisitionRequest, value: 'Заявка на приобретение' },
-	{ displayName: BusinessProcess.Message, value: 'Послание' },
-	{ displayName: BusinessProcess.Task, value: 'Задача' },
+	{ displayName: BusinessProcess.ServiceNote, value: 'Служебная записка', tab: 'businessProcess' },
+	{ displayName: BusinessProcess.AcquisitionRequest, value: 'Заявка на приобретение', tab: 'businessProcess' },
+	{ displayName: BusinessProcess.Message, value: 'Послание', tab: 'businessProcess' },
+	{ displayName: BusinessProcess.Task, value: 'Задача', tab: 'communications' },
 ];
 
 const tabs = [
@@ -31,6 +32,7 @@ const tabs = [
 		content: BusinessProcessContent,
 		buttonText: 'Добавить Бизнес-процесс',
 		dropdownChoices: businessProcessOptions,
+		tabType: 'businessProcess',
 	},
 	{ 
 		title: 'Коммуникации', 
@@ -38,6 +40,7 @@ const tabs = [
 		content: CommunicationsContent, 
 		buttonText: 'Добавить Коммуникацию',
 		dropdownChoices: businessProcessOptions,
+		tabType: 'communications',
 	}
 ];
 

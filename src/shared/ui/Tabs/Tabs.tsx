@@ -11,6 +11,7 @@ export interface Tab {
 	content: () => JSX.Element;
 	buttonText: string;
 	dropdownChoices: { displayName: BusinessProcess; value: string }[];
+	tabType: string;
   }
 
 interface TabsProps {
