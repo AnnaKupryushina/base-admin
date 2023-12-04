@@ -2,7 +2,7 @@ import { useState } from 'react';
 
 import { useToggle } from 'shared/lib/hooks/useToggle';
 import { BusinessProcess, businessProcessOptions } from 'pages/BusinessProcessPage/BusinessProcessPage/BusinessProcessPage';
-import { Button, ButtonTheme, ButtonSize } from 'shared/ui/Button/Button';
+import { Button, ButtonVariant, ButtonSize } from 'shared/ui/Button/Button';
 import BusinessProcessModal from '../BusinessProcessModal/BusinessProcessModal';
 import Tabs, { Tab } from 'shared/ui/Tabs/Tabs';
 
@@ -19,7 +19,7 @@ export const TabsContainer = ({ tabs }: { tabs: Tab[] }) => {
 	};
 
 	const filteredOptions = businessProcessOptions.filter(option => option.tab === activeTab.tabType);
-	
+
 	return (
 		<>
 			<div className={cls.heading}>
@@ -34,7 +34,7 @@ export const TabsContainer = ({ tabs }: { tabs: Tab[] }) => {
 						<div className={cls.createButtonWrapper}>
 							<Button
 								className={cls.createButton}
-								theme={ButtonTheme.Contained}
+								variant={ButtonVariant.Contained}
 								size={ButtonSize.M}
 								onClick={toggleChooseElTypeModal}
 							>
@@ -44,11 +44,11 @@ export const TabsContainer = ({ tabs }: { tabs: Tab[] }) => {
 					</div>
 				)}
 			</div>
-			<activeTab.content />			
-			<BusinessProcessModal 
-				isOpen={isChooseElTypeModalOpen} 
-				dropdownOptions={filteredOptions} 
-				onClose={toggleChooseElTypeModal} 
+			<activeTab.content />
+			<BusinessProcessModal
+				isOpen={isChooseElTypeModalOpen}
+				dropdownOptions={filteredOptions}
+				onClose={toggleChooseElTypeModal}
 				onAddDocument={handleAddDocument}
 			/>
 		</>

@@ -1,6 +1,5 @@
 import BusinessProcessesIcon from 'shared/assets/icons/businessProcesses.svg';
 import CommunicationsIcon from 'shared/assets/icons/communications.svg';
-import { TabsContainer } from 'shared/ui/Tabs/TabsContainer/TabsContainer';
 
 import BusinessProcessContent from '../BusinessProcessContent/BusinessProcessContent';
 import CommunicationsContent from '../CommunicationsContent/CommunicationsContent';
@@ -13,7 +12,7 @@ export enum BusinessProcess {
 	Message,
 	Task,
   }
-export interface BusinessProcessOptionsItem {   
+export interface BusinessProcessOptionsItem {
 	displayName: BusinessProcess;
     value: string;
 	tab: string;

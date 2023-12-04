@@ -122,17 +122,17 @@ const BusinessProcessContent = () => {
 		const storedRows = localStorage.getItem('rows');
 		return storedRows ? JSON.parse(storedRows) : initialRows;
 	});
-	
+
 	const [columns, setColumns] = useState(() => {
 		const storedColumns = localStorage.getItem('columns');
 		return storedColumns ? JSON.parse(storedColumns) : initialColumns;
 	});
-	
+
 	useEffect(() => {
 		localStorage.setItem('rows', JSON.stringify(rows));
 		localStorage.setItem('columns', JSON.stringify(columns));
 	}, [rows, columns]);
-	
+
 	return (
 		<div className={cls.tableContainer}>
 			<div className={cls.scrollTableContainer}>
@@ -141,5 +141,5 @@ const BusinessProcessContent = () => {
 		</div>
 	);
 };
-	
+
 export default BusinessProcessContent;

@@ -1,9 +1,10 @@
 import { useState, useEffect } from 'react';
 
-import { Button, ButtonTheme } from 'shared/ui/Button/Button';
+import { Button, ButtonVariant } from 'shared/ui/Button/Button';
 import { BusinessProcess } from '../../../pages/BusinessProcessPage/BusinessProcessPage/BusinessProcessPage';
 import { Modal } from 'shared/ui/Modal/Modal';
-import { Select } from 'shared/ui/Select/Select';
+import { Select } from 'shared/ui/Select/ControllesSelect';
+
 
 import cls from './BusinessProcessModal.module.scss';
 
@@ -46,7 +47,7 @@ const BusinessProcessModal = ({
 			fetchTemplates();
 		}
 	}, [selectedValue]);
-      
+
 	return (
 		<Modal isOpen={isOpen}>
 			<Select
@@ -69,12 +70,12 @@ const BusinessProcessModal = ({
 				/>
 			)}
 			<div className={cls.buttonsContainer}>
-				<Button theme={ButtonTheme.Outlined} onClick={onClose}>
+				<Button variant={ButtonVariant.Outlined} onClick={onClose}>
               Cancel
 				</Button>
 				<Button
 					disabled={!selectedTemplate}
-					theme={ButtonTheme.Contained}
+					variant={ButtonVariant.Contained}
 					onClick={handleAddDocument}
 				>
               Add Document
