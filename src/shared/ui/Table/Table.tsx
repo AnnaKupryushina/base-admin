@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useTable, useSortBy } from 'react-table';
 
 import cls from './Table.module.scss';
@@ -16,9 +16,28 @@ interface Row {
 interface TableProps {
   columns: Column[];
   data: Row[];
+  onRowDragStart: (e: React.DragEvent, index: number) => void;
+  onRowDragOver: (e: React.DragEvent, index: number) => void;
+  onRowDragEnd: () => void;
+  onColumnDragStart: (e: React.DragEvent, index: number) => void;
+  onColumnDragOver: (e: React.DragEvent, index: number) => void;
+  onColumnDragEnd: () => void;
+  draggedRow: number | null;
+  draggedColumn: number | null;
 }
 
-const Table: React.FC<TableProps> = ({ columns, data }) => {
+const Table: React.FC<TableProps> = ({
+	columns,
+	data,
+	onRowDragStart,
+	onRowDragOver,
+	onRowDragEnd,
+	onColumnDragStart,
+	onColumnDragOver,
+	onColumnDragEnd,
+	draggedRow,
+	draggedColumn,
+}) => {
 	const {
 		getTableProps,
 		getTableBodyProps,
@@ -33,15 +52,21 @@ const Table: React.FC<TableProps> = ({ columns, data }) => {
 		useSortBy
 	);
 
-	console.log('Table Rows:', rows);
-
 	return (
-		<table {...getTableProps()}>
+		<table className={cls.table} {...getTableProps()}>
 			<thead>
 				{headerGroups.map((headerGroup) => (
 					<tr key={headerGroup.id} {...headerGroup.getHeaderGroupProps()}>
-						{headerGroup.headers.map((column: any) => (
-							<th key={column.id} {...column.getHeaderProps(column.getSortByToggleProps())}>
+						{headerGroup.headers.map((column: any, columnIndex: number) => (
+							<th
+								key={column.id}
+								{...column.getHeaderProps(column.getSortByToggleProps())}
+								className={`${cls.th} ${draggedColumn === columnIndex ? cls.dragged : ''}`}
+								onDragStart={(e) => onColumnDragStart(e, columnIndex)}
+								onDragOver={(e) => onColumnDragOver(e, columnIndex)}
+								onDragEnd={onColumnDragEnd}
+								draggable
+							>
 								{column.render('Header')}
 								<span>{column.isSorted ? (column.isSortedDesc ? ' 🔽' : ' 🔼') : ''}</span>
 							</th>
@@ -50,13 +75,21 @@ const Table: React.FC<TableProps> = ({ columns, data }) => {
 				))}
 			</thead>
 			<tbody {...getTableBodyProps()}>
-				{rows.map((row) => {
+				{rows.map((row, rowIndex) => {
 					prepareRow(row);
 
 					return (
-						<tr key={row.id} {...row.getRowProps()}>
+						<tr
+							key={row.id}
+							{...row.getRowProps()}
+							className={`${cls.tr} ${draggedRow === rowIndex ? cls.dragged : ''}`}
+							onDragStart={(e) => onRowDragStart(e, rowIndex)}
+							onDragOver={(e) => onRowDragOver(e, rowIndex)}
+							onDragEnd={onRowDragEnd}
+							draggable
+						>
 							{row.cells.map((cell) => (
-								<td key={cell.column.id} {...cell.getCellProps()}>
+								<td key={cell.column.id} {...cell.getCellProps()} className={cls.td}>
 									{cell.render('Cell')}
 								</td>
 							))}

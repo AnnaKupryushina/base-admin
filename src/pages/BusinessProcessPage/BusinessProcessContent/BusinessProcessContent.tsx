@@ -1,7 +1,7 @@
-import { useState, useEffect } from 'react';
-// import { DragDropContext, Droppable, DropResult } from 'react-beautiful-dnd';
+import { useEffect } from 'react';
 
 import Table from 'shared/ui/Table/Table';
+import { useDragDrop } from 'shared/lib/hooks/useDragDrop';
 
 import cls from './BusinessProcessContent.module.scss';
 
@@ -118,15 +118,21 @@ const BusinessProcessContent = () => {
 		},
 	];
 
-	const [rows, setRows] = useState(() => {
-		const storedRows = localStorage.getItem('rows');
-		return storedRows ? JSON.parse(storedRows) : initialRows;
-	});
+	const {
+		draggedIndex: draggedRow,
+		items: rows,
+		onDragStart: handleRowDragStart,
+		onDragOver: handleRowDragOver,
+		onDragEnd: handleRowDragEnd,
+	} = useDragDrop(initialRows);
 
-	const [columns, setColumns] = useState(() => {
-		const storedColumns = localStorage.getItem('columns');
-		return storedColumns ? JSON.parse(storedColumns) : initialColumns;
-	});
+	const {
+		draggedIndex: draggedColumn,
+		items: columns,
+		onDragStart: handleColumnDragStart,
+		onDragOver: handleColumnDragOver,
+		onDragEnd: handleColumnDragEnd,
+	} = useDragDrop(initialColumns);
 
 	useEffect(() => {
 		localStorage.setItem('rows', JSON.stringify(rows));
@@ -136,7 +142,18 @@ const BusinessProcessContent = () => {
 	return (
 		<div className={cls.tableContainer}>
 			<div className={cls.scrollTableContainer}>
-				<Table columns={columns} data={rows} />
+				<Table
+					columns={columns}
+					data={rows}
+					onRowDragStart={handleRowDragStart}
+					onRowDragOver={handleRowDragOver}
+					onRowDragEnd={handleRowDragEnd}
+					onColumnDragStart={handleColumnDragStart}
+					onColumnDragOver={handleColumnDragOver}
+					onColumnDragEnd={handleColumnDragEnd}
+					draggedRow={draggedRow}
+					draggedColumn={draggedColumn}
+				/>
 			</div>
 		</div>
 	);

@@ -1,7 +1,6 @@
-import { useState, useEffect } from 'react';
-// import { DropResult, DragDropContext, Droppable } from 'react-beautiful-dnd';
 
 import Table from 'shared/ui/Table/Table';
+import { useDragDrop } from 'shared/lib/hooks/useDragDrop';
 
 import cls from './CommunicationsContent.module.scss';
 
@@ -29,12 +28,21 @@ const CommunicationsContent = () => {
 		},
 		{
 			id: '48',
-			name: 'Communication 2',
-			recipient: 'Recipient 2',
-			post: 'Post 2',
+			name: 'Communication 3',
+			recipient: 'Recipient 3',
+			post: 'Post 3',
 			dueDate: '2023-11-15',
-			priority: 'Medium',
-			decision: 'Decision 2',
+			priority: 'Low',
+			decision: 'Decision 3',
+		},
+		{
+			id: '50',
+			name: 'Communication 4',
+			recipient: 'Recipient 4',
+			post: 'Post 4',
+			dueDate: '2023-11-15',
+			priority: 'Low',
+			decision: 'Decision 4',
 		},
 	];
 
@@ -68,28 +76,40 @@ const CommunicationsContent = () => {
 		},
 	];
 
-	const [communicationRows, setCommunicationRows] = useState(() => {
-		const storedCommunicationRows = localStorage.getItem('communicationRows');
-		return storedCommunicationRows ? JSON.parse(storedCommunicationRows) : initCommunicationRows;
-	});
-	
-	const [communicationColumns, setCommunicationColumns] = useState(() => {
-		const storedCommunicationColumns = localStorage.getItem('communicationColumns');
-		return storedCommunicationColumns ? JSON.parse(storedCommunicationColumns) : initCommunicationColumns;
-	});
-	
-	useEffect(() => {
-		localStorage.setItem('communicationRows', JSON.stringify(communicationRows));
-		localStorage.setItem('communicationColumns', JSON.stringify(communicationColumns));
-	}, [communicationRows, communicationColumns]);
-	
+	const {
+		draggedIndex: draggedRow,
+		items: communicationRows,
+		onDragStart: handleRowDragStart,
+		onDragOver: handleRowDragOver,
+		onDragEnd: handleRowDragEnd,
+	} = useDragDrop(initCommunicationRows);
+
+	const {
+		draggedIndex: draggedColumn,
+		items: communicationColumns,
+		onDragStart: handleColumnDragStart,
+		onDragOver: handleColumnDragOver,
+		onDragEnd: handleColumnDragEnd,
+	} = useDragDrop(initCommunicationColumns);
+
 	return (
 		<div className={cls.tableContainer}>
 			<div className={cls.scrollContainer}>
-				<Table columns={communicationColumns} data={communicationRows} />
+				<Table
+					columns={communicationColumns}
+					data={communicationRows}
+					onRowDragStart={handleRowDragStart}
+					onRowDragOver={handleRowDragOver}
+					onRowDragEnd={handleRowDragEnd}
+					onColumnDragStart={handleColumnDragStart}
+					onColumnDragOver={handleColumnDragOver}
+					onColumnDragEnd={handleColumnDragEnd}
+					draggedRow={draggedRow}
+					draggedColumn={draggedColumn}
+				/>
 			</div>
 		</div>
 	);
 };
-	
+
 export default CommunicationsContent;
