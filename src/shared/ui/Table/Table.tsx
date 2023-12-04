@@ -1,6 +1,8 @@
 import React from 'react';
 import { useTable, useSortBy } from 'react-table';
 
+import cls from './Table.module.scss';
+
 interface Column {
   Header: string;
   accessor: string;

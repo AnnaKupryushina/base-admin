@@ -1,13 +1,13 @@
-import { 
-	useState, 
+import {
+	useState,
 	useEffect,
-	createContext, 
-	useMemo, 
-	PropsWithChildren, 
-	Dispatch, 
-	SetStateAction, 
-	useContext, 
-	useCallback, 
+	createContext,
+	useMemo,
+	PropsWithChildren,
+	Dispatch,
+	SetStateAction,
+	useContext,
+	useCallback,
 } from 'react';
 
 export enum Theme {

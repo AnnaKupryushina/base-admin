@@ -3,8 +3,8 @@ import { useSelector } from 'react-redux';
 import { AnyAction } from '@reduxjs/toolkit';
 import cn from 'classnames';
 
-import { Button, ButtonTheme } from 'shared/ui/Button/Button';
-import { Input } from 'shared/ui/Input/Input';
+import { Button, ButtonVariant } from 'shared/ui/Button/Button';
+import { Input } from 'shared/ui/Input/ControlledInput';
 import { Text, TextTheme } from 'shared/ui/Text/Text';
 import { useAppDispatch } from 'shared/lib/hooks/useAppDispatch';
 
@@ -19,7 +19,7 @@ interface LoginFormProps {
 	onSuccess: () => void;
 }
 
-export const LoginForm = memo(({ 
+export const LoginForm = memo(({
 	className,
 	onSuccess,
 }: LoginFormProps) => {
@@ -44,27 +44,27 @@ export const LoginForm = memo(({
 
 	return (
 		<div className={cn(cls.loginForm, className)}>
-			{error && 
-				<Text 
-					text={error} 
-					theme={TextTheme.Error} 
+			{error &&
+				<Text
+					text={error}
+					theme={TextTheme.Error}
 				/>
 			}
-			<Input 
+			<Input
 				placeholder='Логин'
-				className={cls.input} 
-				onChange={onChangeUsername} 
+				className={cls.input}
+				onChange={onChangeUsername}
 				value={userName}
 			/>
-			<Input 
-				placeholder='Пароль' 
-				className={cls.input} 
-				onChange={onChangePassword} 
+			<Input
+				placeholder='Пароль'
+				className={cls.input}
+				onChange={onChangePassword}
 				value={password}
 			/>
-			<Button  
-				className={cls.loginBtn} 
-				theme={ButtonTheme.Contained}
+			<Button
+				className={cls.loginBtn}
+				variant={ButtonVariant.Contained}
 				onClick={onLoginClick}
 				disabled={isLoading}
 			>

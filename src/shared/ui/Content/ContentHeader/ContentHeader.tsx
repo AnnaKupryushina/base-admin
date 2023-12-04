@@ -1,8 +1,15 @@
+import { Link } from 'react-router-dom';
 import cn from 'classnames';
 
-import { Button, ButtonTheme } from '../../Button/Button';
+import { Button, ButtonVariant } from '../../Button/Button';
 
 import cls from './ContentHeader.module.scss';
+
+interface Button {
+	text: string;
+	onClick?: () => void;
+	route?: string;
+}
 
 export enum ContentHeaderTheme {
     Default = 'default',
@@ -10,33 +17,62 @@ export enum ContentHeaderTheme {
 
 interface ContentHeaderProps {
     title: string;
-	hasButton?: boolean;
-    buttonText?: string;
+	primaryButton?: Button;
+	secondaryButton?: Button;
     theme?: ContentHeaderTheme;
 	className?: string;
 }
 
-export const ContentHeader = ({ 
-	className, 
+export const ContentHeader = ({
+	className,
 	title,
-	hasButton = true,
-	buttonText,
+	primaryButton,
+	secondaryButton,
 	theme = ContentHeaderTheme.Default,
 }: ContentHeaderProps) => {
 	return (
 		<div className={cn(cls.contentHeader, className, cls[theme])}>
-			{title && 
+			{title &&
 				<div className={cls.title}>{title}</div>
 			}
-			{hasButton && buttonText &&
-				<Button  
-					className={cls.loginBtn} 
-					theme={ButtonTheme.Contained}
-					onClick={() => { }}
-				>
-					{buttonText}
-				</Button>
-			}
+			<div className={cls.buttons}>
+				<ButtonVsLink
+					buttonInfo={secondaryButton}
+					variant={ButtonVariant.Outlined}
+				/>
+				<ButtonVsLink
+					buttonInfo={primaryButton}
+					variant={ButtonVariant.Contained}
+				/>
+			</div>
 		</div>
+	);
+};
+
+const ButtonVsLink = ({ buttonInfo, variant }: { buttonInfo: Button, variant: ButtonVariant }) => { //move to shared
+	return (
+		<>
+			{buttonInfo &&
+				<>
+					{buttonInfo.onClick &&
+						<Button
+							variant={variant}
+							onClick={buttonInfo.onClick}
+						>
+							{buttonInfo.text}
+						</Button>
+					}
+					{buttonInfo.route &&
+						<Link to={buttonInfo.route}>
+							<Button
+								variant={variant}
+							>
+								{buttonInfo.text}
+							</Button>
+						</Link>
+					}
+				</>
+			}
+		</>
 	);
 };

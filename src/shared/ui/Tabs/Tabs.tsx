@@ -19,8 +19,8 @@ interface TabsProps {
     activeTabTitle: string;
     onTabChange: Dispatch<SetStateAction<Tab>>;
     tabsContainerClass: string;
-  }
-  
+}
+
 const Tabs: React.FC<TabsProps> = ({
 	items,
 	activeTabTitle,
@@ -39,10 +39,8 @@ const Tabs: React.FC<TabsProps> = ({
 					<item.icon />
 					{item.title}
 				</div>
-			))}	
+			))}
 		</div>
-		
-  
 	);
 };
 

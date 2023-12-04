@@ -1,5 +1,6 @@
 import BusinessProcessesIcon from 'shared/assets/icons/businessProcesses.svg';
 import CommunicationsIcon from 'shared/assets/icons/communications.svg';
+import { TabsContainer } from 'shared/ui/Tabs/TabsContainer/TabsContainer';
 
 import BusinessProcessContent from '../BusinessProcessContent/BusinessProcessContent';
 import CommunicationsContent from '../CommunicationsContent/CommunicationsContent';
@@ -34,10 +35,10 @@ const tabs = [
 		dropdownChoices: businessProcessOptions,
 		tabType: 'businessProcess',
 	},
-	{ 
-		title: 'Коммуникации', 
-		icon: CommunicationsIcon, 
-		content: CommunicationsContent, 
+	{
+		title: 'Коммуникации',
+		icon: CommunicationsIcon,
+		content: CommunicationsContent,
 		buttonText: 'Добавить Коммуникацию',
 		dropdownChoices: businessProcessOptions,
 		tabType: 'communications',

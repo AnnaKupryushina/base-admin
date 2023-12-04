@@ -1,5 +1,7 @@
 import cn from 'classnames';
 
+import { Button } from 'shared/ui/Button/Button';
+
 import cls from './PageError.module.scss';
 
 interface PageErrorProps {
@@ -14,12 +16,12 @@ export const PageError = ({ className }: PageErrorProps) => {
 	return (
 		<div className={cn(cls.pageError, className)}>
 			<div className={cls.text}>Произошла непредвиденная ошибка</div>
-			<button 
+			<Button
 				onClick={reloadPage}
 				className={cls.button}
 			>
 				Обновить страницу
-			</button>
+			</Button>
 		</div>
 	);
 };

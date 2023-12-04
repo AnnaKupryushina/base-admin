@@ -1,6 +1,6 @@
 .content {
     display: flex;
-    height: 100%;
-    background-color: rgb(var(--middle-light-color-transparent) 0.3);
     padding: 20px 40px;
+    height: calc(100vh - 190px);
+    overflow: auto;
 }

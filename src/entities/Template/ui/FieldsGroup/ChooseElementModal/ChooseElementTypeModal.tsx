@@ -1,33 +1,35 @@
-import { useState, useCallback } from 'react';
+import { useState, useCallback, Dispatch, SetStateAction } from 'react';
+import { useFormContext } from 'react-hook-form';
 
-import { Button, ButtonTheme } from 'shared/ui/Button/Button';
 import { Modal } from 'shared/ui/Modal/Modal';
-import { Block, BlockType } from 'entities/Template/model/types/Template';
-import { Select } from 'shared/ui/Select/Select';
-import { blockTypes } from '../constants';
+import { Select } from 'shared/ui/Select/ControllesSelect';
+import { Button, ButtonVariant } from 'shared/ui/Button/Button';
+import { insertElement } from 'shared/lib/helpers/array/insertElement';
+import { BlockPath } from 'shared/ui/Form';
+
+import { blockTypesOptions } from '../constants';
+import { BlockType } from '../../../model/types/Template';
 
 import cls from './ChooseElementTypeModal.module.scss';
-
-export interface SelectItem {
-	value: string | number;
-	displayName: string;
-}
 
 interface ChooseElementTypeProps {
     isOpen: boolean;
     keyOfBlock: string;
     setToggle: () => void;
-    onAdd: () => void;
+	index: number;
+	setOrder: Dispatch<SetStateAction<string[]>>;
 }
 
 export const ChooseElementTypeModal = ({
 	isOpen,
 	keyOfBlock,
 	setToggle,
-	onAdd,
+	setOrder,
+	index,
 }: ChooseElementTypeProps) => {
+	const [blockType, setBlockType] = useState<BlockType | string>('');
 
-	const [blockType, setBlockType] = useState('');
+	const { setValue } = useFormContext();
 
 	const onCancel = useCallback(() => {
 		setBlockType('');
@@ -35,42 +37,32 @@ export const ChooseElementTypeModal = ({
 	}, [setToggle]);
 
 	const addBlock = useCallback(() => {
-		let obj: Block | null = null;
-
-		switch (blockType) {
-		case BlockType.Input:
-			obj = { type: BlockType.Input, label: '', value: '' };
-			break;
-		default:
-			throw new Error('The block has an unexpected type');
-		}
-
-		//setFieldValue(keyOfBlock, obj);
-		onAdd();
+		setOrder(order => insertElement(order, index, keyOfBlock));
+		setValue(`${BlockPath.Fields}.${keyOfBlock}.${BlockPath.Type}`, blockType);
 
 		onCancel();
-	}, [blockType, onAdd, onCancel]);
+	}, [blockType, index, keyOfBlock, onCancel, setOrder, setValue]);
 
 	return (
-		<Modal isOpen={isOpen}>
+		<Modal isOpen={isOpen} className={cls.container}>
 			<Select
 				className={cls.select}
 				label='Выберите блок'
-				options={[{ value: '', displayName: '' }, ...blockTypes]}
+				options={blockTypesOptions}
 				onChange={setBlockType}
 				value={blockType}
 			/>
 			<div className={cls.buttons}>
 				<Button
 					onClick={onCancel}
-					theme={ButtonTheme.Outlined}
+					variant={ButtonVariant.Outlined}
 				>
                     Cancel
 				</Button>
 				<Button
 					disabled={!blockType}
 					onClick={addBlock}
-					theme={ButtonTheme.Contained}
+					variant={ButtonVariant.Contained}
 				>
                     Add
 				</Button>

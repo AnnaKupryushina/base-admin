@@ -15,9 +15,9 @@ interface LoginModalProps {
 	setIsAuthModal: (open: boolean) => void;
 }
 
-export const LoginModal = ({ 
-	className, 
-	isOpen, 
+export const LoginModal = ({
+	className,
+	isOpen,
 	setIsAuthModal,
 }: LoginModalProps) => {
 	const dispatch = useDispatch();
@@ -28,13 +28,13 @@ export const LoginModal = ({
 	}, [dispatch, setIsAuthModal]);
 
 	return (
-		<Modal 
-			className={cn(cls.loginModal, className)} 
-			isOpen={isOpen} 
+		<Modal
+			className={cn(cls.loginModal, className)}
+			isOpen={isOpen}
 			onClose={onCloseModal}
 		>
-			<LoginForm 
-				onSuccess={onCloseModal} 
+			<LoginForm
+				onSuccess={onCloseModal}
 			/>
 		</Modal>
 	);

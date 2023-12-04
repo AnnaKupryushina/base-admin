@@ -1,7 +1,7 @@
-import { createSlice } from '@reduxjs/toolkit';
+import { PayloadAction, createSlice } from '@reduxjs/toolkit';
 
 import { TemplateSchema } from '../types/TemplateSchema';
-//import { loginByUsername } from '../services/loginByUsername/loginByUsername';
+import { Template } from '../types/Template';
 
 const initialState: TemplateSchema = {
 	isLoading: false,
@@ -12,7 +12,11 @@ const initialState: TemplateSchema = {
 export const templateSlice = createSlice({
 	name: 'template',
 	initialState,
-	reducers: { },
+	reducers: {
+		setTemplate: (state, action: PayloadAction<Template>) => {
+			state.data = action.payload;
+		},
+	},
 });
 
 export const { actions: templateActions } = templateSlice;

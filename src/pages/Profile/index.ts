@@ -1,1 +1,1 @@
-export { TemplatePage as default } from './ui/ProfilePage';
+export { ProfilePage as default } from './ui/ProfilePage';

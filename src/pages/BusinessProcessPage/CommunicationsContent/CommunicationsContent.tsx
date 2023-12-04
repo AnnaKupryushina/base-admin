@@ -5,6 +5,8 @@ import Table from 'shared/ui/Table/Table';
 
 import cls from './CommunicationsContent.module.scss';
 
+import cls from './CommunicationsContent.module.scss';
+
 const CommunicationsContent = () => {
 
 	const initCommunicationRows = [
@@ -35,6 +37,7 @@ const CommunicationsContent = () => {
 			priority: 'Medium',
 			decision: 'Decision 2',
 		},
+	];
 	];
 
 	const initCommunicationColumns = [

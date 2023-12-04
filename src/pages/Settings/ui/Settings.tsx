@@ -1,19 +1,22 @@
-import cn from 'classnames';
-
-import { ContentHeader, Content } from 'shared/ui/Content';
+import { ContentHeader, Content, Container } from 'shared/ui/Content';
 import { ThemeSwitcher } from 'widgets/Container/SideBar/ThemeSwither';
 
 import cls from './Settings.module.scss';
+
+const PRIMARY_BUTTON = {
+	text: 'Редактировать',
+};
+
 interface SettingsPageProps {
-	className: string;	
+	className: string;
 }
 
 export const SettingsPage = ({ className }: SettingsPageProps) => {
 	return (
-		<div className={cn(cls.settings, className)}>
-			<ContentHeader 
+		<Container>
+			<ContentHeader
 				title='Настройки'
-				buttonText='Редактировать'
+				primaryButton={PRIMARY_BUTTON}
 			/>
 			<Content>
 				<div className={cls.item}>
@@ -21,6 +24,6 @@ export const SettingsPage = ({ className }: SettingsPageProps) => {
 					<ThemeSwitcher />
 				</div>
 			</Content>
-		</div>
+		</Container>
 	);
 };

@@ -1,24 +1,26 @@
-import cn from 'classnames';
-
 //import { Profile } from 'entities/Profile';
-import { Content, ContentHeader } from 'shared/ui/Content';
+import { Content, ContentHeader, Container } from 'shared/ui/Content';
 
-import cls from './Profile.module.scss';
+//import cls from './Profile.module.scss';
+
+const PRIMARY_BUTTON = {
+	text: 'Редактировать',
+};
 
 interface ProfilePageProps {
 	className: string;
 }
 
-export const TemplatePage = ({ className }: ProfilePageProps) => {
+export const ProfilePage = ({ className }: ProfilePageProps) => {
 	return (
-		<div className={cn(cls.profile, className)}>
-			<ContentHeader 
+		<Container>
+			<ContentHeader
 				title='Профиль'
-				buttonText='Редактировать'
+				primaryButton={PRIMARY_BUTTON}
 			/>
 			<Content>
-				
+
 			</Content>
-		</div>
+		</Container>
 	);
 };
