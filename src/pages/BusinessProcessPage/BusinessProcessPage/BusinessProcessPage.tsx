@@ -3,8 +3,8 @@ import CommunicationsIcon from 'shared/assets/icons/communications.svg';
 
 import BusinessProcessContent from '../BusinessProcessContent/BusinessProcessContent';
 import CommunicationsContent from '../CommunicationsContent/CommunicationsContent';
+import { SelectItem } from 'shared/ui/Select/type';
 import { TabsContainer } from 'widgets/BusinessProcessHeader/TabsContainer/TabsContainer';
-
 
 export enum BusinessProcess {
 	ServiceNote ,
@@ -12,17 +12,15 @@ export enum BusinessProcess {
 	Message,
 	Task,
   }
-export interface BusinessProcessOptionsItem {
-	displayName: BusinessProcess;
-    value: string;
-	tab: string;
- }
 
-export const businessProcessOptions: BusinessProcessOptionsItem[] = [
-	{ displayName: BusinessProcess.ServiceNote, value: 'Служебная записка', tab: 'businessProcess' },
-	{ displayName: BusinessProcess.AcquisitionRequest, value: 'Заявка на приобретение', tab: 'businessProcess' },
-	{ displayName: BusinessProcess.Message, value: 'Послание', tab: 'businessProcess' },
-	{ displayName: BusinessProcess.Task, value: 'Задача', tab: 'communications' },
+export const businessProcessOptions: SelectItem[] = [
+	{ value: BusinessProcess.ServiceNote, label: 'Служебная записка'},
+	{ value: BusinessProcess.AcquisitionRequest, label: 'Заявка на приобретение'},
+	{ value: BusinessProcess.Message, label: 'Послание'},
+];
+
+export const communicationProcessOptions: SelectItem[] = [
+	{ value: BusinessProcess.Task, label: 'Задача'},
 ];
 
 const tabs = [
@@ -32,15 +30,13 @@ const tabs = [
 		content: BusinessProcessContent,
 		buttonText: 'Добавить Бизнес-процесс',
 		dropdownChoices: businessProcessOptions,
-		tabType: 'businessProcess',
 	},
 	{
 		title: 'Коммуникации',
 		icon: CommunicationsIcon,
 		content: CommunicationsContent,
 		buttonText: 'Добавить Коммуникацию',
-		dropdownChoices: businessProcessOptions,
-		tabType: 'communications',
+		dropdownChoices: communicationProcessOptions,
 	}
 ];
 

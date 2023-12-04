@@ -1,16 +1,17 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 
-import { useToggle } from 'shared/lib/hooks/useToggle';
-import { BusinessProcess, businessProcessOptions } from 'pages/BusinessProcessPage/BusinessProcessPage/BusinessProcessPage';
+import { BusinessProcess } from 'pages/BusinessProcessPage/BusinessProcessPage/BusinessProcessPage';
 import { Button, ButtonVariant, ButtonSize } from 'shared/ui/Button/Button';
 import BusinessProcessModal from '../BusinessProcessModal/BusinessProcessModal';
+import { SelectItem } from 'shared/ui/Select/type';
 import Tabs, { Tab } from 'shared/ui/Tabs/Tabs';
+import { useToggle } from 'shared/lib/hooks/useToggle';
 
 import cls from './TabsContainer.module.scss';
 
-
 export const TabsContainer = ({ tabs }: { tabs: Tab[] }) => {
 	const [activeTab, setActive] = useState(tabs[0]);
+	const [activeDropdownOptions, setActiveDropdownOptions] = useState<SelectItem[]>([]);
 
 	const [isChooseElTypeModalOpen, toggleChooseElTypeModal] = useToggle(false);
 
@@ -18,7 +19,9 @@ export const TabsContainer = ({ tabs }: { tabs: Tab[] }) => {
 		console.log('Adding document:', selectedValue, selectedTemplate);
 	};
 
-	const filteredOptions = businessProcessOptions.filter(option => option.tab === activeTab.tabType);
+	useEffect(() => {
+		setActiveDropdownOptions(activeTab.dropdownChoices);
+	}, [activeTab]);
 
 	return (
 		<>
@@ -36,7 +39,10 @@ export const TabsContainer = ({ tabs }: { tabs: Tab[] }) => {
 								className={cls.createButton}
 								variant={ButtonVariant.Contained}
 								size={ButtonSize.M}
-								onClick={toggleChooseElTypeModal}
+								onClick={() => {
+									toggleChooseElTypeModal();
+									setActiveDropdownOptions(activeTab.dropdownChoices);
+								}}
 							>
 								{activeTab.buttonText}
 							</Button>
@@ -47,7 +53,7 @@ export const TabsContainer = ({ tabs }: { tabs: Tab[] }) => {
 			<activeTab.content />
 			<BusinessProcessModal
 				isOpen={isChooseElTypeModalOpen}
-				dropdownOptions={filteredOptions}
+				dropdownOptions={activeDropdownOptions}
 				onClose={toggleChooseElTypeModal}
 				onAddDocument={handleAddDocument}
 			/>

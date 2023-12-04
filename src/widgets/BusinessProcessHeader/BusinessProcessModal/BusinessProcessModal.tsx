@@ -5,9 +5,7 @@ import { BusinessProcess } from '../../../pages/BusinessProcessPage/BusinessProc
 import { Modal } from 'shared/ui/Modal/Modal';
 import { Select } from 'shared/ui/Select/ControllesSelect';
 
-
 import cls from './BusinessProcessModal.module.scss';
-
 
 interface BusinessProcessModalProps {
   isOpen: boolean;
@@ -36,9 +34,9 @@ const BusinessProcessModal = ({
 		const fetchTemplates = async () => {
 			await new Promise((resolve) => setTimeout(resolve, 1000));
 			const templatesFromBackend = [
-				{ value: 'template1', displayName: 'Template 1' },
-				{ value: 'template2', displayName: 'Template 2' },
-				{ value: 'template3', displayName: 'Template 3' },
+				{ value: 1, label: 'Template 1' },
+				{ value: 2, label: 'Template 2' },
+				{ value: 3, label: 'Template 3' },
 			];
 			setTemplateOptions(templatesFromBackend);
 		};
