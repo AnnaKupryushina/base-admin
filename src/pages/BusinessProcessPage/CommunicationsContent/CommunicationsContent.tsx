@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { DropResult, DragDropContext, Droppable } from 'react-beautiful-dnd';
+// import { DropResult, DragDropContext, Droppable } from 'react-beautiful-dnd';
 
 import Table from 'shared/ui/Table/Table';
 
@@ -71,50 +71,24 @@ const CommunicationsContent = () => {
 		const storedCommunicationRows = localStorage.getItem('communicationRows');
 		return storedCommunicationRows ? JSON.parse(storedCommunicationRows) : initCommunicationRows;
 	});
-
+	
 	const [communicationColumns, setCommunicationColumns] = useState(() => {
 		const storedCommunicationColumns = localStorage.getItem('communicationColumns');
 		return storedCommunicationColumns ? JSON.parse(storedCommunicationColumns) : initCommunicationColumns;
 	});
-
+	
 	useEffect(() => {
 		localStorage.setItem('communicationRows', JSON.stringify(communicationRows));
 		localStorage.setItem('communicationColumns', JSON.stringify(communicationColumns));
 	}, [communicationRows, communicationColumns]);
-
-	const handleDragEnd = (result: DropResult) => {
-
-		if (!result.destination) {
-			return; 
-		}
-		if (result.type === 'COLUMN') {
-			const newCommunicationColumns = Array.from(communicationColumns);
-			const [reorderedColumn] = newCommunicationColumns.splice(result.source.index, 1);
-			newCommunicationColumns.splice(result.destination.index, 0, reorderedColumn);
-			setCommunicationColumns(newCommunicationColumns);
-		} else {
-			const newCommunicationRows = Array.from(communicationRows);
-			const [reorderedRows] = newCommunicationRows.splice(result.source.index, 1);
-			newCommunicationRows.splice(result.destination.index, 0, reorderedRows);
-			setCommunicationRows(newCommunicationRows);
-		}
-	};
-
+	
 	return (
-		<DragDropContext onDragEnd={handleDragEnd}>
-			<div className={cls.tableContainer}>
-				<div className={cls.scrollContainer}>
-					<Droppable droppableId='ROOT' type="group">
-						{(provided: any) => (
-							<div ref={provided.innerRef} {...provided.droppableProps}>
-								<Table columns={communicationColumns} data={communicationRows}/>
-							</div>
-						)}
-					</Droppable>
-				</div>
+		<div className={cls.tableContainer}>
+			<div className={cls.scrollContainer}>
+				<Table columns={communicationColumns} data={communicationRows} />
 			</div>
-		</DragDropContext>
+		</div>
 	);
 };
-
+	
 export default CommunicationsContent;

@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { DragDropContext, Droppable, DropResult } from 'react-beautiful-dnd';
+// import { DragDropContext, Droppable, DropResult } from 'react-beautiful-dnd';
 
 import Table from 'shared/ui/Table/Table';
 
@@ -122,51 +122,24 @@ const BusinessProcessContent = () => {
 		const storedRows = localStorage.getItem('rows');
 		return storedRows ? JSON.parse(storedRows) : initialRows;
 	});
-
+	
 	const [columns, setColumns] = useState(() => {
 		const storedColumns = localStorage.getItem('columns');
 		return storedColumns ? JSON.parse(storedColumns) : initialColumns;
 	});
-
+	
 	useEffect(() => {
 		localStorage.setItem('rows', JSON.stringify(rows));
 		localStorage.setItem('columns', JSON.stringify(columns));
 	}, [rows, columns]);
-
-	const handleDragEnd = (result: DropResult) => {
-
-		if (!result.destination) {
-			return; 
-		}
-
-		if (result.type === 'COLUMN') {
-			const newColumns = Array.from(columns);
-			const [reorderedColumn] = newColumns.splice(result.source.index, 1);
-			newColumns.splice(result.destination.index, 0, reorderedColumn);
-			setColumns(newColumns);
-		} else {
-			const newRows = Array.from(rows);
-			const [reorderedRows] = newRows.splice(result.source.index, 1);
-			newRows.splice(result.destination.index, 0, reorderedRows);
-			setRows(newRows);
-		}
-	};
-
+	
 	return (
-		<DragDropContext onDragEnd={handleDragEnd}>
-			<div className={cls.tableContainer}>
-				<div className={cls.scrollTableContainer}>
-					<Droppable droppableId='ROOT' type="group">
-						{(provided) => (
-							<div ref={provided.innerRef} {...provided.droppableProps}>
-								<Table columns={columns} data={rows}/>
-							</div>
-						)}
-					</Droppable>
-				</div>
+		<div className={cls.tableContainer}>
+			<div className={cls.scrollTableContainer}>
+				<Table columns={columns} data={rows} />
 			</div>
-		</DragDropContext>
+		</div>
 	);
 };
-
+	
 export default BusinessProcessContent;

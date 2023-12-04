@@ -1,11 +1,11 @@
 import React from 'react';
 import { useTable, useSortBy } from 'react-table';
-import { Droppable, Draggable } from 'react-beautiful-dnd';
 
 interface Column {
   Header: string;
   accessor: string;
 }
+
 interface Row {
   id: string;
   [key: string]: string | number;
@@ -47,33 +47,21 @@ const Table: React.FC<TableProps> = ({ columns, data }) => {
 					</tr>
 				))}
 			</thead>
-			<Droppable droppableId='ROOT' type="group">
-				{(provided) => (
-					<tbody {...getTableBodyProps()} ref={provided.innerRef}>
-						{rows.map((row, index) => {
-							prepareRow(row);
-							const item = row.original as Row;
-	
-							return (
-								<Draggable key={item.id} draggableId={item.id.toString()} index={index}>
-									{(provided) => (
-										<tr
-											{...provided.draggableProps}
-											{...provided.dragHandleProps}
-											ref={provided.innerRef}
-										>
-											{row.cells.map((cell) => (
-												<td key={cell.column.id} {...cell.getCellProps()}>{cell.render('Cell')}</td>
-											))}
-										</tr>
-									)}
-								</Draggable>
-							);
-						})}
-						{provided.placeholder}
-					</tbody>
-				)}
-			</Droppable>
+			<tbody {...getTableBodyProps()}>
+				{rows.map((row) => {
+					prepareRow(row);
+
+					return (
+						<tr key={row.id} {...row.getRowProps()}>
+							{row.cells.map((cell) => (
+								<td key={cell.column.id} {...cell.getCellProps()}>
+									{cell.render('Cell')}
+								</td>
+							))}
+						</tr>
+					);
+				})}
+			</tbody>
 		</table>
 	);
 };
