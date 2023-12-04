@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 
 import { Button, ButtonTheme } from 'shared/ui/Button/Button';
-import { BusinessProcess, BusinessProcessOptionsItem } from '../../../pages/BusinessProcessPage/BusinessProcessPage/BusinessProcessPage';
+import { BusinessProcess } from '../../../pages/BusinessProcessPage/BusinessProcessPage/BusinessProcessPage';
 import { Modal } from 'shared/ui/Modal/Modal';
 import { Select } from 'shared/ui/Select/Select';
 
@@ -25,30 +25,10 @@ const BusinessProcessModal = ({
 	const [selectedTemplate, setSelectedTemplate] = useState<string>('');
 	const [templateOptions, setTemplateOptions] = useState<any[]>([]);
 
-
-	const handleCancel = () => {
-		onClose();
-	};
-
 	const handleAddDocument = () => {
 		console.log('new template appears');
 		onClose();
 	};
-
-	// const mapStringToEnum = (stringValue: string): BusinessProcess => {
-	// 	switch (stringValue) {
-	// 	case 'Служебная записка':
-	// 		return BusinessProcess.ServiceNote;
-	// 	case 'Заявка на приобретение':
-	// 		return BusinessProcess.AcquisitionRequest;
-	// 	case 'Послание':
-	// 		return BusinessProcess.Message;
-	// 	case 'Задача':
-	// 		return BusinessProcess.Task;
-	// 	default:
-	// 		return BusinessProcess.ServiceNote;
-	// 	}
-	// };
 
 	useEffect(() => {
 		//there will be req to back
@@ -89,7 +69,7 @@ const BusinessProcessModal = ({
 				/>
 			)}
 			<div className={cls.buttonsContainer}>
-				<Button theme={ButtonTheme.Outlined} onClick={handleCancel}>
+				<Button theme={ButtonTheme.Outlined} onClick={onClose}>
               Cancel
 				</Button>
 				<Button

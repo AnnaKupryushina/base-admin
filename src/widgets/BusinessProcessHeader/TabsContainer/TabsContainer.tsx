@@ -1,24 +1,18 @@
 import { useState } from 'react';
 
-import { useToggle } from '../../../shared/lib/hooks/useToggle';
-
+import { useToggle } from 'shared/lib/hooks/useToggle';
+import { BusinessProcess, businessProcessOptions } from 'pages/BusinessProcessPage/BusinessProcessPage/BusinessProcessPage';
 import { Button, ButtonTheme, ButtonSize } from 'shared/ui/Button/Button';
 import BusinessProcessModal from '../BusinessProcessModal/BusinessProcessModal';
-
-import Tabs, { Tab } from '../../../shared/ui/Tabs/Tabs';
+import Tabs, { Tab } from 'shared/ui/Tabs/Tabs';
 
 import cls from './TabsContainer.module.scss';
-import { BusinessProcess, businessProcessOptions } from 'pages/BusinessProcessPage/BusinessProcessPage/BusinessProcessPage';
 
 
 export const TabsContainer = ({ tabs }: { tabs: Tab[] }) => {
 	const [activeTab, setActive] = useState(tabs[0]);
 
 	const [isChooseElTypeModalOpen, toggleChooseElTypeModal] = useToggle(false);
-
-	const handleButtonClick = () => {
-		toggleChooseElTypeModal();
-	};
 
 	const handleAddDocument = (selectedValue: BusinessProcess, selectedTemplate: string) => {
 		console.log('Adding document:', selectedValue, selectedTemplate);
@@ -42,7 +36,7 @@ export const TabsContainer = ({ tabs }: { tabs: Tab[] }) => {
 								className={cls.createButton}
 								theme={ButtonTheme.Contained}
 								size={ButtonSize.M}
-								onClick={handleButtonClick}
+								onClick={toggleChooseElTypeModal}
 							>
 								{activeTab.buttonText}
 							</Button>
@@ -54,7 +48,7 @@ export const TabsContainer = ({ tabs }: { tabs: Tab[] }) => {
 			<BusinessProcessModal 
 				isOpen={isChooseElTypeModalOpen} 
 				dropdownOptions={filteredOptions} 
-				onClose={handleButtonClick} 
+				onClose={toggleChooseElTypeModal} 
 				onAddDocument={handleAddDocument}
 			/>
 		</>
