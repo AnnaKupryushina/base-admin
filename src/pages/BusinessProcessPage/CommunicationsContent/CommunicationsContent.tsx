@@ -1,9 +1,7 @@
 
 import Table from 'shared/ui/Table/Table';
-import { useDragDrop } from 'shared/lib/hooks/useDragDrop';
 
 import cls from './CommunicationsContent.module.scss';
-
 
 const CommunicationsContent = () => {
 
@@ -76,36 +74,12 @@ const CommunicationsContent = () => {
 		},
 	];
 
-	const {
-		draggedIndex: draggedRow,
-		items: communicationRows,
-		onDragStart: handleRowDragStart,
-		onDragOver: handleRowDragOver,
-		onDragEnd: handleRowDragEnd,
-	} = useDragDrop(initCommunicationRows);
-
-	const {
-		draggedIndex: draggedColumn,
-		items: communicationColumns,
-		onDragStart: handleColumnDragStart,
-		onDragOver: handleColumnDragOver,
-		onDragEnd: handleColumnDragEnd,
-	} = useDragDrop(initCommunicationColumns);
-
 	return (
 		<div className={cls.tableContainer}>
 			<div className={cls.scrollContainer}>
 				<Table
-					columns={communicationColumns}
-					data={communicationRows}
-					onRowDragStart={handleRowDragStart}
-					onRowDragOver={handleRowDragOver}
-					onRowDragEnd={handleRowDragEnd}
-					onColumnDragStart={handleColumnDragStart}
-					onColumnDragOver={handleColumnDragOver}
-					onColumnDragEnd={handleColumnDragEnd}
-					draggedRow={draggedRow}
-					draggedColumn={draggedColumn}
+					tableColumns={initCommunicationColumns}
+					data={initCommunicationRows}
 				/>
 			</div>
 		</div>

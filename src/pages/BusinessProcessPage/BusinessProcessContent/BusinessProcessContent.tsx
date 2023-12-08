@@ -1,10 +1,6 @@
-import { useEffect } from 'react';
-
 import Table from 'shared/ui/Table/Table';
-import { useDragDrop } from 'shared/lib/hooks/useDragDrop';
 
 import cls from './BusinessProcessContent.module.scss';
-
 
 const BusinessProcessContent = () => {
 
@@ -118,41 +114,12 @@ const BusinessProcessContent = () => {
 		},
 	];
 
-	const {
-		draggedIndex: draggedRow,
-		items: rows,
-		onDragStart: handleRowDragStart,
-		onDragOver: handleRowDragOver,
-		onDragEnd: handleRowDragEnd,
-	} = useDragDrop(initialRows);
-
-	const {
-		draggedIndex: draggedColumn,
-		items: columns,
-		onDragStart: handleColumnDragStart,
-		onDragOver: handleColumnDragOver,
-		onDragEnd: handleColumnDragEnd,
-	} = useDragDrop(initialColumns);
-
-	useEffect(() => {
-		localStorage.setItem('rows', JSON.stringify(rows));
-		localStorage.setItem('columns', JSON.stringify(columns));
-	}, [rows, columns]);
-
 	return (
 		<div className={cls.tableContainer}>
 			<div className={cls.scrollTableContainer}>
 				<Table
-					columns={columns}
-					data={rows}
-					onRowDragStart={handleRowDragStart}
-					onRowDragOver={handleRowDragOver}
-					onRowDragEnd={handleRowDragEnd}
-					onColumnDragStart={handleColumnDragStart}
-					onColumnDragOver={handleColumnDragOver}
-					onColumnDragEnd={handleColumnDragEnd}
-					draggedRow={draggedRow}
-					draggedColumn={draggedColumn}
+					tableColumns={initialColumns}
+					data={initialRows}
 				/>
 			</div>
 		</div>
