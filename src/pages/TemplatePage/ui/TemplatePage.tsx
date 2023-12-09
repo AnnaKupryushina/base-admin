@@ -22,14 +22,13 @@ interface TemplatePageProps {
 export const TemplatePage = ({ className }: TemplatePageProps) => {
 	const methods = useForm<FormData>({
 		...FORM_CONFIG,
-		resolver: useYupValidationResolver(validationSchema) as unknown as Resolver<FormData, object>,
+		resolver: useYupValidationResolver(validationSchema) as unknown as Resolver<FormData, object>, //TODO fix this type
 	});
 
 	const { reset, handleSubmit } = methods;
 
 	const onSubmit = async (data: FormData) => {
 		console.log('data', data);
-		//navigate(`/${Route.Templates}`);
 	};
 
 	return (

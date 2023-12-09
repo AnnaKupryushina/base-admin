@@ -1,10 +1,11 @@
 import { ChangeEvent, InputHTMLAttributes, RefObject, forwardRef } from 'react';
 
 import cls from './Radio.module.scss';
+import { Error } from '../Error/Error';
 
 export interface RadioProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'value' | 'onChange'> {
 	value?: string | number;
-    onChange?: (value: string) => void;
+	onChange?: (value: string) => void;
 	label?: string;
 	error?: string;
 }
@@ -12,7 +13,7 @@ export interface RadioProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 
 export const Radio = forwardRef(({
 	onChange,
 	label,
-	//error,
+	error,
 	name,
 	value,
 	checked,
@@ -35,6 +36,7 @@ export const Radio = forwardRef(({
 				{ ...otherProps }
 			/>
 			<label htmlFor={name} className={cls.label}>{label}</label>
+			<Error error={error} />
 		</div>
 	);
 });

@@ -3,7 +3,7 @@ import { ChangeEvent, InputHTMLAttributes, forwardRef } from 'react';
 import { UncontrolledCheckBox } from './UncontrolledCheckbox';
 
 export interface CheckBoxProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'value' | 'onChange'> {
-    onChange?: (value: string) => void;
+	onChange?: (value: string) => void;
 }
 
 export const CheckBox = forwardRef(({

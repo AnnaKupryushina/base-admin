@@ -4,9 +4,10 @@ import cn from 'classnames';
 import { SelectItem } from './type';
 
 import cls from './Select.module.scss';
+import { Error } from '../Error/Error';
 
 export enum SelectTheme {
-    Clear = 'clear',
+	Clear = 'clear',
 	ClearInverted = 'clearInverted',
 	Outlined = 'outlined',
 	Contained = 'contained',
@@ -20,12 +21,12 @@ export enum SelectSize {
 }
 
 export interface SelectProps extends Omit<SelectHTMLAttributes<HTMLSelectElement>, 'size'> {
-    className?: string;
-    options: (string | SelectItem)[];
-    theme?: SelectTheme;
+	className?: string;
+	options: (string | SelectItem)[];
+	theme?: SelectTheme;
 	size?: SelectSize;
 	disabled?: boolean;
-    label: string;
+	label: string;
 	name?: string;
 	error?: string;
 }
@@ -81,7 +82,8 @@ export const Select = forwardRef(({
 					);
 				})}
 			</select>
-			{error && <div role='alert'>{error}</div>}
+			<Error error={error} />
+			{/* {error && <div role='alert'>{error}</div>} */}
 		</div>
 	);
 });

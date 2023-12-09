@@ -54,7 +54,7 @@ export const Input = ({
 			/>
 			<Validation
 				name={name}
-				validation={{ required: true, minLength: 150 }}
+				validation={{ required: true }}
 			/>
 		</>
 	);

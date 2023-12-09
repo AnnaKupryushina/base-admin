@@ -25,12 +25,9 @@ export const useYupValidationResolver = (validationSchema: Yup.AnyObjectSchema) 
 		try {
 			const values = await validationSchema.validate(data, { abortEarly: false });
 
-			return {
-				values,
-				errors: {},
-			};
-		} catch (errors) {
-			const errorss = errors.inner?.reduce(
+			return { values, errors: {} };
+		} catch (customErrors) {
+			const errors = customErrors.inner?.reduce(
 				(allErrors: Record<string, string>, currentError: { path: string; type: string; message: string; }) => ({
 					...allErrors,
 					[currentError.path]: {
@@ -41,12 +38,7 @@ export const useYupValidationResolver = (validationSchema: Yup.AnyObjectSchema) 
 				{}
 			);
 
-			console.log(2, errorss);
-
-			return {
-				values: {},
-				errors: errorss,
-			};
+			return { values: {}, errors };
 		}
 	},
 	[validationSchema]

@@ -6,6 +6,7 @@ import { SelectItem } from 'shared/ui/Select/type';
 import { Radio } from '../Radio';
 
 import cls from '../Radio.module.scss';
+import { Error } from 'shared/ui/Error/Error';
 
 export interface RadioGroupProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'value' | 'onChange'> {
 	className?: string;
@@ -17,7 +18,7 @@ export interface RadioGroupProps extends Omit<InputHTMLAttributes<HTMLInputEleme
 export const RadioGroup = forwardRef(({
 	className,
 	label,
-	//error,
+	error,
 	options = [],
 	name,
 	hidden,
@@ -42,6 +43,7 @@ export const RadioGroup = forwardRef(({
 					/>
 				))}
 			</>
+			<Error error={error} />
 		</div>
 	);
 });
