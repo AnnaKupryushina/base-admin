@@ -1,4 +1,4 @@
-import { SelectHTMLAttributes, RefObject, forwardRef, useState, Fragment } from 'react';
+import { SelectHTMLAttributes, RefObject, forwardRef, useState, Fragment, useEffect } from 'react';
 import cn from 'classnames';
 
 import { SelectItem } from './type';

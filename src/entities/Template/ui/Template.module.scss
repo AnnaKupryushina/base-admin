@@ -5,9 +5,15 @@
 }
 
 .title {
+    position: relative;
     margin-bottom: 30px;
 }
 
 .fieldsGroup {
     margin-bottom: 50px;
+}
+
+.error {
+    color: var(--red-dark);
+    font-size: var(--font-s);
 }

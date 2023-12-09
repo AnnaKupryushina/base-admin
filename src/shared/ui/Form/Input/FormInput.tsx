@@ -1,7 +1,8 @@
-import { useFormContext } from 'react-hook-form';
+import { Controller, useFormContext } from 'react-hook-form';
 import cn from 'classnames';
 
-import { Input, InputProps } from '../../Input/UncontrolledInput';
+import { Input, InputProps } from '../../Input/ControlledInput';
+import { Input as UncontrolledInput } from '../../Input/UncontrolledInput';
 import { getLabel, getValidation } from '../utils';
 
 import cls from '../Form.module.scss';
@@ -19,18 +20,38 @@ export const FormInput = ({
 	isRegister = true,
 	...rest
 }: FormInputProps): JSX.Element => {
-	const { register, getValues, formState: { errors } } = useFormContext();
+	const { control, register, getValues, formState: { errors }, trigger } = useFormContext();
 
-	//console.log(getValidation(getValues, name));
 	//console.log(errors);
 
 	return (
-		<Input
-			{...rest}
-			{...isRegister ? register(name, getValidation(getValues, name)) : {}}
-			label={label ?? getLabel(getValues, name)}
-			error={errors?.[name]?.message}
-			className={cn(className, { [cls.indents]: !rest.hidden })}
-		/>
+		(isRegister ?
+			<Controller
+				name={name}
+				control={control}
+				render={({ field, fieldState: { error } }) => {
+					//trigger();
+
+					return (
+						<Input
+							{...rest}
+							{...register(name)}
+							{...field}
+							label={label ?? getLabel(getValues, name)}
+							error={error?.message}
+							className={cn(className, { [cls.indents]: !rest.hidden })}
+						/>
+					);
+				}}
+			/>
+			: 	<UncontrolledInput
+				{...rest}
+				onChange={undefined}
+				label={label ?? getLabel(getValues, name)}
+				error={errors?.[name]?.message as string}
+				className={cn(className, { [cls.indents]: !rest.hidden })}
+			/>
+
+		)
 	);
 };

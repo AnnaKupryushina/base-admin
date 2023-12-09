@@ -1,47 +1,17 @@
-import { useCallback } from 'react';
-import { useForm, UseFormProps } from 'react-hook-form';
+import { useForm, UseFormProps, Resolver } from 'react-hook-form';
 //import { yupResolver } from '@hookform/resolvers/yup';
 
 import { ContentHeader, Content, Container } from 'shared/ui/Content';
 import { Template, FormData } from 'entities/Template';
-import { validationSchema, ValidationSchemaType } from 'entities/Template/ui/FieldsGroup/validationSchema';
-
-const useYupValidationResolver = (validationSchema: ValidationSchemaType) =>
-	useCallback(
-		async (data: FormData) => {
-			try {
-				const values = await validationSchema.validate(data, {
-					abortEarly: false,
-				});
-
-				return {
-					values,
-					errors: {},
-				};
-			} catch (errors) {
-				return {
-					values: {},
-					errors: errors.inner?.reduce(
-						(allErrors: any, currentError: { path: any; type: any; message: any; }) => ({
-							...allErrors,
-							[currentError.path]: {
-								type: currentError.type ?? 'validation',
-								message: currentError.message,
-							},
-						}),
-						{}
-					),
-				};
-			}
-		},
-		[validationSchema]
-	);
+import { validationSchema, useYupValidationResolver } from 'entities/Template/ui/FieldsGroup/validationSchema';
 
 export const FORM_CONFIG: {
 	mode: UseFormProps['mode'];
+	reValidateMode: UseFormProps['reValidateMode'];
 	shouldUnregister: UseFormProps['shouldUnregister'];
 } = {
-	mode: 'onBlur',
+	mode: 'all',
+	reValidateMode: 'onChange',
 	shouldUnregister: true,
 };
 
@@ -50,17 +20,17 @@ interface TemplatePageProps {
 }
 
 export const TemplatePage = ({ className }: TemplatePageProps) => {
-	const onSubmit = (data: FormData) => {
-		console.log(data);
-		//navigate(`/${Route.Templates}`);
-	};
-
 	const methods = useForm<FormData>({
 		...FORM_CONFIG,
-		//resolver: useYupValidationResolver(validationSchema),
+		resolver: useYupValidationResolver(validationSchema) as unknown as Resolver<FormData, object>,
 	});
 
 	const { reset, handleSubmit } = methods;
+
+	const onSubmit = async (data: FormData) => {
+		console.log('data', data);
+		//navigate(`/${Route.Templates}`);
+	};
 
 	return (
 		<Container>

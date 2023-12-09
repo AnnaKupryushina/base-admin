@@ -65,3 +65,8 @@
     background-color: rgba(var(--accent-color-transparent), 0.2) !important;
     border-radius: 8px;
 }
+
+.error {
+    color: var(--red-dark);
+    font-size: var(--font-s);
+}

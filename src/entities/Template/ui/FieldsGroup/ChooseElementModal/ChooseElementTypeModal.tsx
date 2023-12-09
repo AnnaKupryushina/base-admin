@@ -13,9 +13,9 @@ import { BlockType } from '../../../model/types/Template';
 import cls from './ChooseElementTypeModal.module.scss';
 
 interface ChooseElementTypeProps {
-    isOpen: boolean;
-    keyOfBlock: string;
-    setToggle: () => void;
+	isOpen: boolean;
+	keyOfBlock: string;
+	setToggle: () => void;
 	index: number;
 	setOrder: Dispatch<SetStateAction<string[]>>;
 }
@@ -51,6 +51,7 @@ export const ChooseElementTypeModal = ({
 				options={blockTypesOptions}
 				onChange={setBlockType}
 				value={blockType}
+				removeEmpty
 			/>
 			<div className={cls.buttons}>
 				<Button

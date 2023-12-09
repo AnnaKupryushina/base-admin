@@ -33,6 +33,7 @@ ref: RefObject<Select>): JSX.Element => {
 					name={name}
 					control={control}
 					rules={getValidation(getValues, name)}
+					defaultValue={[]}
 					render={({ field, fieldState: { error } }) => (
 						<CreatableSelect
 							{...rest}

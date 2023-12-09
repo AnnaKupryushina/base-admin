@@ -15,7 +15,7 @@ export interface Validation {
 
 interface ValidationProps {
 	name: string;
-    validation: Validation;
+	validation: Validation;
 }
 
 export const Validation = ({ name, validation }: ValidationProps) => {

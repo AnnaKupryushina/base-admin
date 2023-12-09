@@ -82,7 +82,7 @@ interface Option {
 }
 
 export interface CreatableSelectProps extends Omit<CreatableProps<Option, true, GroupBase<Option>>, 'onChange' | 'isMulti' | 'value'> {
-    initialOptions?: Option[];
+	initialOptions?: Option[];
 	label?: string;
 	className?: string;
 	name?: string;
@@ -107,8 +107,6 @@ export const CreatableSelect = forwardRef(({
 }: CreatableSelectProps, ref: RefObject<Select>) => {
 	const [options, setOptions] = useState(initialOptions);
 
-	//console.log(error);
-
 	const handleChange = (value: Option | Option[]) => {
 		onChange(Array.isArray(value) ? value.map(element => element.id) : value.id);
 	};
@@ -127,7 +125,7 @@ export const CreatableSelect = forwardRef(({
 		onChange(newValue);
 	};
 
-	const cleanValue = (value: string | string[]) => {
+	const cleanValue = (value: string | string[] | undefined) => {
 		if (typeof value === 'string' && value?.length && !isMulti) {
 			return options.find(option => option.id === value);
 		}
@@ -150,7 +148,6 @@ export const CreatableSelect = forwardRef(({
 				name={name}
 				options={options}
 				value={cleanValue(value)}
-				//defaultValue={isMulti ? [] : ''}
 				onChange={handleChange}
 				onCreateOption={onCreateOption}
 				classNames={{ control: () => cls.creatsbleSelect }}

@@ -13,11 +13,13 @@ import { RenderElement } from './RenderElement/RenderElement';
 import cls from './FieldsGroup.module.scss';
 
 export const FieldsGroup = ({ className }: { className: string }) => {
-	const { register, setValue } = useFormContext();
+	const { register, setValue, formState: { errors } } = useFormContext();
 
 	const [order, setOrder] = useState<string[]>([]);
 	const [newBlockKey, setNewBlockKey] = useState('');
 	const [index, setIndex] = useState<number>(order.length);
+
+	const hasItems = order.length;
 
 	const [isOpen, toggleIsOpen] = useToggle(false);
 
@@ -35,32 +37,36 @@ export const FieldsGroup = ({ className }: { className: string }) => {
 	}, [order, register, setValue]);
 
 	return (
-		<div className={cn(cls.form, className)}>
-			{/* <ScrollToError /> */}
-			{!order.length &&
-				<div className={cls.buttonContainer}>
-					<AddButtonIcon
-						className={cn(cls.add, `add_${order.length ? 'outer' : 'inner'}`)}
-						onClick={() => onAddButtonClick(-1)}
+		<>
+			<div className={cn(cls.form, className)}>
+				{/* <ScrollToError /> */}
+				{!hasItems &&
+					<div className={cls.buttonContainer}>
+						<AddButtonIcon
+							className={cn(cls.add, `add_${hasItems ? 'outer' : 'inner'}`)}
+							onClick={() => onAddButtonClick(-1)}
+						/>
+					</div>
+				}
+				{order.map((keyOfBlock, index) => (
+					<RenderElement
+						key={keyOfBlock}
+						keyOfBlock={keyOfBlock}
+						onAddButtonClick={onAddButtonClick}
+						index={index}
+						setOrder={setOrder}
 					/>
-				</div>
-			}
-			{order.map((keyOfBlock, index) => (
-				<RenderElement
-					key={keyOfBlock}
-					keyOfBlock={keyOfBlock}
-					onAddButtonClick={onAddButtonClick}
+				))}
+				<ChooseElementTypeModal
 					index={index}
+					keyOfBlock={newBlockKey}
 					setOrder={setOrder}
+					isOpen={isOpen}
+					setToggle={toggleIsOpen}
+					key={isOpen.toString()}
 				/>
-			))}
-			<ChooseElementTypeModal
-				index={index}
-				keyOfBlock={newBlockKey}
-				setOrder={setOrder}
-				isOpen={isOpen}
-				setToggle={toggleIsOpen}
-			/>
-		</div>
+			</div>
+			<div className={cls.error}>{!hasItems && errors?.[BlockPath.Order]?.message as string}</div>
+		</>
 	);
 };

@@ -8,7 +8,7 @@ import { Radio } from '../Radio';
 import cls from '../Radio.module.scss';
 
 export interface RadioGroupProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'value' | 'onChange'> {
-    className?: string;
+	className?: string;
 	label?: string;
 	error?: string;
 	options?: SelectItem[];
