@@ -1,5 +1,5 @@
 import * as Yup from 'yup';
-//import { useCallback } from 'react';
+import { useCallback } from 'react';
 
 import { MAX_LENGTH_255, MIN_LENGTH_1, REQUIRED_BLOCK, REQUIRED_FIELD } from 'shared/const/validationErrors';
 import { BlockPath } from 'shared/ui/Form';
@@ -20,7 +20,7 @@ export const validationSchema = Yup.object({
 	[BlockPath.Fields]: Yup.lazy(dynamicValues => Yup.object(mapRules(dynamicValues ?? {}, Yup.object(fieldsSchema)))),
 });
 
-export const useYupValidationResolver = (validationSchema: Yup.AnyObjectSchema) => //useCallback(
+export const useYupValidationResolver = (validationSchema: Yup.AnyObjectSchema) => useCallback(
 	async (data: FormData) => {
 		try {
 			const values = await validationSchema.validate(data, { abortEarly: false });
@@ -41,6 +41,6 @@ export const useYupValidationResolver = (validationSchema: Yup.AnyObjectSchema) 
 
 			return { values: {}, errors };
 		}
-	};
-	//[validationSchema]
-//);
+	},
+	[validationSchema]
+);

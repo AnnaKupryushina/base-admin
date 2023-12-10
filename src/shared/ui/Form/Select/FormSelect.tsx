@@ -29,7 +29,7 @@ export const FormSelect = ({
 	return (
 		<Select
 			{...rest}
-			{...isRegister ? register(name, getValidation(getValues, name)) : {}}
+			{...isRegister ? register(name, getValidation(getValues, name)) : {}} //TODO fix as other
 			label={label ?? getLabel(getValues, name)}
 			options={options ?? getValues(`${getSubstrBeforeLastDot(name)}.${BlockPath.Options}`)}
 			//error={error?.message}

@@ -28,7 +28,7 @@ ref: RefObject<HTMLInputElement>): JSX.Element => {
 	return (
 		<RadioGroup
 			{...rest}
-			{...isRegister ? register(name, getValidation(getValues, name)) : {}}
+			{...isRegister ? register(name, getValidation(getValues, name)) : {}} //TODO fix as other
 			ref={ref}
 			label={label ?? getLabel(getValues, name)}
 			options={getValues(`${getSubstrBeforeLastDot(name)}.${BlockPath.Options}`)}

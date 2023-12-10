@@ -30,14 +30,6 @@ export const Validation = ({ name, validation }: ValidationProps) => {
 					hidden={status !== Status.Editing}
 				/>
 			}
-			{/* {validation.length &&
-				<FormInput
-					name={`${name}.${ValidaionPath.MaxLength}`}
-					label='введите максимальную длину значения'
-					defaultValue={150}
-					hidden={status !== Status.Editing}
-				/>
-			} */}
 		</>
 	);
 };

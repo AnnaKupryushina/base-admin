@@ -23,7 +23,7 @@ export const FormCheckBox = ({
 	return (
 		<CheckBox
 			{...rest}
-			{...isRegister ? register(name, getValidation(getValues, name)) : {}}
+			{...isRegister ? register(name, getValidation(getValues, name)) : {}} //TODO fix as other
 			label={label ?? getLabel(getValues, name)}
 			//error={error?.message}
 			className={cn({ [cls.indents]: !rest.hidden })}
