@@ -1,4 +1,4 @@
-import { SelectHTMLAttributes, RefObject, forwardRef, useState, Fragment, useEffect } from 'react';
+import { SelectHTMLAttributes, RefObject, forwardRef, useState } from 'react';
 import cn from 'classnames';
 
 import { SelectItem } from './type';
@@ -67,7 +67,6 @@ export const Select = forwardRef(({
 					};
 
 					return (
-						// <optgroup key={element.value} className={cls.description}>
 						<option
 							key={element.value}
 							value={element.value}
@@ -77,13 +76,10 @@ export const Select = forwardRef(({
 						>
 							{element.label}
 						</option>
-					// {/* <option disabled className={cn(cls.description, cls.hidden, { [cls.hidden]: showDescription })}>{element.description}</option> */}
-						// </optgroup>
 					);
 				})}
 			</select>
 			<Error error={error} />
-			{/* {error && <div role='alert'>{error}</div>} */}
 		</div>
 	);
 });

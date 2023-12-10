@@ -5,7 +5,7 @@ import { BlockPath, FormMultiSelect } from 'shared/ui/Form';
 
 import { ChangeBlockTypeSelect } from '../../ChangeBlockTypeSelect/ChangeBlockTypeSelect';
 import { EditingContext } from '../../../context';
-import { BlockType } from '../../../../../model/types/Template';
+import { BlockName, BlockType } from '../../../../../model/types/Template';
 import { Labels } from '../../../../../model/types/Labels';
 import { Status } from '../../../../../model/types/Status';
 import { Validation } from '../../Validation/Validation';
@@ -25,7 +25,7 @@ export const Label = ({
 	useEffect(() => {
 		const path = `${name}.${BlockPath.Label}`;
 
-		register(path, { [name]: { label: 'Label' } }); //!
+		register(path, { [name]: { [BlockPath.Label]: BlockName.Label } });
 		setValue(path, 'Label');
 	}, [name, register, setValue]);
 

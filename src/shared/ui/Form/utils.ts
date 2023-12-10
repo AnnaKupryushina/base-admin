@@ -2,7 +2,7 @@ import { FieldValues, UseFormGetValues } from 'react-hook-form';
 
 import { getSubstrBeforeLastDot } from 'shared/lib/helpers/string/getSubstrBeforeDot';
 
-import { BlockPath, ValidationPath } from './types';
+import { BlockPath } from './types';
 
 export const getLabel = (getValues: UseFormGetValues<FieldValues>, name: string) => {
 	const value = getValues(`${getSubstrBeforeLastDot(name)}.${BlockPath.Label}`);
@@ -13,8 +13,6 @@ export const getLabel = (getValues: UseFormGetValues<FieldValues>, name: string)
 export const getValidation = (getValues: UseFormGetValues<FieldValues>, name: string) => {
 	const value = getValues(`${getSubstrBeforeLastDot(name)}`);
 
-
-	//return (value && typeof value === 'string') ? value : value?.[BlockPath.Label];
 	return value;
 };
 
