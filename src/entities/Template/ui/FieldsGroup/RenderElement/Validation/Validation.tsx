@@ -22,14 +22,11 @@ export const Validation = ({ name, validation }: ValidationProps) => {
 	const { status } = useContext(EditingContext);
 
 	return (
-		<>
-			{validation.required &&
-				<FormCheckBox
-					name={`${name}.${ValidationPath.Required}`}
-					label={Labels.Required}
-					hidden={status !== Status.Editing}
-				/>
-			}
-		</>
+		validation.required &&
+			<FormCheckBox
+				name={`${name}.${ValidationPath.Required}`}
+				label={Labels.Required}
+				hidden={status !== Status.Editing}
+			/>
 	);
 };

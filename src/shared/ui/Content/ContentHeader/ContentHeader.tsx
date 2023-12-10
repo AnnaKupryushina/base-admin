@@ -12,14 +12,14 @@ interface Button {
 }
 
 export enum ContentHeaderTheme {
-    Default = 'default',
+	Default = 'default',
 }
 
 interface ContentHeaderProps {
-    title: string;
+	title: string;
 	primaryButton?: Button;
 	secondaryButton?: Button;
-    theme?: ContentHeaderTheme;
+	theme?: ContentHeaderTheme;
 	className?: string;
 }
 
@@ -51,28 +51,26 @@ export const ContentHeader = ({
 
 const ButtonVsLink = ({ buttonInfo, variant }: { buttonInfo: Button, variant: ButtonVariant }) => { //move to shared
 	return (
-		<>
-			{buttonInfo &&
-				<>
-					{buttonInfo.onClick &&
+		buttonInfo &&
+			<>
+				{buttonInfo.onClick &&
+					<Button
+						variant={variant}
+						onClick={buttonInfo.onClick}
+					>
+						{buttonInfo.text}
+					</Button>
+				}
+				{buttonInfo.route &&
+					<Link to={buttonInfo.route}>
 						<Button
 							variant={variant}
-							onClick={buttonInfo.onClick}
 						>
 							{buttonInfo.text}
 						</Button>
-					}
-					{buttonInfo.route &&
-						<Link to={buttonInfo.route}>
-							<Button
-								variant={variant}
-							>
-								{buttonInfo.text}
-							</Button>
-						</Link>
-					}
-				</>
-			}
-		</>
+					</Link>
+				}
+			</>
+
 	);
 };
