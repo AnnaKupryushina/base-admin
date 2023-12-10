@@ -11,10 +11,3 @@
     border: 1px solid rgba(var(--dark-color-transparent), .2);
     border-radius: var(--border-radius-min);
 }
-
-.error { //make shared class
-    position: absolute;
-    color: var(--red-dark);
-    font-size: var(--font-s);
-    margin-left: 8px;
-}

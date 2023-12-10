@@ -11,9 +11,8 @@ export const getLabel = (getValues: UseFormGetValues<FieldValues>, name: string)
 };
 
 export const getValidation = (getValues: UseFormGetValues<FieldValues>, name: string) => {
-	const value = getValues(`${getSubstrBeforeLastDot(name)}.${ValidationPath}`);
+	const value = getValues(`${getSubstrBeforeLastDot(name)}`);
 
-	//console.log(value);
 
 	//return (value && typeof value === 'string') ? value : value?.[BlockPath.Label];
 	return value;

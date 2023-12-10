@@ -39,7 +39,6 @@ export const ChooseElementTypeModal = ({
 	const addBlock = useCallback(() => {
 		setOrder(order => insertElement(order, index, keyOfBlock));
 		setValue(`${BlockPath.Fields}.${keyOfBlock}.${BlockPath.Type}`, blockType);
-
 		onCancel();
 	}, [blockType, index, keyOfBlock, onCancel, setOrder, setValue]);
 

@@ -3,7 +3,7 @@ import cn from 'classnames';
 
 import { Input, InputProps } from '../../Input/ControlledInput';
 import { Input as UncontrolledInput } from '../../Input/UncontrolledInput';
-import { getLabel, getValidation } from '../utils';
+import { getLabel } from '../utils';
 
 import cls from '../Form.module.scss';
 
@@ -22,21 +22,21 @@ export const FormInput = ({
 }: FormInputProps): JSX.Element => {
 	const { control, register, getValues, formState: { errors }, trigger } = useFormContext();
 
-	//console.log(errors);
-
 	return (
 		(isRegister ?
 			<Controller
 				name={name}
 				control={control}
 				render={({ field, fieldState: { error } }) => {
-					//trigger();
-
 					return (
 						<Input
 							{...rest}
 							{...register(name)}
 							{...field}
+							onChange={(value: string) => {
+								field.onChange(value);
+								trigger();
+							}}
 							label={label ?? getLabel(getValues, name)}
 							error={error?.message}
 							className={cn(className, { [cls.indents]: !rest.hidden })}

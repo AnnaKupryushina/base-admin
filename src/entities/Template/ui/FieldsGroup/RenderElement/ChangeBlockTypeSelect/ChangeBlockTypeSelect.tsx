@@ -18,7 +18,7 @@ export const ChangeBlockTypeSelect = ({ name, defaultValue, hidden }: ChangeBloc
 	const path = `${name}.${BlockPath.Type}`;
 
 	useEffect(() => {
-		setValue(path, defaultValue); //, { shouldValidate: true, shouldTouch: true }
+		setValue(path, defaultValue);
 	}, [defaultValue, path, setValue]);
 
 	return (

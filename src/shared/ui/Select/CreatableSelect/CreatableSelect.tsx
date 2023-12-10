@@ -5,6 +5,7 @@ import Select from 'react-select/dist/declarations/src/Select';
 import cn from 'classnames';
 
 import { Colors } from 'shared/const/colors';
+import { Error } from 'shared/ui/Error/Error';
 
 import { SelectItem } from '../type';
 
@@ -163,9 +164,7 @@ export const CreatableSelect = forwardRef(({
 				})}
 				isClearable
 			/>
-			{typeof error === 'string' &&
-				<div role='alert' className={cls.error}>{error}</div>
-			}
+			<Error error={error} />
 		</div>
 	);
 });

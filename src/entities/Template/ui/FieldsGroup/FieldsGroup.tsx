@@ -6,6 +6,7 @@ import { useToggle } from 'shared/lib/hooks/useToggle';
 import { getKey } from 'shared/lib/helpers/getKey';
 import { AddButtonIcon } from 'shared/ui/Button/IconButton/AddIconButton';
 import { BlockPath } from 'shared/ui/Form';
+import { Error } from 'shared/ui/Error/Error';
 
 import { ChooseElementTypeModal } from './ChooseElementModal/ChooseElementTypeModal';
 import { RenderElement } from './RenderElement/RenderElement';
@@ -66,7 +67,12 @@ export const FieldsGroup = ({ className }: { className: string }) => {
 					key={isOpen.toString()}
 				/>
 			</div>
-			<div className={cls.error}>{!hasItems && errors?.[BlockPath.Order]?.message as string}</div>
+			{!hasItems &&
+				<Error
+					error={errors?.[BlockPath.Order]?.message as string}
+					className={cls.error}
+				/>
+			}
 		</>
 	);
 };

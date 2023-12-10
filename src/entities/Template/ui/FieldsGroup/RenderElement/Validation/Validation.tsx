@@ -1,6 +1,6 @@
 import { useContext } from 'react';
 
-import { FormCheckBox, FormInput } from 'shared/ui/Form';
+import { FormCheckBox } from 'shared/ui/Form';
 import { ValidationPath } from 'shared/ui/Form/types';
 
 import { EditingContext } from '../../context';

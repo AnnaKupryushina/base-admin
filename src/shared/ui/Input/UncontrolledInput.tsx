@@ -1,6 +1,5 @@
 import { InputHTMLAttributes, RefObject, forwardRef } from 'react';
 import cn from 'classnames';
-//import { FieldError, Merge, FieldErrorsImpl } from 'react-hook-form';
 
 import { Error } from '../Error/Error';
 

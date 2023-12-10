@@ -1,5 +1,4 @@
 import { useForm, UseFormProps, Resolver } from 'react-hook-form';
-//import { yupResolver } from '@hookform/resolvers/yup';
 
 import { ContentHeader, Content, Container } from 'shared/ui/Content';
 import { Template, FormData } from 'entities/Template';
@@ -25,10 +24,10 @@ export const TemplatePage = ({ className }: TemplatePageProps) => {
 		resolver: useYupValidationResolver(validationSchema) as unknown as Resolver<FormData, object>, //TODO fix this type
 	});
 
-	const { reset, handleSubmit } = methods;
+	const { reset, handleSubmit,  } = methods;
 
 	const onSubmit = async (data: FormData) => {
-		console.log('data', data);
+		console.log(data);
 	};
 
 	return (

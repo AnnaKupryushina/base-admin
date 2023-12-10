@@ -1,8 +1,9 @@
 import { InputHTMLAttributes, RefObject, forwardRef } from 'react';
 import cn from 'classnames';
 
-import cls from './CheckBox.module.scss';
 import { Error } from '../Error/Error';
+
+import cls from './CheckBox.module.scss';
 
 export interface CheckBoxProps extends InputHTMLAttributes<HTMLInputElement> {
 	className?: string;
