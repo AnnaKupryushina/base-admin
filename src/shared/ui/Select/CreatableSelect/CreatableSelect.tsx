@@ -126,7 +126,7 @@ export const CreatableSelect = forwardRef(({
 		onChange(newValue);
 	};
 
-	const cleanValue = (value: string | string[] | undefined) => {
+	const cleanValue = (value?: string | string[]) => {
 		if (typeof value === 'string' && value?.length && !isMulti) {
 			return options.find(option => option.id === value);
 		}
