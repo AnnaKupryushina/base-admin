@@ -1,14 +1,16 @@
 import React, { Dispatch, FC, SetStateAction } from 'react';
-import cls from './Tabs.module.scss';
-
 import cn from 'classnames';
 
+import { BusinessProcess } from 'pages/BusinessProcessPage/BusinessProcessPage/BusinessProcessPage';
+
+import cls from './Tabs.module.scss';
 export interface Tab {
 	title: string;
 	icon: FC<React.SVGProps<SVGSVGElement>>;
 	content: () => JSX.Element;
 	buttonText: string;
-}
+	dropdownChoices: { value: BusinessProcess; label: string }[];
+  }
 
 interface TabsProps {
     items: Tab[];

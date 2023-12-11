@@ -1,10 +1,12 @@
-import cls from './BusinessProcessContent.module.scss';
 import Table from 'shared/ui/Table/Table';
+
+import cls from './BusinessProcessContent.module.scss';
 
 const BusinessProcessContent = () => {
 
-	const items = [
+	const initialRows = [
 		{
+			id: '8',
 			name: 'Item 1',
 			creator: 'User 1',
 			subject: 'Subject 1',
@@ -20,6 +22,7 @@ const BusinessProcessContent = () => {
 			decision: 'Decision 1',
 		},
 		{
+			id: '6',
 			name: 'Item 2',
 			creator: 'User 3',
 			subject: 'Subject 2',
@@ -34,18 +37,38 @@ const BusinessProcessContent = () => {
 			paymentDeadline: '2023-11-15',
 			decision: 'Decision 2',
 		},
+		{
+			id: '7',
+			name: 'Item 3',
+			creator: 'User 4',
+			subject: 'Subject 3',
+			business: 'Business 3',
+			amount: 300,
+			fund: 'Fund 3',
+			responsible: 'User 5',
+			stage: 'Stage 3',
+			taskStatus: 'Status 3',
+			priority: 'Low',
+			deadline: '2023-11-30',
+			paymentDeadline: '2023-11-15',
+			decision: 'Decision 3',
+		},
 	];
 
-	const columns = [
+	const initialColumns = [
 		{
+			id: '14574',
+			droppableId:'2',
 			Header: 'Наименование',
 			accessor: 'name',
 		},
 		{
+			id: '27457',
 			Header: 'Создатель',
 			accessor: 'creator',
 		},
 		{
+			id: '357842',
 			Header: 'Предмет заказа',
 			accessor: 'subject',
 		},
@@ -91,10 +114,13 @@ const BusinessProcessContent = () => {
 		},
 	];
 
-	return ( //кажется эти контейнеры нужно тоже в тейбл компонент перенести.
+	return (
 		<div className={cls.tableContainer}>
 			<div className={cls.scrollTableContainer}>
-				<Table columns={columns} data={items} />
+				<Table
+					tableColumns={initialColumns}
+					data={initialRows}
+				/>
 			</div>
 		</div>
 	);
