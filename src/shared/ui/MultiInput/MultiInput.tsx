@@ -1,12 +1,14 @@
 import { InputHTMLAttributes, ChangeEvent, RefObject, forwardRef } from 'react';
 import cn from 'classnames';
 
+import { Error } from '../Error/Error';
+
 import cls from './MultiInput.module.scss';
 
 export interface MultiInputProps extends Omit<InputHTMLAttributes<HTMLTextAreaElement>, 'value' | 'onChange'> {
-    className?: string;
-    value?: string[];
-    onChange?: (value: string) => void;
+	className?: string;
+	value?: string[];
+	onChange?: (value: string) => void;
 	label?: string;
 	error?: string;
 }
@@ -38,7 +40,7 @@ export const MultiInput = forwardRef(({
 				value={value ?? ''}
 				onChange={onChangeHandler}
 			/>
-			{error && <div>{error}</div>}
+			<Error error={error} />
 		</>
 	);
 });

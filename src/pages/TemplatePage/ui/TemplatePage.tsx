@@ -1,23 +1,17 @@
-import { useForm, UseFormProps } from 'react-hook-form';
-//import { yupResolver } from '@hookform/resolvers/yup';
+import { useForm, UseFormProps, Resolver } from 'react-hook-form';
 
 import { ContentHeader, Content, Container } from 'shared/ui/Content';
-import { Route } from 'shared/configs/routes';
 import { Template, FormData } from 'entities/Template';
-
-//import { validationSchema } from './FieldsGroup/validationSchema';
+import { validationSchema, useYupValidationResolver } from 'entities/Template/ui/FieldsGroup/validationSchema';
 
 export const FORM_CONFIG: {
 	mode: UseFormProps['mode'];
+	reValidateMode: UseFormProps['reValidateMode'];
 	shouldUnregister: UseFormProps['shouldUnregister'];
 } = {
-	mode: 'onBlur',
+	mode: 'all',
+	reValidateMode: 'onChange',
 	shouldUnregister: true,
-};
-
-const SECONDARY_BUTTON = {
-	text: 'Компоненты',
-	route: `/${Route.Templates}/${Route.TemplateComponents}`,
 };
 
 interface TemplatePageProps {
@@ -25,23 +19,21 @@ interface TemplatePageProps {
 }
 
 export const TemplatePage = ({ className }: TemplatePageProps) => {
-	const onSubmit = (data: FormData) => {
-		console.log(data);
-		//navigate(`/${Route.Templates}`);
-	};
-
 	const methods = useForm<FormData>({
 		...FORM_CONFIG,
-		//resolver: yupResolver(validationSchema),
+		resolver: useYupValidationResolver(validationSchema) as unknown as Resolver<FormData, object>, //TODO fix this type
 	});
 
 	const { reset, handleSubmit } = methods;
+
+	const onSubmit = async (data: FormData) => {
+		console.log(data);
+	};
 
 	return (
 		<Container>
 			<ContentHeader
 				title='Шаблон'
-				secondaryButton={SECONDARY_BUTTON}
 				primaryButton={{
 					text: 'Сохранить и закрыть',
 					onClick: handleSubmit(onSubmit),

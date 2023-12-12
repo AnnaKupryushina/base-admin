@@ -5,9 +5,10 @@ import { BlockPath, FormMultiSelect } from 'shared/ui/Form';
 
 import { ChangeBlockTypeSelect } from '../../ChangeBlockTypeSelect/ChangeBlockTypeSelect';
 import { EditingContext } from '../../../context';
-import { BlockType } from '../../../../../model/types/Template';
+import { BlockName, BlockType } from '../../../../../model/types/Template';
 import { Labels } from '../../../../../model/types/Labels';
 import { Status } from '../../../../../model/types/Status';
+import { Validation } from '../../Validation/Validation';
 
 interface LabelProps {
 	name: string;
@@ -17,16 +18,16 @@ export const Label = ({
 	name,
 	...restProps
 }: LabelProps) => {
-	const { register, getValues, setValue } = useForm();
+	const { register, setValue } = useForm();
 
 	const { status } = useContext(EditingContext);
 
 	useEffect(() => {
 		const path = `${name}.${BlockPath.Label}`;
 
-		register(path, { [name]: { label: 'Label' } });
+		register(path, { [name]: { [BlockPath.Label]: BlockName.Label } });
 		setValue(path, 'Label');
-	}, [name, register, getValues, setValue]);
+	}, [name, register, setValue]);
 
 	return (
 		<>
@@ -53,6 +54,11 @@ export const Label = ({
 				isMulti={true}
 				hidden={status !== Status.Editing}
 			/>
+			<Validation
+				name={name}
+				validation={{ required: true }}
+			/>
+
 		</>
 	);
 };

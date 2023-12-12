@@ -22,12 +22,13 @@ export const ChangeBlockTypeSelect = ({ name, defaultValue, hidden }: ChangeBloc
 	}, [defaultValue, path, setValue]);
 
 	return (
-		<ControlledFormSelect //change to uncontrolled
+		<ControlledFormSelect<BlockType>
 			name={path}
 			label='Тип блока'
 			defaultValue={defaultValue}
 			options={blockTypesOptions}
 			hidden={hidden}
+			removeEmpty
 		/>
 	);
 };

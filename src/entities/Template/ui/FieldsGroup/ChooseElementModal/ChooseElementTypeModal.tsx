@@ -13,9 +13,9 @@ import { BlockType } from '../../../model/types/Template';
 import cls from './ChooseElementTypeModal.module.scss';
 
 interface ChooseElementTypeProps {
-    isOpen: boolean;
-    keyOfBlock: string;
-    setToggle: () => void;
+	isOpen: boolean;
+	keyOfBlock: string;
+	setToggle: () => void;
 	index: number;
 	setOrder: Dispatch<SetStateAction<string[]>>;
 }
@@ -27,30 +27,30 @@ export const ChooseElementTypeModal = ({
 	setOrder,
 	index,
 }: ChooseElementTypeProps) => {
-	const [blockType, setBlockType] = useState<BlockType | string>('');
+	const [blockType, setBlockType] = useState<BlockType>(null);
 
 	const { setValue } = useFormContext();
 
 	const onCancel = useCallback(() => {
-		setBlockType('');
+		setBlockType(null);
 		setToggle();
 	}, [setToggle]);
 
 	const addBlock = useCallback(() => {
 		setOrder(order => insertElement(order, index, keyOfBlock));
 		setValue(`${BlockPath.Fields}.${keyOfBlock}.${BlockPath.Type}`, blockType);
-
 		onCancel();
 	}, [blockType, index, keyOfBlock, onCancel, setOrder, setValue]);
 
 	return (
 		<Modal isOpen={isOpen} className={cls.container}>
-			<Select
+			<Select<BlockType>
 				className={cls.select}
 				label='Выберите блок'
 				options={blockTypesOptions}
 				onChange={setBlockType}
 				value={blockType}
+				removeEmpty
 			/>
 			<div className={cls.buttons}>
 				<Button

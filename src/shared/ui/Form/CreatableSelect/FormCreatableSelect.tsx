@@ -24,7 +24,7 @@ const FormMultiSelectBase = ({
 	...rest
 }: FormSelectProps,
 ref: RefObject<Select>): JSX.Element => {
-	const { control, getValues } = useFormContext();
+	const { control, getValues, trigger } = useFormContext();
 
 	return (
 		<>
@@ -32,12 +32,17 @@ ref: RefObject<Select>): JSX.Element => {
 				? 	<Controller
 					name={name}
 					control={control}
+					defaultValue={[]}
 					render={({ field, fieldState: { error } }) => (
 						<CreatableSelect
 							{...rest}
 							{...field}
+							onChange={(value: string) => {
+								field.onChange(value);
+								trigger();
+							}}
 							label={label ?? getLabel(getValues, name)}
-							//error={error?.message}
+							error={error?.message}
 							className={cn({ [cls.indents]: !hidden })}
 							hidden={hidden}
 						/>

@@ -1,27 +1,22 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 
 import { BusinessProcess } from 'pages/BusinessProcessPage/BusinessProcessPage/BusinessProcessPage';
 import { Button, ButtonVariant, ButtonSize } from 'shared/ui/Button/Button';
-import BusinessProcessModal from '../BusinessProcessModal/BusinessProcessModal';
-import { SelectItem } from 'shared/ui/Select/type';
 import Tabs, { Tab } from 'shared/ui/Tabs/Tabs';
 import { useToggle } from 'shared/lib/hooks/useToggle';
+
+import { BusinessProcessModal } from '../BusinessProcessModal/BusinessProcessModal';
 
 import cls from './TabsContainer.module.scss';
 
 export const TabsContainer = ({ tabs }: { tabs: Tab[] }) => {
 	const [activeTab, setActive] = useState(tabs[0]);
-	const [activeDropdownOptions, setActiveDropdownOptions] = useState<SelectItem[]>([]);
 
 	const [isChooseElTypeModalOpen, toggleChooseElTypeModal] = useToggle(false);
 
 	const handleAddDocument = (selectedValue: BusinessProcess, selectedTemplate: string) => {
 		console.log('Adding document:', selectedValue, selectedTemplate);
 	};
-
-	useEffect(() => {
-		setActiveDropdownOptions(activeTab.dropdownChoices);
-	}, [activeTab]);
 
 	return (
 		<>
@@ -39,10 +34,7 @@ export const TabsContainer = ({ tabs }: { tabs: Tab[] }) => {
 								className={cls.createButton}
 								variant={ButtonVariant.Contained}
 								size={ButtonSize.M}
-								onClick={() => {
-									toggleChooseElTypeModal();
-									setActiveDropdownOptions(activeTab.dropdownChoices);
-								}}
+								onClick={toggleChooseElTypeModal}
 							>
 								{activeTab.buttonText}
 							</Button>
@@ -52,8 +44,9 @@ export const TabsContainer = ({ tabs }: { tabs: Tab[] }) => {
 			</div>
 			<activeTab.content />
 			<BusinessProcessModal
+				key={activeTab.title}
 				isOpen={isChooseElTypeModalOpen}
-				dropdownOptions={activeDropdownOptions}
+				dropdownOptions={activeTab.dropdownChoices}
 				onClose={toggleChooseElTypeModal}
 				onAddDocument={handleAddDocument}
 			/>

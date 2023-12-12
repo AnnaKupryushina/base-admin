@@ -1,28 +1,29 @@
 import { useState, useEffect } from 'react';
 
 import { Button, ButtonVariant } from 'shared/ui/Button/Button';
-import { BusinessProcess } from '../../../pages/BusinessProcessPage/BusinessProcessPage/BusinessProcessPage';
 import { Modal } from 'shared/ui/Modal/Modal';
 import { Select } from 'shared/ui/Select/ControllesSelect';
+import { SelectItem } from 'shared/ui/Select/type';
+import { BusinessProcess } from 'pages/BusinessProcessPage/BusinessProcessPage/BusinessProcessPage'; //import from pages
 
 import cls from './BusinessProcessModal.module.scss';
 
 interface BusinessProcessModalProps {
-  isOpen: boolean;
-  dropdownOptions: any[];
-  onAddDocument: (selectedValue: BusinessProcess, selectedTemplate: any) => void;
-  onClose: () => void;
+	isOpen: boolean;
+	dropdownOptions: SelectItem<BusinessProcess>[];
+	onAddDocument: (selectedValue: BusinessProcess, selectedTemplate: string) => void;
+	onClose: () => void;
 }
 
-const BusinessProcessModal = ({
+export const BusinessProcessModal = ({
 	isOpen,
 	dropdownOptions,
 	onClose,
 	onAddDocument,
 }: BusinessProcessModalProps) => {
-	const [selectedValue, setSelectedValue] = useState<string>('');
-	const [selectedTemplate, setSelectedTemplate] = useState<string>('');
-	const [templateOptions, setTemplateOptions] = useState<any[]>([]);
+	const [selectedValue, setSelectedValue] = useState<BusinessProcess | null>(null);
+	const [selectedTemplate, setSelectedTemplate] = useState<number | null>(null);
+	const [templateOptions, setTemplateOptions] = useState<SelectItem<number>[]>([]);
 
 	const handleAddDocument = () => {
 		console.log('new template appears');
@@ -48,19 +49,19 @@ const BusinessProcessModal = ({
 
 	return (
 		<Modal isOpen={isOpen}>
-			<Select
+			<Select<BusinessProcess>
 				className={cls.select}
 				label='Select a value'
-				options={[{ value: '', displayName: '' }, ...dropdownOptions]}
+				options={[{ value: null, label: '' }, ...dropdownOptions]}
 				onChange={setSelectedValue}
 				value={selectedValue}
 			/>
 			{selectedValue && (
-				<Select
+				<Select<number>
 					className={cls.select}
 					label='Select a template'
 					options={[
-						{ value: '', displayName: '' },
+						{ value: null, label: '' },
 						...templateOptions,
 					]}
 					onChange={setSelectedTemplate}
@@ -69,18 +70,16 @@ const BusinessProcessModal = ({
 			)}
 			<div className={cls.buttonsContainer}>
 				<Button variant={ButtonVariant.Outlined} onClick={onClose}>
-              Cancel
+					Cancel
 				</Button>
 				<Button
 					disabled={!selectedTemplate}
 					variant={ButtonVariant.Contained}
 					onClick={handleAddDocument}
 				>
-              Add Document
+					Add Document
 				</Button>
 			</div>
 		</Modal>
 	);
 };
-
-export default BusinessProcessModal;

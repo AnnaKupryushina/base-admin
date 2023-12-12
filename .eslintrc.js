@@ -32,10 +32,6 @@ module.exports = {
 		'react-hooks'
 	],
 	'rules': {
-		'indent': [
-			'error',
-			'tab'
-		],
 		'linebreak-style': [
 			'error',
 			'windows'
@@ -49,12 +45,15 @@ module.exports = {
 			'always'
 		],
 		'no-trailing-spaces': 'error',
+
 		'react/react-in-jsx-scope': 'off',
 		'react/jsx-uses-react': 'off',
 		'react/display-name': 'off',
 		'react/require-default-props': 'off',
 		'react-hooks/rules-of-hooks': 'error',
 		'react-hooks/exhaustive-deps': 'error',
+
+		'@typescript-eslint/indent': ['error', 'tab'],
 		'@typescript-eslint/no-unused-vars': 'warn',
 	},
 	globals: {

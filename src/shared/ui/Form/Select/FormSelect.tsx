@@ -2,34 +2,34 @@ import { useFormContext } from 'react-hook-form';
 import cn from 'classnames';
 
 import { getSubstrBeforeLastDot } from 'shared/lib/helpers/string/getSubstrBeforeDot';
-import { SelectItem } from 'shared/ui/Select/type';
+import { OptionValue, SelectItem } from 'shared/ui/Select/type';
 
 import { Select, SelectProps } from '../../Select/UncontrolledSelect';
 import { BlockPath } from '../types';
-import { getLabel } from '../utils';
+import { getLabel, getValidation } from '../utils';
 
 import cls from '../Form.module.scss';
 
-export interface FormSelectProps extends Omit<SelectProps, 'label' | 'options' | 'size'> {
+export interface FormSelectProps<T extends OptionValue> extends Omit<SelectProps<T>, 'label' | 'options' | 'size'> {
 	name: string;
 	label?: string;
-	options?: SelectItem[];
+	options?: SelectItem<T>[];
 	isRegister?: boolean;
 }
 
-export const FormSelect = ({
+export const FormSelect = <T extends OptionValue>({
 	name,
 	label,
 	options,
 	isRegister = true,
 	...rest
-}: FormSelectProps): JSX.Element => {
+}: FormSelectProps<T>): JSX.Element => {
 	const { getValues, register } = useFormContext();
 
 	return (
 		<Select
 			{...rest}
-			{...isRegister ? register(name) : {}}
+			{...isRegister ? register(name, getValidation(getValues, name)) : {}} //TODO fix as other
 			label={label ?? getLabel(getValues, name)}
 			options={options ?? getValues(`${getSubstrBeforeLastDot(name)}.${BlockPath.Options}`)}
 			//error={error?.message}

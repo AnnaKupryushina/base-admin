@@ -1,12 +1,13 @@
-import { SelectHTMLAttributes, RefObject, forwardRef } from 'react';
+import { SelectHTMLAttributes, RefObject, forwardRef, useState } from 'react';
 import cn from 'classnames';
 
-import { SelectItem } from './type';
+import { OptionValue, SelectItem } from './type';
 
 import cls from './Select.module.scss';
+import { Error } from '../Error/Error';
 
 export enum SelectTheme {
-    Clear = 'clear',
+	Clear = 'clear',
 	ClearInverted = 'clearInverted',
 	Outlined = 'outlined',
 	Contained = 'contained',
@@ -19,18 +20,18 @@ export enum SelectSize {
 	S = 'size_s'
 }
 
-export interface SelectProps extends Omit<SelectHTMLAttributes<HTMLSelectElement>, 'size'> {
-    className?: string;
-    options: (string | SelectItem)[];
-    theme?: SelectTheme;
+export interface SelectProps<T extends OptionValue> extends Omit<SelectHTMLAttributes<HTMLSelectElement>, 'size'> {
+	className?: string;
+	options: SelectItem<T>[];
+	theme?: SelectTheme;
 	size?: SelectSize;
 	disabled?: boolean;
-    label: string;
+	label: string;
 	name?: string;
 	error?: string;
 }
 
-export const Select = forwardRef(({
+const ClickableSelect = <T extends OptionValue>({
 	className,
 	options = [],
 	theme,
@@ -41,7 +42,9 @@ export const Select = forwardRef(({
 	error,
 	hidden,
 	...otherProps
-}: SelectProps, ref: RefObject<HTMLSelectElement>) => {
+}: SelectProps<T>, ref: RefObject<HTMLSelectElement>) => {
+	const [showDescription, setShowDescription] = useState(false);
+
 	return (
 		<div className={className}>
 			{label && !hidden &&
@@ -57,14 +60,31 @@ export const Select = forwardRef(({
 				{ ...otherProps }
 			>
 				{options.map(option => {
-					if (typeof option === 'string') {
-						return <option key={option} value={option}>{option}</option>;
-					} else {
-						return <option key={option.value} value={option.value}>{option.label}</option>;
-					}
+					const element = {
+						value: typeof option === 'string' ? option : option.value,
+						label: typeof option === 'string' ? option : option.label,
+						description: typeof option === 'string' ? '' : option.description,
+					};
+
+					return (
+						<option
+							key={element.value}
+							value={element.value}
+							onMouseEnter={() => setShowDescription(true)}
+							onMouseLeave={() => setShowDescription(false)}
+							data-description={element.description}
+						>
+							{element.label}
+						</option>
+					);
 				})}
 			</select>
-			{error && <div>{error}</div>}
+			<Error error={error} />
 		</div>
 	);
-});
+};
+
+export const Select = forwardRef(ClickableSelect) as <T extends OptionValue>(
+	props: SelectProps<T> & { ref?: React.ForwardedRef<HTMLSelectElement> }
+) => ReturnType<typeof ClickableSelect>;
+

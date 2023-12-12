@@ -5,12 +5,13 @@ import Select from 'react-select/dist/declarations/src/Select';
 import cn from 'classnames';
 
 import { Colors } from 'shared/const/colors';
+import { Error } from 'shared/ui/Error/Error';
 
 import { SelectItem } from '../type';
 
 import cls from '../Select.module.scss';
 
-const colourStyles: StylesConfig<SelectItem, true> = {
+const colourStyles: StylesConfig<SelectItem<string>, true> = {
 	control: (styles) => ({ ...styles, backgroundColor: 'white' }),
 	option: (styles, { data, isDisabled, isFocused, isSelected }) => {
 
@@ -82,7 +83,7 @@ interface Option {
 }
 
 export interface CreatableSelectProps extends Omit<CreatableProps<Option, true, GroupBase<Option>>, 'onChange' | 'isMulti' | 'value'> {
-    initialOptions?: Option[];
+	initialOptions?: Option[];
 	label?: string;
 	className?: string;
 	name?: string;
@@ -90,6 +91,7 @@ export interface CreatableSelectProps extends Omit<CreatableProps<Option, true, 
 	value?: string[] | string;
 	hidden: boolean;
 	isMulti?: boolean;
+	error?: string;
 }
 
 export const CreatableSelect = forwardRef(({
@@ -101,6 +103,7 @@ export const CreatableSelect = forwardRef(({
 	value,
 	hidden,
 	isMulti = false,
+	error,
 	...rest
 }: CreatableSelectProps, ref: RefObject<Select>) => {
 	const [options, setOptions] = useState(initialOptions);
@@ -123,7 +126,7 @@ export const CreatableSelect = forwardRef(({
 		onChange(newValue);
 	};
 
-	const cleanValue = (value: string | string[]) => {
+	const cleanValue = (value?: string | string[]) => {
 		if (typeof value === 'string' && value?.length && !isMulti) {
 			return options.find(option => option.id === value);
 		}
@@ -146,7 +149,6 @@ export const CreatableSelect = forwardRef(({
 				name={name}
 				options={options}
 				value={cleanValue(value)}
-				//defaultValue={isMulti ? [] : ''}
 				onChange={handleChange}
 				onCreateOption={onCreateOption}
 				classNames={{ control: () => cls.creatsbleSelect }}
@@ -162,6 +164,7 @@ export const CreatableSelect = forwardRef(({
 				})}
 				isClearable
 			/>
+			<Error error={error} />
 		</div>
 	);
 });

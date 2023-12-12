@@ -1,11 +1,13 @@
 import { InputHTMLAttributes, RefObject, forwardRef } from 'react';
 import cn from 'classnames';
 
+import { Error } from '../Error/Error';
+
 import cls from './Input.module.scss';
 
 export interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
-    className?: string;
-    type?: string;
+	className?: string;
+	type?: string;
 	label?: string;
 	error?: string;
 }
@@ -33,7 +35,7 @@ export const Input = forwardRef(({
 				type={type}
 				hidden={hidden}
 			/>
-			{error && <div>{error}</div>}
+			<Error error={error} />
 		</div>
 	);
 });

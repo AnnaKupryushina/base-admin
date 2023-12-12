@@ -1,9 +1,8 @@
-import { forwardRef, RefObject } from 'react';
 import { useFormContext } from 'react-hook-form';
 import cn from 'classnames';
 
-import { CheckBox, CheckBoxProps } from '../../CheckBox/CheckBox';
-import { getLabel } from '../utils';
+import { UncontrolledCheckBox as CheckBox, CheckBoxProps } from '../../CheckBox/UncontrolledCheckbox';
+import { getLabel, getValidation } from '../utils';
 
 import cls from '../Form.module.scss';
 
@@ -13,27 +12,21 @@ export interface FormCheckBoxProps extends CheckBoxProps {
 	isRegister?: boolean;
 }
 
-const FormCheckBoxBase = ({
+export const FormCheckBox = ({
 	name,
 	label,
 	isRegister = true,
-	onChange,
 	...rest
-}: FormCheckBoxProps,
-ref: RefObject<HTMLInputElement>): JSX.Element => {
+}: FormCheckBoxProps) => {
 	const { register, getValues } = useFormContext();
 
 	return (
 		<CheckBox
 			{...rest}
-			{...isRegister ? register(name) : {}}
-			ref={ref}
+			{...isRegister ? register(name, getValidation(getValues, name)) : {}} //TODO fix as other
 			label={label ?? getLabel(getValues, name)}
-			onChange={onChange}
 			//error={error?.message}
 			className={cn({ [cls.indents]: !rest.hidden })}
 		/>
 	);
 };
-
-export const FormCheckBox = forwardRef(FormCheckBoxBase);

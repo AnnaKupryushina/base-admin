@@ -2,7 +2,7 @@ import { useFormContext, useController } from 'react-hook-form';
 import cn from 'classnames';
 
 import { getSubstrBeforeLastDot } from 'shared/lib/helpers/string/getSubstrBeforeDot';
-import { SelectItem } from 'shared/ui/Select/type';
+import { OptionValue, SelectItem } from 'shared/ui/Select/type';
 
 import { Select, SelectProps } from '../../Select/ControllesSelect';
 import { BlockPath } from '../types';
@@ -10,18 +10,18 @@ import { getLabel } from '../utils';
 
 import cls from '../Form.module.scss';
 
-export interface FormSelectProps extends Omit<SelectProps, 'label' | 'options' | 'size'> {
+export interface FormSelectProps<T extends OptionValue> extends Omit<SelectProps<T>, 'label' | 'options' | 'size'> {
 	name: string;
 	label?: string;
-	options?: SelectItem[];
+	options?: SelectItem<T>[];
 }
 
-export const FormSelect = ({
+export const FormSelect = <T extends OptionValue>({
 	name,
 	label,
 	options,
 	...rest
-}: FormSelectProps): JSX.Element => {
+}: FormSelectProps<T>): JSX.Element => {
 	const { control, getValues } = useFormContext();
 	const { field } = useController({ name, control });
 

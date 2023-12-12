@@ -3,15 +3,15 @@ import cn from 'classnames';
 import cls from './Text.module.scss';
 
 export enum TextTheme {
-    Default = 'default',
-    Error = 'error',
+	Default = 'default',
+	Error = 'error',
 }
 
 interface TextProps {
-    className?: string;
-    title?: string;
-    text?: string;
-    theme?: TextTheme;
+	className?: string;
+	title?: string;
+	text?: string;
+	theme?: TextTheme;
 }
 
 export const Text = ({

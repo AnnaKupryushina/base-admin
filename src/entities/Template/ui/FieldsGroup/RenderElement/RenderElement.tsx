@@ -41,7 +41,7 @@ const RenderBlock = ({ path }: { path: string }) => {
 };
 
 interface RenderBlockProps {
-    keyOfBlock: string;
+	keyOfBlock: string;
 	onAddButtonClick: (index: number) => void;
 	index: number;
 	setOrder: Dispatch<SetStateAction<string[]>>;

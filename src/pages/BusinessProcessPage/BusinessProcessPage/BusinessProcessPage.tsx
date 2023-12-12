@@ -1,25 +1,24 @@
 import BusinessProcessesIcon from 'shared/assets/icons/businessProcesses.svg';
 import CommunicationsIcon from 'shared/assets/icons/communications.svg';
+import { TabsContainer } from 'widgets/BusinessProcessHeader/TabsContainer/TabsContainer';
 
 import BusinessProcessContent from '../BusinessProcessContent/BusinessProcessContent';
 import CommunicationsContent from '../CommunicationsContent/CommunicationsContent';
-import { SelectItem } from 'shared/ui/Select/type';
-import { TabsContainer } from 'widgets/BusinessProcessHeader/TabsContainer/TabsContainer';
 
 export enum BusinessProcess {
-	ServiceNote ,
+	ServiceNote,
 	AcquisitionRequest,
 	Message,
 	Task,
-  }
+}
 
-export const businessProcessOptions: SelectItem[] = [
+export const businessProcessOptions = [
 	{ value: BusinessProcess.ServiceNote, label: 'Служебная записка'},
 	{ value: BusinessProcess.AcquisitionRequest, label: 'Заявка на приобретение'},
 	{ value: BusinessProcess.Message, label: 'Послание'},
 ];
 
-export const communicationProcessOptions: SelectItem[] = [
+export const communicationProcessOptions = [
 	{ value: BusinessProcess.Task, label: 'Задача'},
 ];
 
