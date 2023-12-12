@@ -13,4 +13,8 @@ export const blockTypes = [
 	{ value: BlockType.File, label: BlockName.File, description: BlockDescription.File },
 ];
 
-export const blockTypesOptions = [{ value: '', label: '' }, ...blockTypes];
+export const blockTypesOptions: {
+	value: BlockType | null;
+	label: BlockName | string;
+	description?: BlockDescription;
+}[] = [{ value: null, label: '' }, ...blockTypes];

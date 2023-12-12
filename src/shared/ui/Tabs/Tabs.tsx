@@ -4,19 +4,20 @@ import cn from 'classnames';
 import { BusinessProcess } from 'pages/BusinessProcessPage/BusinessProcessPage/BusinessProcessPage';
 
 import cls from './Tabs.module.scss';
+import { SelectItem } from '../Select/type';
 export interface Tab {
 	title: string;
 	icon: FC<React.SVGProps<SVGSVGElement>>;
 	content: () => JSX.Element;
 	buttonText: string;
-	dropdownChoices: { value: BusinessProcess; label: string }[];
-  }
+	dropdownChoices: SelectItem<BusinessProcess>[];
+}
 
 interface TabsProps {
-    items: Tab[];
-    activeTabTitle: string;
-    onTabChange: Dispatch<SetStateAction<Tab>>;
-    tabsContainerClass: string;
+	items: Tab[];
+	activeTabTitle: string;
+	onTabChange: Dispatch<SetStateAction<Tab>>;
+	tabsContainerClass: string;
 }
 
 const Tabs: React.FC<TabsProps> = ({

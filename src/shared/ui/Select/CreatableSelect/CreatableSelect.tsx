@@ -11,7 +11,7 @@ import { SelectItem } from '../type';
 
 import cls from '../Select.module.scss';
 
-const colourStyles: StylesConfig<SelectItem, true> = {
+const colourStyles: StylesConfig<SelectItem<string>, true> = {
 	control: (styles) => ({ ...styles, backgroundColor: 'white' }),
 	option: (styles, { data, isDisabled, isFocused, isSelected }) => {
 

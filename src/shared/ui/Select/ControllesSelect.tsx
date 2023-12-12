@@ -1,31 +1,31 @@
 import { SelectHTMLAttributes, ChangeEvent, forwardRef, RefObject, useEffect, useState, useRef } from 'react';
 
-import { SelectItem } from './type';
+import { OptionValue, SelectItem } from './type';
 
 import { Select as UncontrolledSelect } from './UncontrolledSelect';
 
-export interface SelectProps extends Omit<SelectHTMLAttributes<HTMLSelectElement>, 'value' | 'onChange' | 'size'> {
-    value?: string | number;
-    onChange?: (value: string | number) => void;
-    options: SelectItem[];
-    label: string;
+export interface SelectProps<T extends OptionValue> extends Omit<SelectHTMLAttributes<HTMLSelectElement>, 'value' | 'onChange' | 'size'> {
+	value?: T;
+	onChange?: (value: T) => void;
+	options: SelectItem<T>[];
+	label: string;
 	error?: string;
 	removeEmpty?: boolean;
 }
 
-export const Select = forwardRef(({
+const ClickableSelect = <T extends OptionValue>({
 	value,
 	onChange,
 	defaultValue,
 	removeEmpty = false,
 	...otherProps
-}: SelectProps, ref: RefObject<HTMLSelectElement>) => {
-	const [_options, setOptions] = useState<SelectItem[]>(otherProps.options);
+}: SelectProps<T>, ref: RefObject<HTMLSelectElement>) => {
+	const [_options, setOptions] = useState<SelectItem<T>[]>(otherProps.options);
 
 	const firstSet = useRef(true);
 
 	const onChangeHandler = (event: ChangeEvent<HTMLSelectElement>) => {
-		onChange?.(event.target.value);
+		onChange?.(event.target.value as T);
 	};
 
 	useEffect(() => {
@@ -44,4 +44,8 @@ export const Select = forwardRef(({
 			ref={ref}
 		/>
 	);
-});
+};
+
+export const Select = forwardRef(ClickableSelect) as <T extends OptionValue>(
+	props: SelectProps<T> & { ref?: React.ForwardedRef<HTMLSelectElement> }
+) => ReturnType<typeof ClickableSelect>;

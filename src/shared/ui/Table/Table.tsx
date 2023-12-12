@@ -6,18 +6,18 @@ import { useDragDrop } from 'shared/lib/hooks/useDragDrop';
 import cls from './Table.module.scss';
 
 interface Column {
-  Header: string;
-  accessor: string;
+	Header: string;
+	accessor: string;
 }
 
 interface Row {
-  id: string;
-  [key: string]: string | number;
+	id: string;
+	[key: string]: string | number;
 }
 
 interface TableProps {
-  tableColumns: Column[];
-  data: Row[];
+	tableColumns: Column[];
+	data: Row[];
 }
 
 const Table: React.FC<TableProps> = ({ tableColumns, data }) => {

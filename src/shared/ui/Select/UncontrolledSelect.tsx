@@ -1,7 +1,7 @@
 import { SelectHTMLAttributes, RefObject, forwardRef, useState } from 'react';
 import cn from 'classnames';
 
-import { SelectItem } from './type';
+import { OptionValue, SelectItem } from './type';
 
 import cls from './Select.module.scss';
 import { Error } from '../Error/Error';
@@ -20,9 +20,9 @@ export enum SelectSize {
 	S = 'size_s'
 }
 
-export interface SelectProps extends Omit<SelectHTMLAttributes<HTMLSelectElement>, 'size'> {
+export interface SelectProps<T extends OptionValue> extends Omit<SelectHTMLAttributes<HTMLSelectElement>, 'size'> {
 	className?: string;
-	options: (string | SelectItem)[];
+	options: SelectItem<T>[];
 	theme?: SelectTheme;
 	size?: SelectSize;
 	disabled?: boolean;
@@ -31,7 +31,7 @@ export interface SelectProps extends Omit<SelectHTMLAttributes<HTMLSelectElement
 	error?: string;
 }
 
-export const Select = forwardRef(({
+const ClickableSelect = <T extends OptionValue>({
 	className,
 	options = [],
 	theme,
@@ -42,7 +42,7 @@ export const Select = forwardRef(({
 	error,
 	hidden,
 	...otherProps
-}: SelectProps, ref: RefObject<HTMLSelectElement>) => {
+}: SelectProps<T>, ref: RefObject<HTMLSelectElement>) => {
 	const [showDescription, setShowDescription] = useState(false);
 
 	return (
@@ -82,4 +82,9 @@ export const Select = forwardRef(({
 			<Error error={error} />
 		</div>
 	);
-});
+};
+
+export const Select = forwardRef(ClickableSelect) as <T extends OptionValue>(
+	props: SelectProps<T> & { ref?: React.ForwardedRef<HTMLSelectElement> }
+) => ReturnType<typeof ClickableSelect>;
+

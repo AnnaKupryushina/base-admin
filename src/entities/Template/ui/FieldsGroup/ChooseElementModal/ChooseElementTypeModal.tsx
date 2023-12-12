@@ -27,12 +27,12 @@ export const ChooseElementTypeModal = ({
 	setOrder,
 	index,
 }: ChooseElementTypeProps) => {
-	const [blockType, setBlockType] = useState<BlockType | string>('');
+	const [blockType, setBlockType] = useState<BlockType>(null);
 
 	const { setValue } = useFormContext();
 
 	const onCancel = useCallback(() => {
-		setBlockType('');
+		setBlockType(null);
 		setToggle();
 	}, [setToggle]);
 
@@ -44,7 +44,7 @@ export const ChooseElementTypeModal = ({
 
 	return (
 		<Modal isOpen={isOpen} className={cls.container}>
-			<Select
+			<Select<BlockType>
 				className={cls.select}
 				label='Выберите блок'
 				options={blockTypesOptions}
