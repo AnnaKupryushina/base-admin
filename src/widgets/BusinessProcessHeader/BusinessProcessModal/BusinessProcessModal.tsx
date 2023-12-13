@@ -30,6 +30,8 @@ export const BusinessProcessModal = ({
 		onClose();
 	};
 
+	console.log(templateOptions);
+
 	useEffect(() => {
 		//there will be req to back
 		const fetchTemplates = async () => {
@@ -61,7 +63,7 @@ export const BusinessProcessModal = ({
 					className={cls.select}
 					label='Select a template'
 					options={[
-						{ value: null, label: '' },
+						{ value: 0, label: '' },
 						...templateOptions,
 					]}
 					onChange={setSelectedTemplate}
