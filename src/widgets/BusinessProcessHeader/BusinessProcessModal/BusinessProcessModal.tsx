@@ -61,7 +61,7 @@ export const BusinessProcessModal = ({
 					className={cls.select}
 					label='Select a template'
 					options={[
-						{ value: 0, label: '' },
+						{ value: null, label: '' },
 						...templateOptions,
 					]}
 					onChange={setSelectedTemplate}
