@@ -30,8 +30,6 @@ export const BusinessProcessModal = ({
 		onClose();
 	};
 
-	console.log(templateOptions);
-
 	useEffect(() => {
 		//there will be req to back
 		const fetchTemplates = async () => {
