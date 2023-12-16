@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import cn from 'classnames';
 
 import { Button, ButtonSize } from 'shared/ui/Button/Button';
@@ -13,6 +13,7 @@ import BusinessProcess from 'shared/assets/icons/businessProcesses.svg';
 import { Logo } from 'shared/ui/Logo/Logo';
 
 import cls from './SideBare.module.scss';
+import { useLocation } from 'react-router-dom';
 
 const items = [
 	{ icon: Home, title: 'Рабочий стол', route: `/${Route.Main}` },
@@ -28,14 +29,20 @@ const items = [
 ];
 
 interface SidebarProps {
-    className?: string;
+	className?: string;
 }
 
 export const SideBar = ({ className }: SidebarProps) => {
+	const { pathname } = useLocation();
+
 	const [collapsed, setCollapsed] = useState(false);
 	const [activeLink, setActiveLink] = useState(0);
 
 	const onToggle = () => setCollapsed(prev => !prev);
+
+	useEffect(() => {
+		setActiveLink(items.map(element => element.route).indexOf(pathname));
+	}, [pathname]);
 
 	return (
 		<div className={cn(cls.sidebar, className, { [cls.collapsed]: collapsed })}>
@@ -46,7 +53,6 @@ export const SideBar = ({ className }: SidebarProps) => {
 						key={item.title}
 						to={item.route}
 						className={cls.item}
-						onClick={() => setActiveLink(index)}
 						isActive={activeLink === index}
 					>
 						<item.icon className={cls.icon} />
