@@ -1,5 +1,4 @@
 export enum Administration {
-	ManageUsers = 'MANAGE_USERS',
 	CreateUser = 'CREATE_USER',
 	EditUser = 'EDIT_USER',
 	DeleteUser = 'DELETE_USER',
