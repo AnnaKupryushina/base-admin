@@ -1,4 +1,4 @@
-import { Administration, BusinessProcess, BusinessProcessPermissions, Communications, Documents, FinancialPlanning, OrganizationalStructure, Projects } from './types/permissionsSet';
+import { Administration, BusinessProcess, Communications, Documents, FinancialPlanning, OrganizationalStructure, Projects } from './types/permissionsSet';
 
 export const permissionsData = [
 	{
@@ -76,11 +76,11 @@ export const permissionsData = [
 						name:  Communications.ViewOwnCommunication
 					},
 					{
-						title: 'Своей группы сотрудников (VIEW_GROUP_COMM)',
+						title: 'Своей группы сотрудников',
 						name:  Communications.ViewGroupCommunication
 					},
 					{
-						title: 'Других сотрудников (VIEW_ANY_COMM)',
+						title: 'Других сотрудников',
 						name: Communications.ViewAnyCommunication
 					},
 				],
@@ -90,7 +90,7 @@ export const permissionsData = [
 				name: 'MANAGE_COMMUNICATIONS',
 				nested: [
 					{
-						title: 'Установка статуса (SET_COMM_STATUS)',
+						title: 'Установка статуса',
 						name:  Communications.SetCommunicationStatus
 					},
 					{
