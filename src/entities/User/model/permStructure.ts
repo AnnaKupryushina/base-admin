@@ -1,4 +1,4 @@
-import { Administration, Communications } from './types/permissionsSet';
+import { Administration, BusinessProcess, BusinessProcessPermissions, Communications, Documents, FinancialPlanning, OrganizationalStructure, Projects } from './types/permissionsSet';
 
 export const permissionsData = [
 	{
@@ -183,11 +183,11 @@ export const permissionsData = [
 				nested: [
 					{
 						title: 'Своей группе сотрудников',
-						name: 'CREATE_GROUP_PROJECT',
+						name: Projects.CreateGroupProject
 					},
 					{
 						title: 'Другим сотрудникам',
-						name: 'CREATE_PROJECT',
+						name: Projects.CreateProject,
 					},
 				],
 			},
@@ -197,11 +197,11 @@ export const permissionsData = [
 				nested: [
 					{
 						title: 'Своей группы сотрудников',
-						name: 'VIEW_GROUP_PROJECT',
+						name: Projects.ViewGroupProject,
 					},
 					{
 						title: 'Других сотрудников',
-						name: 'VIEW_PROJECT',
+						name: Projects.ViewProject,
 					},
 				],
 			},
@@ -211,11 +211,11 @@ export const permissionsData = [
 				nested: [
 					{
 						title: 'Своей группы сотрудников',
-						name: 'EDIT_GROUP_PROJECT',
+						name: Projects.EditGroupProject,
 					},
 					{
 						title: 'Других сотрудников',
-						name: 'EDIT_PROJECT',
+						name: Projects.EditProject,
 					},
 				],
 			},
@@ -225,11 +225,11 @@ export const permissionsData = [
 				nested: [
 					{
 						title: 'Своей группы сотрудников',
-						name: 'DELETE_GROUP_PROJECT',
+						name: Projects.DeleteGroupProject,
 					},
 					{
 						title: 'Других сотрудников',
-						name: 'DELETE_PROJECT',
+						name: Projects.DeleteProject,
 					},
 				],
 			},
@@ -239,11 +239,11 @@ export const permissionsData = [
 				nested: [
 					{
 						title: 'Своей группы сотрудников',
-						name: 'MANAGE_GROUP_PROJECT_STATUS',
+						name: Projects.ManageGroupProjectStatus,
 					},
 					{
 						title: 'Других сотрудников',
-						name: 'MANAGE_PROJECT_STATUS',
+						name: Projects.ManageProjectStatus,
 					},
 				],
 			},
@@ -253,11 +253,11 @@ export const permissionsData = [
 				nested: [
 					{
 						title: 'Своей группы сотрудников',
-						name: 'MANAGE_GROUP_PROJECT',
+						name: Projects.ManageGroupProject,
 					},
 					{
 						title: 'Других сотрудников',
-						name: 'MANAGE_PROJECT',
+						name: Projects.ManageProject,
 					},
 				],
 			},
@@ -273,23 +273,23 @@ export const permissionsData = [
 				nested: [
 					{
 						title: 'Создание финансовых планов',
-						name: 'CREATE_FIN_PLAN',
+						name: FinancialPlanning.CreateFinancialPlan,
 					},
 					{
 						title: 'Просмотр финансовых планов',
-						name: 'VIEW_FIN_PLAN',
+						name: FinancialPlanning.ViewFinancialPlan,
 					},
 					{
 						title: 'Редактирование финансовых планов',
-						name: 'EDIT_FIN_PLAN',
+						name: FinancialPlanning.EditFinancialPlan,
 					},
 					{
 						title: 'Утверждение финансовых планов',
-						name: 'APPROVE_FIN_PLAN',
+						name: FinancialPlanning.ApproveFinancialPlan,
 					},
 					{
 						title: 'Удаление финансовых планов',
-						name: 'DELETE_FIN_PLAN',
+						name: FinancialPlanning.DeleteFinancialPlan,
 					},
 				],
 			},
@@ -299,23 +299,23 @@ export const permissionsData = [
 				nested: [
 					{
 						title: 'Формирование бюджета',
-						name: 'CREATE_BUDGET',
+						name: FinancialPlanning.CreateBudget,
 					},
 					{
 						title: 'Просмотр созданных бюджетов',
-						name: 'VIEW_BUDGET',
+						name: FinancialPlanning.ViewBudget,
 					},
 					{
 						title: 'Редактирование бюджета',
-						name: 'EDIT_BUDGET',
+						name: FinancialPlanning.EditBudget,
 					},
 					{
 						title: 'Утверждение бюджета',
-						name: 'APPROVE_BUDGET',
+						name: FinancialPlanning.ApproveBudget,
 					},
 					{
 						title: 'Удаление бюджета',
-						name: 'DELETE_BUDGET',
+						name: FinancialPlanning.DeleteBudget,
 					},
 				],
 			},
@@ -325,27 +325,27 @@ export const permissionsData = [
 				nested: [
 					{
 						title: 'Создание фонда',
-						name: 'CREATE_FUND',
+						name: FinancialPlanning.CreateFund,
 					},
 					{
 						title: 'Просмотр созданных фондов',
-						name: 'VIEW_FUND',
+						name: FinancialPlanning.ViewFund,
 					},
 					{
 						title: 'Редактирование фондов',
-						name: 'EDIT_FUND',
+						name: FinancialPlanning.EditFund,
 					},
 					{
 						title: 'Создание правил распределения финансов по фондам',
-						name: 'CREATE_RULES_OF_FIN_DISTRIBUTION',
+						name: FinancialPlanning.CreateRulesOfFinancialDistribution,
 					},
 					{
 						title: 'Право доступа к перемещению д/с по фондам',
-						name: 'MOVE_FIN_BETWEEN_FUNDS',
+						name: FinancialPlanning.MoveFinancialBetweenFunds,
 					},
 					{
 						title: 'Удаление фондов',
-						name: 'DELETE_FUND',
+						name: FinancialPlanning.DeleteFund,
 					},
 				],
 			}
@@ -361,7 +361,7 @@ export const permissionsData = [
 				nested: [
 					{
 						title: 'Загрузка и публикация документов',
-						name: 'UPLOAD_DOCUMENT',
+						name: Documents.UploadDocument,
 					},
 					{
 						title: 'Просмотр документов',
@@ -369,21 +369,21 @@ export const permissionsData = [
 						nested: [
 							{
 								title: 'Своих',
-								name: 'VIEW_OWN_DOCUMENT',
+								name: Documents.ViewOwnDocument,
 							},
 							{
 								title: 'Своей группы сотрудников',
-								name: 'VIEW_GROUP_DOCUMENT',
+								name: Documents.ViewGroupDocument,
 							},
 							{
 								title: 'Других сотрудников',
-								name: 'VIEW_ANY_DOCUMENT',
+								name: Documents.ViewOtherDocument,
 							},
 						],
 					},
 					{
 						title: 'Удаление документов',
-						name: 'DELETE_DOCUMENT',
+						name: Documents.DeleteDocument,
 					},
 				],
 			},
@@ -393,18 +393,15 @@ export const permissionsData = [
 				nested: [
 					{
 						title: 'Создание категорий и подкатегорий документов',
-						name: 'CREATE_CATEGORY_OF_DOCUMENT',
-						nested: [],
+						name: Documents.CreateCategoryOfDocument,
 					},
 					{
 						title: 'Редактирование категорий и подкатегорий документов',
-						name: 'EDIT_CATEGORY_OF_DOCUMENT',
-						nested: [],
+						name: Documents.EditCategoryOfDocument,
 					},
 					{
 						title: 'Удаление категорий и подкатегорий документов',
-						name: 'DELETE_CATEGORY_OF_DOCUMENT',
-						nested: [],
+						name: Documents.DeleteCategoryOfDocument,
 					},
 				],
 			}
@@ -420,18 +417,15 @@ export const permissionsData = [
 				nested: [
 					{
 						title: 'Создание уровней структуры',
-						name: 'CREATE_LEVELS_OF_ORG_STRUCTURE',
-						nested: [],
+						name: OrganizationalStructure.CreateLevelsOfOrgStructure,
 					},
 					{
 						title: 'Установление иерархических связей между уровнями структуры',
-						name: 'CREATE_HIERARCHY_OF_ORG_STRUCTURE',
-						nested: [],
+						name: OrganizationalStructure.CreateHierarchyOfOrgStructure,
 					},
 					{
 						title: 'Добавление сотрудников в иерархию и назначение им соответствующих должностей',
-						name: 'ADD_USER_TO_ORG_STRUCTURE',
-						nested: [],
+						name: OrganizationalStructure.AddUserToOrgStructure,
 					},
 				],
 			},
@@ -441,13 +435,11 @@ export const permissionsData = [
 				nested: [
 					{
 						title: 'Отображение организационной структуры',
-						name: 'VIEW_ORG_STRUCTURE',
-						nested: [],
+						name: OrganizationalStructure.ViewOrgStructure,
 					},
 					{
 						title: 'Отображение сотрудников в организационной структуре',
-						name: 'VIEW_USERS_IN_ORG_STRUCTURE',
-						nested: [],
+						name: OrganizationalStructure.ViewUsersInOrgStructure,
 					},
 					{
 						title: 'Отображение общедоступной информации в профиле сотрудников',
@@ -455,19 +447,19 @@ export const permissionsData = [
 						nested: [
 							{
 								title: 'Общая информация',
-								name: 'VIEW_COMMON_INFO_IN_USER_PROFILE',
+								name: OrganizationalStructure.ViewCommonInfoInUserProfile,
 							},
 							{
 								title: 'Корпоративная информация',
-								name: 'VIEW_CORP_INFO_IN_USER_PROFILE',
+								name: OrganizationalStructure.ViewCorpInfoInUserProfile,
 							},
 							{
 								title: 'Контакты',
-								name: 'VIEW_CONTACT_INFO_IN_USER_PROFILE',
+								name: OrganizationalStructure.ViewContactInfoInUserProfile,
 							},
 							{
 								title: 'Заявления и запросы сотрудника',
-								name: 'VIEW_REQUEST_INFO_IN_USER_PROFILE',
+								name: OrganizationalStructure.ViewRequestInfoInUserProfile,
 							}
 						],
 					},
@@ -477,51 +469,51 @@ export const permissionsData = [
 						nested: [
 							{
 								title: 'Общая информация',
-								name: 'VIEW_SENSITIVE_COMMON_INFO_IN_USER_PROFILE',
+								name: OrganizationalStructure.ViewSensitiveCommonInfoInUserProfile,
 							},
 							{
 								title: 'Корпоративная информация',
-								name: 'VIEW_SENSITIVE_CORP_INFO_IN_USER_PROFILE',
+								name: OrganizationalStructure.ViewSensitiveCorpInfoInUserProfile,
 							},
 							{
 								title: 'Контакты',
-								name: 'VIEW_SENSITIVE_CONTACT_INFO_IN_USER_PROFILE',
+								name: OrganizationalStructure.ViewSensitiveContactInfoInUserProfile,
 							},
 							{
 								title: 'Заявления и запросы сотрудника',
-								name: 'VIEW_SENSITIVE_REQUEST_INFO_IN_USER_PROFILE',
+								name: OrganizationalStructure.ViewSensitiveRequestInfoInUserProfile,
 							},
 							{
 								title: 'Идентификационные данные',
-								name: 'VIEW_SENSITIVE_ID_INFO_IN_USER_PROFILE',
+								name: OrganizationalStructure.ViewSensitiveIdInfoInUserProfile,
 							},
 							{
 								title: 'Образование',
-								name: 'VIEW_SENSITIVE_EDUCATION_INFO_IN_USER_PROFILE',
+								name: OrganizationalStructure.ViewSensitiveEducationInfoInUserProfile,
 							},
 							{
 								title: 'Семейный статус',
-								name: 'VIEW_SENSITIVE_FAMILY_INFO_IN_USER_PROFILE',
+								name: OrganizationalStructure.ViewSensitiveFamilyInfoInUserProfile,
 							},
 							{
 								title: 'Финансовая информация',
-								name: 'VIEW_SENSITIVE_FIN_INFO_IN_USER_PROFILE',
+								name: OrganizationalStructure.ViewSensitiveFinInfoInUserProfile,
 							},
 							{
 								title: 'Трудовая и профессиональная история',
-								name: 'VIEW_SENSITIVE_LABOR_INFO_IN_USER_PROFILE',
+								name: OrganizationalStructure.ViewSensitiveLaborInfoInUserProfile,
 							},
 							{
 								title: 'Дополнительная информация',
-								name: 'VIEW_SENSITIVE_ADDITIONAL_INFO_IN_USER_PROFILE',
+								name: OrganizationalStructure.ViewSensitiveAdditionalInfoInUserProfile,
 							},
 							{
 								title: 'Медицинская информация',
-								name: 'VIEW_SENSITIVE_MEDICAL_INFO_IN_USER_PROFILE',
+								name: OrganizationalStructure.ViewSensitiveMedicalInfoInUserProfile,
 							},
 							{
 								title: 'Информация о биометрических данных',
-								name: 'VIEW_SENSITIVE_BIO_INFO_IN_USER_PROFILE',
+								name: OrganizationalStructure.ViewSensitiveBioInfoInUserProfile,
 							}
 						],
 					},
@@ -533,15 +525,15 @@ export const permissionsData = [
 				nested: [
 					{
 						title: 'Редактирование уровней структуры',
-						name: 'EDIT_LEVELS_OF_ORG_STRUCTURE',
+						name: OrganizationalStructure.EditLevelsOfOrgStructure,
 					},
 					{
 						title: 'Редактирование иерархических связей структуры',
-						name: 'EDIT_HIERARCHY_OF_ORG_STRUCTURE',
+						name: OrganizationalStructure.EditHierarchyOfOrgStructure,
 					},
 					{
 						title: 'Редактирование сотрудников и их должностей в структуре',
-						name: 'EDIT_USERS_IN_ORG_STRUCTURE',
+						name: OrganizationalStructure.EditUsersInOrgStructure,
 					},
 				],
 			},
@@ -551,15 +543,15 @@ export const permissionsData = [
 				nested: [
 					{
 						title: 'Удаление уровней структуры',
-						name: 'DELETE_LEVELS_OF_ORG_STRUCTURE',
+						name: OrganizationalStructure.DeleteLevelsOfOrgStructure,
 					},
 					{
 						title: 'Удаление иерархических связей между уровнями структуры',
-						name: 'DELETE_HIERARCHY_OF_ORG_STRUCTURE',
+						name: OrganizationalStructure.DeleteHierarchyOfOrgStructure,
 					},
 					{
 						title: 'Удаление сотрудников из иерархии и удаление их должностей',
-						name: 'DELETE_USERS_FROM_ORG_STRUCTURE',
+						name: OrganizationalStructure.DeleteUsersFromOrgStructure,
 					},
 				],
 			},
@@ -575,15 +567,15 @@ export const permissionsData = [
 				nested: [
 					{
 						title: 'Создание маршрутов, статусов и этапов бизнес-процесса',
-						name: 'CREATE_ROUTES_STATUSES_STAGES_OF_BUSINESS_PROC',
+						name: BusinessProcess.CreateRoutesStatusesStagesOfBusinessProcess,
 					},
 					{
 						title: 'Редактирование маршрутов, статусов и этапов бизнес-процесса',
-						name: 'EDIT_ROUTES_STATUSES_STAGES_OF_BUSINESS_PROC',
+						name: BusinessProcess.EditRoutesStatusesStagesOfBusinessProcess,
 					},
 					{
 						title: 'Удаление маршрутов, статусов и этапов бизнес-процесса',
-						name: 'DELETE_ROUTES_STATUSES_STAGES_OF_BUSINESS_PROC',
+						name: BusinessProcess.DeleteRoutesStatusesStagesOfBusinessProcess,
 					},
 				],
 			},
@@ -593,19 +585,19 @@ export const permissionsData = [
 				nested: [
 					{
 						title: 'Создание шаблонов бизнес-процессов',
-						name: 'CREATE_TEMPLATES_OF_BUSINESS_PROC',
+						name: BusinessProcess.CreateTemplatesOfBusinessProcess,
 					},
 					{
 						title: 'Право доступа к шаблонам бизнес-процессов',
-						name: 'ACCESS_AUTHORITIES_TO_TEMPLATE_OF_BUSINESS_PROC',
+						name: BusinessProcess.AccessAuthoritiesToTemplateOfBusinessProcess,
 					},
 					{
 						title: 'Редактирование шаблонов бизнес-процессов',
-						name: 'EDIT_TEMPLATES_OF_BUSINESS_PROC',
+						name: BusinessProcess.EditTemplatesOfBusinessProcess,
 					},
 					{
 						title: 'Удаление шаблонов бизнес-процессов',
-						name: 'DELETE_TEMPLATES_OF_BUSINESS_PROC',
+						name: BusinessProcess.DeleteTemplatesOfBusinessProcess,
 					},
 				],
 			},
@@ -615,35 +607,35 @@ export const permissionsData = [
 				nested: [
 					{
 						title: 'Создание задачи',
-						name: 'CREATE_TASK_OF_BUSINESS_PROC',
+						name: BusinessProcess.CreateTaskOfBusinessProcess,
 					},
 					{
 						title: 'Редактирование задачи',
-						name: 'EDIT_TASK_OF_BUSINESS_PROC',
+						name: BusinessProcess.EditTaskOfBusinessProcess,
 					},
 					{
 						title: 'Право выносить решение и оставлять комментарий у задачи',
-						name: 'LEFT_COMMENT_ON_TASK_OF_BUSINESS_PROC',
+						name: BusinessProcess.LeaveCommentOnTaskOfBusinessProcess,
 					},
 					{
 						title: 'Право переназначения ответственного за выполнение задачи',
-						name: 'REASSIGN_TASK_OF_BUSINESS_PROC',
+						name: BusinessProcess.ReassignTaskOfBusinessProcess,
 					},
 					{
 						title: 'Право назначения приоритета у задачи',
-						name: 'ASSIGN_TASK_PRIORITY_OF_BUSINESS_PROC',
+						name: BusinessProcess.AssignTaskPriorityOfBusinessProcess,
 					},
 					{
 						title: 'Право продления срока выполнения задачи',
-						name: 'EXTEND_TASK_TIME_OF_BUSINESS_PROC',
+						name: BusinessProcess.ExtendTaskTimeOfBusinessProcess,
 					},
 					{
 						title: 'Закрытие задачи',
-						name: 'CLOSE_TASK_OF_BUSINESS_PROC',
+						name: BusinessProcess.CloseTaskOfBusinessProcess,
 					},
 					{
 						title: 'Удаление задачи',
-						name: 'DELETE_TASK_OF_BUSINESS_PROC',
+						name: BusinessProcess.DeleteTaskOfBusinessProcess,
 					},
 				],
 			},
@@ -653,15 +645,15 @@ export const permissionsData = [
 				nested: [
 					{
 						title: 'Просмотр текущего состояния и статуса выполнения задач самостоятельно созданного бизнес-процесса',
-						name: 'VIEW_OWN_TASK_STATUS_OF_BUSINESS_PROC',
+						name: BusinessProcess.ViewOwnTaskStatusOfBusinessProc,
 					},
 					{
 						title: 'Просмотр текущего состояния и статуса выполнения задач бизнес-процессов своей группы сотрудников',
-						name: 'VIEW_GROUP_TASK_STATUS_OF_BUSINESS_PROC',
+						name: BusinessProcess.ViewGroupTaskStatusOfBusinessProc,
 					},
 					{
 						title: 'Просмотр текущего состояния и статуса выполнения задач бизнес-процессов других сотрудников',
-						name: 'VIEW_TASK_STATUS_OF_BUSINESS_PROC',
+						name: BusinessProcess.ViewTaskStatusOfBusinessProc,
 					},
 				],
 			},

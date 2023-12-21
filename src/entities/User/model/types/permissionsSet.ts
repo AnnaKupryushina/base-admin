@@ -126,7 +126,7 @@ export enum OrganizationalStructure {
 	DeleteUsersFromOrgStructure = 'DELETE_USERS_FROM_ORG_STRUCTURE',
 }
 
-export enum BusinessProcessPermissions {
+export enum BusinessProcess {
 	CreateRoutesStatusesStagesOfBusinessProcess = 'CREATE_ROUTES_STATUSES_STAGES_OF_BUSINESS_PROC',
 	EditRoutesStatusesStagesOfBusinessProcess = 'EDIT_ROUTES_STATUSES_STAGES_OF_BUSINESS_PROC',
 	DeleteRoutesStatusesStagesOfBusinessProcess = 'DELETE_ROUTES_STATUSES_STAGES_OF_BUSINESS_PROC',
