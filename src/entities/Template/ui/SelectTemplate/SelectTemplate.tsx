@@ -1,10 +1,11 @@
-import { getTemplatesSelect } from 'entities/Template/model/selectors';
-import { fetchTemplates } from 'entities/Template/model/services/fetchTemplates';
 import { useEffect } from 'react';
 import { useSelector } from 'react-redux';
-import { useAppDispatch } from 'shared/lib/hooks/useAppDispatch';
 
+import { useAppDispatch } from 'shared/lib/hooks/useAppDispatch';
 import { Select } from 'shared/ui/Select/ControllesSelect';
+
+import { getTemplatesSelect } from '../../model/selectors';
+import { fetchTemplates } from '../../model/services/fetchTemplates';
 
 interface SelectTemplateProps {
 	className: string;
