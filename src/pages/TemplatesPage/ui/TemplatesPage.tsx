@@ -1,6 +1,15 @@
-import { ContentHeader, Content, Container } from 'shared/ui/Content';
+import { useEffect, MouseEvent } from 'react';
+import { Link } from 'react-router-dom';
+import { useSelector } from 'react-redux';
 
-//import cls from './Templates.module.scss';
+import { useAppDispatch } from 'shared/lib/hooks/useAppDispatch';
+import { ContentHeader, Content, Container } from 'shared/ui/Content';
+import { Route } from 'shared/configs/routes';
+import { DeleteButtonIcon } from 'shared/ui/Button/IconButton/DeleteIconButton';
+import { fetchTemplates, deleteTemplate } from 'entities/Template';
+import { getTemplates } from 'entities/Template/model/selectors';
+
+import cls from './Templates.module.scss';
 
 const templates = [
 	{ id: '1', title: '1', createdAt: '', type: '' },
@@ -18,6 +27,14 @@ interface TemplatesPageProps {
 }
 
 export const TemplatesPage = ({ className }: TemplatesPageProps) => {
+	const dispatch = useAppDispatch();
+
+	//const templates = useSelector(getTemplates);
+
+	useEffect(() => {
+		dispatch(fetchTemplates());
+	}, [dispatch]);
+
 	return (
 		<Container>
 			<ContentHeader
@@ -25,11 +42,21 @@ export const TemplatesPage = ({ className }: TemplatesPageProps) => {
 				primaryButton={PRIMARY_BUTTON}
 			/>
 			<Content>
-				<div>
+				<div className={cls.items}>
 					{templates.map(element => (
-						<div key={element.id}>
+						<Link
+							key={element.id}
+							className={cls.item}
+							to={`/${Route.Templates}/${element.id}`}
+						>
 							{element.title}
-						</div>
+							<DeleteButtonIcon
+								onClick={(event: MouseEvent) => {
+									event.preventDefault();
+									dispatch(deleteTemplate(element.id));
+								}}
+							/>
+						</Link>
 					))}
 				</div>
 			</Content>

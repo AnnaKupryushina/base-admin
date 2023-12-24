@@ -1,20 +1,20 @@
 import { lazy, ComponentType } from 'react';
 
 export enum Route {
-    Main = '',
-    NotFound = '*',
-    Templates = 'templates',
-        Template = ':templateId',
-        TemplateComponents = 'components',
-    BusinessProcesses = 'business',
-    Profile = 'profile',
-    Settings = 'settings',
+	Main = '',
+	NotFound = '*',
+	Templates = 'templates',
+	Template = ':templateId',
+	TemplateComponents = 'components',
+	BusinessProcesses = 'business',
+	Profile = 'profile',
+	Settings = 'settings',
 }
 
 export interface Module {
-    path: Route;
-    component: ComponentType;
-    nestedRoutes?: Module[];
+	path: Route;
+	component: ComponentType;
+	nestedRoutes?: Module[];
 }
 
 const Main = lazy(() => import('pages/Main'));
@@ -25,7 +25,6 @@ const TemplateComponentsPage = lazy(() => import('pages/TemplateComponentsPage')
 const ProfilePage = lazy(() => import('pages/Profile'));
 const SettingsPage = lazy(() => import('pages/Settings'));
 const BusinessProcessPage = lazy(() => import('pages/BusinessProcessPage'));
-
 
 export const routes: Module[] = [
 	{ path: Route.Main, component: Main },

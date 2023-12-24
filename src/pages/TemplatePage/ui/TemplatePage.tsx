@@ -1,8 +1,12 @@
+
+import { useEffect } from 'react';
+import { useParams } from 'react-router-dom';
+import { useSelector } from 'react-redux';
 import { useForm, UseFormProps, Resolver } from 'react-hook-form';
 
 import { ContentHeader, Content, Container } from 'shared/ui/Content';
-import { Template, FormData } from 'entities/Template';
-import { validationSchema, useYupValidationResolver } from 'entities/Template/ui/FieldsGroup/validationSchema';
+import { useAppDispatch } from 'shared/lib/hooks/useAppDispatch';
+import { Template, FormData, validationSchema, useYupValidationResolver, createTemplate, fetchTemplate, getTemplate } from 'entities/Template';
 
 export const FORM_CONFIG: {
 	mode: UseFormProps['mode'];
@@ -14,21 +18,31 @@ export const FORM_CONFIG: {
 	shouldUnregister: true,
 };
 
-interface TemplatePageProps {
-	className: string;
-}
+export const TemplatePage = () => {
+	const { templateId } = useParams();
 
-export const TemplatePage = ({ className }: TemplatePageProps) => {
+	const dispatch = useAppDispatch();
+
+	const defaultValues = useSelector(getTemplate);
+
+	//console.log(defaultValues);
+
 	const methods = useForm<FormData>({
 		...FORM_CONFIG,
 		resolver: useYupValidationResolver(validationSchema) as unknown as Resolver<FormData, object>, //TODO fix this type
+		defaultValues,
 	});
 
 	const { reset, handleSubmit } = methods;
 
 	const onSubmit = async (data: FormData) => {
-		console.log(data);
+		//console.log(data);
+		dispatch(createTemplate(data));
 	};
+
+	useEffect(() => {
+		templateId && dispatch(fetchTemplate(templateId));
+	}, [dispatch, templateId]);
 
 	return (
 		<Container>

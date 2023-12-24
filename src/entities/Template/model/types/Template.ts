@@ -137,5 +137,5 @@ export interface Template {
 	title: string;
 	createdAt: Dayjs;
 	order: string[];
-	blocks: Record<string, Block>;
+	fields: Record<string, Block>;
 }

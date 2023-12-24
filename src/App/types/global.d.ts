@@ -19,3 +19,7 @@ declare module '*.svg' {
 	const SVG: React.FC<React.SVGProps<SVGSVGElement>>;
 	export default SVG;
 }
+
+type OptionalRecord<K extends keyof never, T> = {
+	[P in K]?: T;
+};

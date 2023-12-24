@@ -1,4 +1,12 @@
 export type { Template as TemplateType } from './model/types/Template';
 export type { TemplateSchema } from './model/types/TemplateSchema';
 export { FormData } from './model/types/FormData';
+
+export { createTemplate } from './model/services/createTemplate';
+export { fetchTemplate } from './model/services/fetchTemplate';
+export { fetchTemplates } from './model/services/fetchTemplates';
+export { deleteTemplate } from './model/services/deleteTemplate';
+export { getTemplate } from './model/selectors';
+
 export { Template } from './ui/Template';
+export { validationSchema, useYupValidationResolver } from './ui/FieldsGroup/validationSchema';

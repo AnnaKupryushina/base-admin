@@ -2,6 +2,7 @@ import { PayloadAction, createSlice } from '@reduxjs/toolkit';
 
 import { TemplateSchema } from '../types/TemplateSchema';
 import { Template } from '../types/Template';
+import { fetchTemplate } from '../services/fetchTemplate';
 
 const initialState: TemplateSchema = {
 	isLoading: false,
@@ -16,6 +17,24 @@ export const templateSlice = createSlice({
 		setTemplate: (state, action: PayloadAction<Template>) => {
 			state.data = action.payload;
 		},
+	},
+	extraReducers: (builder) => {
+		builder
+			.addCase(fetchTemplate.pending, (state) => {
+				state.error = undefined;
+				state.isLoading = true;
+			})
+			.addCase(fetchTemplate.fulfilled, (
+				state,
+				action: PayloadAction<Template>,
+			) => {
+				state.isLoading = false;
+				state.data = action.payload;
+			})
+			.addCase(fetchTemplate.rejected, (state, action) => {
+				state.isLoading = false;
+				state.error = action.payload;
+			});
 	},
 });
 

@@ -1,10 +1,11 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 
 import { Button, ButtonVariant } from 'shared/ui/Button/Button';
 import { Modal } from 'shared/ui/Modal/Modal';
 import { Select } from 'shared/ui/Select/ControllesSelect';
 import { SelectItem } from 'shared/ui/Select/type';
 import { BusinessProcess } from 'pages/BusinessProcessPage/BusinessProcessPage/BusinessProcessPage'; //import from pages
+import { SelectTemplate } from 'entities/Template/ui/SelectTemplate/SelectTemplate';
 
 import cls from './BusinessProcessModal.module.scss';
 
@@ -23,29 +24,11 @@ export const BusinessProcessModal = ({
 }: BusinessProcessModalProps) => {
 	const [selectedValue, setSelectedValue] = useState<BusinessProcess | null>(null);
 	const [selectedTemplate, setSelectedTemplate] = useState<number | null>(null);
-	const [templateOptions, setTemplateOptions] = useState<SelectItem<number>[]>([]);
 
 	const handleAddDocument = () => {
 		console.log('new template appears');
 		onClose();
 	};
-
-	useEffect(() => {
-		//there will be req to back
-		const fetchTemplates = async () => {
-			await new Promise((resolve) => setTimeout(resolve, 1000));
-			const templatesFromBackend = [
-				{ value: 1, label: 'Template 1' },
-				{ value: 2, label: 'Template 2' },
-				{ value: 3, label: 'Template 3' },
-			];
-			setTemplateOptions(templatesFromBackend);
-		};
-
-		if (selectedValue) {
-			fetchTemplates();
-		}
-	}, [selectedValue]);
 
 	return (
 		<Modal isOpen={isOpen}>
@@ -57,15 +40,10 @@ export const BusinessProcessModal = ({
 				value={selectedValue}
 			/>
 			{selectedValue && (
-				<Select<number>
+				<SelectTemplate
 					className={cls.select}
-					label='Select a template'
-					options={[
-						{ value: null, label: '' },
-						...templateOptions,
-					]}
-					onChange={setSelectedTemplate}
 					value={selectedTemplate}
+					setValue={setSelectedTemplate}
 				/>
 			)}
 			<div className={cls.buttonsContainer}>
