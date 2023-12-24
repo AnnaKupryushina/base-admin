@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import cn from 'classnames';
 
 import { Button, ButtonSize } from 'shared/ui/Button/Button';
@@ -13,7 +14,6 @@ import BusinessProcess from 'shared/assets/icons/businessProcesses.svg';
 import { Logo } from 'shared/ui/Logo/Logo';
 
 import cls from './SideBare.module.scss';
-import { useLocation } from 'react-router-dom';
 
 const items = [
 	{ icon: Home, title: 'Рабочий стол', route: `/${Route.Main}` },
