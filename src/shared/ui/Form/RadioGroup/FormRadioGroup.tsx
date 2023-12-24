@@ -1,5 +1,5 @@
 import { forwardRef, RefObject } from 'react';
-import { useFormContext } from 'react-hook-form';
+import { Controller, useFormContext } from 'react-hook-form';
 import cn from 'classnames';
 
 import { getSubstrBeforeLastDot } from 'shared/lib/helpers/string/getSubstrBeforeDot';
@@ -20,21 +20,44 @@ export interface FormRadioGroupProps<T extends OptionValue> extends RadioGroupPr
 const FormRadioGroupBase = <T extends OptionValue>({
 	name,
 	label,
-	isRegister,
+	isRegister = true,
+	className,
+	options,
 	...rest
-}: FormRadioGroupProps<T>, ref: RefObject<HTMLInputElement>): JSX.Element => {
-	const { register, getValues } = useFormContext();
+}: FormRadioGroupProps<T>): JSX.Element => {
+	const { control, register, getValues, formState: { errors }, trigger } = useFormContext();
 
 	return (
-		<RadioGroup
-			{...rest}
-			{...isRegister ? register(name, getValidation(getValues, name)) : {}} //TODO fix as other
-			ref={ref}
-			label={label ?? getLabel(getValues, name)}
-			options={getValues(`${getSubstrBeforeLastDot(name)}.${BlockPath.Options}`)}
-			//error={error?.message}
-			className={cn({ [cls.indents]: !rest.hidden })}
-		/>
+		isRegister
+			? <Controller
+				name={name}
+				control={control}
+				render={({ field, fieldState: { error } }) => {
+					return (
+						<RadioGroup
+							{...rest}
+							{...register(name)}
+							{...field}
+							onChange={(value: string) => {
+								field.onChange(value);
+								trigger();
+							}}
+							label={label ?? getLabel(getValues, name)}
+							error={error?.message}
+							className={cn(className, { [cls.indents]: !rest.hidden })}
+							options={options ?? getValues(`${getSubstrBeforeLastDot(name)}.${BlockPath.Options}`)}
+						/>
+					);
+				}}
+			/>
+			: 	<RadioGroup
+				{...rest}
+				onChange={undefined}
+				label={label ?? getLabel(getValues, name)}
+				error={errors?.[name]?.message as string}
+				className={cn(className, { [cls.indents]: !rest.hidden })}
+				options={options ?? getValues(`${getSubstrBeforeLastDot(name)}.${BlockPath.Options}`)}
+			/>
 	);
 };
 

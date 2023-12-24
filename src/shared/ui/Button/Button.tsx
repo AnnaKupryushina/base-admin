@@ -4,7 +4,7 @@ import cn from 'classnames';
 import cls from './Button.module.scss';
 
 export enum ButtonVariant {
-    Clear = 'clear',
+	Clear = 'clear',
 	ClearInverted = 'clearInverted',
 	Outlined = 'outlined',
 	Contained = 'contained',
@@ -24,12 +24,11 @@ export enum ButtonShape {
 }
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
-    className?: string;
-    variant?: ButtonVariant;
+	className?: string;
+	variant?: ButtonVariant;
 	size?: ButtonSize;
 	disabled?: boolean;
 	shape?: ButtonShape;
-
 }
 
 export const Button = ({

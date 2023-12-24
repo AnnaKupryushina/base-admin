@@ -1,4 +1,4 @@
-import { memo } from 'react';
+import { MouseEventHandler, memo } from 'react';
 import cn from 'classnames';
 
 import { ButtonProps, ButtonSize, Button, ButtonShape, ButtonVariant } from 'shared/ui/Button/Button';
@@ -7,8 +7,8 @@ import Trash from 'shared/assets/icons/delete.svg';
 import cls from './IconButton.module.scss';
 
 export interface DeleteButtonIconProps extends ButtonProps {
-	onClick: () => void;
-	className: string;
+	onClick: MouseEventHandler<HTMLButtonElement>;
+	className?: string;
 }
 
 export const DeleteButtonIcon = memo(({
