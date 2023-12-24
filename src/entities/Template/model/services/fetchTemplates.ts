@@ -13,10 +13,10 @@ ThunkConfig<string>
 		const { extra, rejectWithValue } = thunkApi;
 
 		try {
-			const response = await extra.api.get<Template[]>('/templates');
+			const response = await extra.api.get<Template[]>('/template');
 
 			if (!response.data) {
-			//throw new Error();
+				//throw new Error();
 
 				return [];
 			}

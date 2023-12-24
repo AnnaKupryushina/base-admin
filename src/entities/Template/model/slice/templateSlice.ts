@@ -1,8 +1,13 @@
-import { PayloadAction, createSlice } from '@reduxjs/toolkit';
+import { PayloadAction, createEntityAdapter, createSlice } from '@reduxjs/toolkit';
 
 import { TemplateSchema } from '../types/TemplateSchema';
 import { Template } from '../types/Template';
 import { fetchTemplate } from '../services/fetchTemplate';
+
+const templateAdapter = createEntityAdapter<TemplateSchema>({
+	//selectId: (comment) => comment.id,
+});
+
 
 const initialState: TemplateSchema = {
 	isLoading: false,

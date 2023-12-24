@@ -1,4 +1,3 @@
-import { forwardRef, RefObject } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
 import cn from 'classnames';
 
@@ -7,7 +6,7 @@ import { OptionValue } from 'shared/ui/Select/type';
 
 import { RadioGroup, RadioGroupProps } from '../../Radio/RadioGroup/RadioGroup';
 import { BlockPath } from '../types';
-import { getLabel, getValidation } from '../utils';
+import { getLabel } from '../utils';
 
 import cls from '../Form.module.scss';
 
@@ -17,7 +16,7 @@ export interface FormRadioGroupProps<T extends OptionValue> extends RadioGroupPr
 	isRegister?: boolean;
 }
 
-const FormRadioGroupBase = <T extends OptionValue>({
+export const FormRadioGroup = <T extends OptionValue>({
 	name,
 	label,
 	isRegister = true,
@@ -60,5 +59,3 @@ const FormRadioGroupBase = <T extends OptionValue>({
 			/>
 	);
 };
-
-export const FormRadioGroup = forwardRef(FormRadioGroupBase);
