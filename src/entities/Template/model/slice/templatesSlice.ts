@@ -6,24 +6,31 @@ import { fetchTemplates } from '../services/fetchTemplates';
 import { Template } from '../types/Template';
 import { TemplatesSchema } from '../types/TemplateSchema';
 
+const initial: TemplatesSchema = {
+	isLoading: false,
+	error: undefined,
+	ids: [],
+	entities: {},
+};
+
 const templatesAdapter = createEntityAdapter<Template>({
 	selectId: template => template.id,
 });
 
+const initialState = templatesAdapter.getInitialState<TemplatesSchema>(initial);
+
 export const getTemplates = templatesAdapter.getSelectors<StateSchema>(
-	(state: StateSchema) => state.templatesPage.templates || templatesAdapter.getInitialState()
+	(state: StateSchema) => state.templatesPage?.templates || templatesAdapter.getInitialState()
 );
 
-export const getTemplatesSelect = createSelector(getTemplates.selectAll, (state) => state.map((template: Template) => ({ value: +template.id, label: template.title })));
+export const getTemplatesSelect = createSelector(
+	getTemplates.selectAll,
+	(state) => state.map((template: Template) => ({ value: template.id, label: template.title })),
+);
 
 const templatesSlice = createSlice({
-	name: 'templatesSlice',
-	initialState: templatesAdapter.getInitialState<TemplatesSchema>({
-		isLoading: false,
-		error: undefined,
-		ids: [],
-		entities: {},
-	}),
+	name: 'templates',
+	initialState,
 	reducers: {},
 	extraReducers: (builder) => {
 		builder
@@ -41,7 +48,7 @@ const templatesSlice = createSlice({
 			.addCase(fetchTemplates.rejected, (state, action) => {
 				state.isLoading = false;
 				state.error = action.payload;
-				//templatesAdapter.setAll(state, []);
+				templatesAdapter.setAll(state, []);
 			});
 	},
 });

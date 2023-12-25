@@ -3,3 +3,8 @@ export enum Status {
 	Preview = 'preview',
 	User = 'user',
 }
+
+export enum TemplateView {
+	Implementation = 'implementation',
+	Template = 'template',
+}
