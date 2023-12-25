@@ -29,7 +29,7 @@ export const UncontrolledCheckBox = forwardRef(({
 				{ ...otherProps }
 			/>
 			<label htmlFor={name} className={cls.label}>{label}</label>
-			<Error error={error} />
+			{!hidden && <Error error={error} />}
 		</div>
 	);
 });

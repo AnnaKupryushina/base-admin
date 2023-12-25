@@ -40,7 +40,7 @@ export const MultiInput = forwardRef(({
 				value={value ?? ''}
 				onChange={onChangeHandler}
 			/>
-			<Error error={error} />
+			{!otherProps.hidden && <Error error={error} />}
 		</>
 	);
 });

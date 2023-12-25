@@ -1,4 +1,4 @@
-import { useFormContext, useController } from 'react-hook-form';
+import { Controller, useFormContext } from 'react-hook-form';
 import cn from 'classnames';
 
 import { getSubstrBeforeLastDot } from 'shared/lib/helpers/string/getSubstrBeforeDot';
@@ -14,25 +14,49 @@ export interface FormSelectProps<T extends OptionValue> extends Omit<SelectProps
 	name: string;
 	label?: string;
 	options?: SelectItem<T>[];
+	isRegister?: boolean;
 }
 
 export const FormSelect = <T extends OptionValue>({
 	name,
 	label,
 	options,
+	isRegister = true,
+	className,
 	...rest
 }: FormSelectProps<T>): JSX.Element => {
-	const { control, getValues } = useFormContext();
-	const { field } = useController({ name, control });
+	const { control, register, getValues, formState: { errors }, trigger } = useFormContext();
 
 	return (
-		<Select
-			{...rest}
-			{...field}
-			label={label ?? getLabel(getValues, name)}
-			options={options ?? getValues(`${getSubstrBeforeLastDot(name)}.${BlockPath.Options}`)}
-			//error={error?.message}
-			className={cn({ [cls.indents]: !rest.hidden })}
-		/>
+		(isRegister
+			? <Controller
+				name={name}
+				control={control}
+				render={({ field, fieldState: { error } }) => {
+					return (
+						<Select
+							{...rest}
+							{...register(name)}
+							{...field}
+							onChange={(value: string) => {
+								field.onChange(value);
+								trigger();
+							}}
+							label={label ?? getLabel(getValues, name)}
+							options={options ?? getValues(`${getSubstrBeforeLastDot(name)}.${BlockPath.Options}`)}
+							error={error?.message}
+							className={cn(className, { [cls.indents]: !rest.hidden })}
+						/>
+					);
+				}}
+			/>
+			: <Select
+				{...rest}
+				label={label ?? getLabel(getValues, name)}
+				options={options ?? getValues(`${getSubstrBeforeLastDot(name)}.${BlockPath.Options}`)}
+				//error={error?.message}
+				className={cn({ [cls.indents]: !rest.hidden })}
+			/>
+		)
 	);
 };

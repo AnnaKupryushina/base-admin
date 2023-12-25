@@ -44,14 +44,13 @@ export const FormInput = ({
 					);
 				}}
 			/>
-			: 	<UncontrolledInput
+			: <UncontrolledInput
 				{...rest}
 				onChange={undefined}
 				label={label ?? getLabel(getValues, name)}
 				error={errors?.[name]?.message as string}
 				className={cn(className, { [cls.indents]: !rest.hidden })}
 			/>
-
 		)
 	);
 };

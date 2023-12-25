@@ -6,9 +6,9 @@ import 'react-quill/dist/quill.snow.css';
 import cls from './TextEditor.module.scss';
 
 export interface TextEditorProps extends Omit<ReactQuillProps, 'value' | 'onChange'> {
-    className?: string;
-    value?: string;
-    onChange?: (value: string) => void;
+	className?: string;
+	value?: string;
+	onChange?: (value: string) => void;
 	label?: string;
 	error?: string;
 	hidden?: boolean;
@@ -42,7 +42,7 @@ export const TextEditor = forwardRef(({
 				value={value ?? ''}
 				onChange={onChangeHandler}
 			/>
-			{error && <div>{error}</div>}
+			{!hidden && error && <div>{error}</div>}
 		</>
 	);
 });

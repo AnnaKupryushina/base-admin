@@ -53,7 +53,7 @@ const ClickableRadioGroup = <T extends OptionValue>({
 
 				})}
 			</>
-			<Error error={error} />
+			{!hidden && <Error error={error} />}
 		</div>
 	);
 };
