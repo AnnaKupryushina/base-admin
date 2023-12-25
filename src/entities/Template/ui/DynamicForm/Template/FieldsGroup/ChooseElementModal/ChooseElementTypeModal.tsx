@@ -7,8 +7,8 @@ import { Button, ButtonVariant } from 'shared/ui/Button/Button';
 import { insertElement } from 'shared/lib/helpers/array/insertElement';
 import { BlockPath } from 'shared/ui/Form';
 
-import { blockTypesOptions } from '../constants';
-import { BlockType } from '../../../../model/types/Template';
+import { blockTypesOptions } from '../../../Components/constants';
+import { BlockType } from '../../../../../model/types/Template';
 
 import cls from './ChooseElementTypeModal.module.scss';
 

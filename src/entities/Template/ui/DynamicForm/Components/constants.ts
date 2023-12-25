@@ -1,4 +1,4 @@
-import { BlockDescription, BlockName, BlockType } from 'entities/Template/model/types/Template';
+import { BlockDescription, BlockName, BlockType } from '../../../model/types/Template';
 
 export const blockTypes = [
 	{ value: BlockType.Input, label: BlockName.Input, description: BlockDescription.Input },
@@ -14,7 +14,7 @@ export const blockTypes = [
 ];
 
 export const blockTypesOptions: {
-	value: BlockType | null;
+	value: BlockType;
 	label: BlockName | string;
 	description?: BlockDescription;
 }[] = [{ value: null, label: '' }, ...blockTypes];

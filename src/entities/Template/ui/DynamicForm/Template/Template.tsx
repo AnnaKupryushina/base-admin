@@ -3,7 +3,7 @@ import { FormProvider, UseFormReturn } from 'react-hook-form';
 import { BlockPath, FormInput } from 'shared/ui/Form';
 
 import { FieldsGroup } from './FieldsGroup';
-import { FormData } from '../../model/types/FormData';
+import { FormData } from '../../../model/types/FormData';
 
 import cls from './Template.module.scss';
 

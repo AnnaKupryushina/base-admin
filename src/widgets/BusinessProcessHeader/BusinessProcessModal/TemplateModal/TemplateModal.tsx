@@ -9,7 +9,7 @@ import { useAppDispatch } from 'shared/lib/hooks/useAppDispatch';
 
 import cls from '../BusinessProcessModal.module.scss';
 import { Status, TemplateView } from 'entities/Template/model/types/Status';
-import { Implementation } from 'entities/Template/ui/Implementation/Implementation';
+import { Implementation } from 'entities/Template/ui/DynamicForm/Implementation/Implementation';
 
 export const FORM_CONFIG: {
 	mode: UseFormProps['mode'];

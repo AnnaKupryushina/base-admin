@@ -8,5 +8,5 @@ export { fetchTemplates } from './model/services/fetchTemplates';
 export { deleteTemplate } from './model/services/deleteTemplate';
 export { getTemplate } from './model/selectors';
 
-export { Template } from './ui/TemplateDymanicForm/Template';
-export { validationSchema, useYupValidationResolver } from './ui/TemplateDymanicForm/FieldsGroup/validationSchema';
+export { Template } from './ui/DynamicForm/Template/Template';
+export { validationSchema, useYupValidationResolver } from './ui/DynamicForm/Template/FieldsGroup/validationSchema';

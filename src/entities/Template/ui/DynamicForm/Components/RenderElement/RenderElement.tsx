@@ -17,7 +17,7 @@ import { RadioGroup } from './Blocks/RadioGroup/RadioGroup';
 import { BlockType } from '../../../../model/types/Template';
 import { Status, TemplateView } from '../../../../model/types/Status';
 
-import cls from '../FieldsGroup.module.scss';
+import cls from '../../Template/FieldsGroup/FieldsGroup.module.scss'; //fix
 
 const RenderBlock = ({ path }: { path: string }) => {
 	const { watch } = useFormContext();

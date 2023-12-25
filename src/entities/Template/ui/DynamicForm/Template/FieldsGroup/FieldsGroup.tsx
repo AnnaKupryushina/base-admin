@@ -9,8 +9,8 @@ import { BlockPath } from 'shared/ui/Form';
 import { Error } from 'shared/ui/Error/Error';
 
 import { ChooseElementTypeModal } from './ChooseElementModal/ChooseElementTypeModal';
-import { RenderElement } from './RenderElement/RenderElement';
-import { Status, TemplateView } from '../../../model/types/Status';
+import { RenderElement } from '../../Components/RenderElement/RenderElement';
+import { Status, TemplateView } from '../../../../model/types/Status';
 
 import cls from './FieldsGroup.module.scss';
 
