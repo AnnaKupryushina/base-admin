@@ -5,9 +5,9 @@ import { BlockPath, FormMultiSelect } from 'shared/ui/Form';
 
 import { ChangeBlockTypeSelect } from '../../ChangeBlockTypeSelect/ChangeBlockTypeSelect';
 import { EditingContext } from '../../../context';
-import { BlockName, BlockType } from '../../../../../model/types/Template';
-import { Labels } from '../../../../../model/types/Labels';
-import { Status } from '../../../../../model/types/Status';
+import { BlockName, BlockType } from '../../../../../../model/types/Template';
+import { Labels } from '../../../../../../model/types/Labels';
+import { Status } from '../../../../../../model/types/Status';
 import { Validation } from '../../Validation/Validation';
 
 interface LabelProps {

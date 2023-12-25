@@ -1,27 +1,27 @@
 import { useContext } from 'react';
 
-import { FormCheckBox, FormInput, BlockPath } from 'shared/ui/Form';
+import { FormRadioGroup, BlockPath, FormMultiSelect, FormInput } from 'shared/ui/Form';
 
 import { ChangeBlockTypeSelect } from '../../ChangeBlockTypeSelect/ChangeBlockTypeSelect';
 import { EditingContext } from '../../../context';
-import { BlockType } from '../../../../../model/types/Template';
-import { Labels } from '../../../../../model/types/Labels';
-import { Status } from '../../../../../model/types/Status';
+import { BlockType } from '../../../../../../model/types/Template';
+import { Labels } from '../../../../../../model/types/Labels';
+import { Status } from '../../../../../../model/types/Status';
 import { Validation } from '../../Validation/Validation';
 
-interface CheckBoxProps {
+interface RadioGroupProps {
 	name: string;
 }
 
-export const CheckBox = ({
+export const RadioGroup = ({
 	name,
 	...restProps
-}: CheckBoxProps) => {
+}: RadioGroupProps) => {
 	const { status } = useContext(EditingContext);
 
 	return (
 		<>
-			<FormCheckBox
+			<FormRadioGroup
 				{ ...restProps }
 				name={`${name}.${BlockPath.Value}`}
 				hidden={status === Status.Editing}
@@ -30,12 +30,19 @@ export const CheckBox = ({
 			/>
 			<ChangeBlockTypeSelect
 				name={name}
-				defaultValue={BlockType.CheckBox}
+				defaultValue={BlockType.RadioButton}
 				hidden={status !== Status.Editing}
 			/>
 			<FormInput
 				label={Labels.Label}
 				name={`${name}.${BlockPath.Label}`}
+				hidden={status !== Status.Editing}
+			/>
+			<FormMultiSelect
+				label={Labels.Options}
+				name={`${name}.${BlockPath.Options}`}
+				initialOptions={[]}
+				isMulti={true}
 				hidden={status !== Status.Editing}
 			/>
 			<Validation

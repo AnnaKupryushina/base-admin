@@ -4,8 +4,8 @@ import { FormCheckBox } from 'shared/ui/Form';
 import { ValidationPath } from 'shared/ui/Form/types';
 
 import { EditingContext } from '../../context';
-import { Status } from '../../../../model/types/Status';
-import { Labels } from '../../../../model/types/Labels';
+import { Status } from '../../../../../model/types/Status';
+import { Labels } from '../../../../../model/types/Labels';
 
 export interface Validation {
 	required?: boolean;

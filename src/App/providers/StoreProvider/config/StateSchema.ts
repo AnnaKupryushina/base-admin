@@ -2,7 +2,7 @@ import { AnyAction, CombinedState, EnhancedStore, Reducer, ReducersMapObject } f
 import { AxiosInstance } from 'axios';
 
 import { TemplateSchema } from 'entities/Template';
-import { Template } from 'entities/Template/model/types/Template';
+import { TemplatesSchema } from 'entities/Template/model/types/TemplateSchema';
 import { UserSchema } from 'entities/User';
 import { LoginScheme } from 'features/AuthByUsername';
 
@@ -11,7 +11,7 @@ export interface StateSchema {
 	loginForm?: LoginScheme;
 	template?: TemplateSchema;
 	templatesPage: {
-		templates: Template[];
+		templates: TemplatesSchema;
 	}
 }
 

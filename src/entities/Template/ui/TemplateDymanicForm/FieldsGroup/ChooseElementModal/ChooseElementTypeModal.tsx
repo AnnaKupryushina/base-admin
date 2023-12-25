@@ -8,7 +8,7 @@ import { insertElement } from 'shared/lib/helpers/array/insertElement';
 import { BlockPath } from 'shared/ui/Form';
 
 import { blockTypesOptions } from '../constants';
-import { BlockType } from '../../../model/types/Template';
+import { BlockType } from '../../../../model/types/Template';
 
 import cls from './ChooseElementTypeModal.module.scss';
 

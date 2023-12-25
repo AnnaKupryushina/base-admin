@@ -5,9 +5,9 @@ import { FormInput, BlockPath } from 'shared/ui/Form';
 
 import { ChangeBlockTypeSelect } from '../../ChangeBlockTypeSelect/ChangeBlockTypeSelect';
 import { EditingContext } from '../../../context';
-import { BlockType } from '../../../../../model/types/Template';
-import { Labels } from '../../../../../model/types/Labels';
-import { Status } from '../../../../../model/types/Status';
+import { BlockType } from '../../../../../../model/types/Template';
+import { Labels } from '../../../../../../model/types/Labels';
+import { Status } from '../../../../../../model/types/Status';
 import { Validation } from '../../Validation/Validation';
 
 type InputType = BlockType.Input | BlockType.Date | BlockType.DateTime | BlockType.Number | BlockType.File;

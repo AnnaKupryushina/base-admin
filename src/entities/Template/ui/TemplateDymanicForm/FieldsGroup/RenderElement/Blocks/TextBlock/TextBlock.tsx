@@ -1,48 +1,41 @@
 import { useContext } from 'react';
 
-import { FormRadioGroup, BlockPath, FormMultiSelect, FormInput } from 'shared/ui/Form';
+import { FormInput, FormTextEditor, BlockPath } from 'shared/ui/Form';
 
 import { ChangeBlockTypeSelect } from '../../ChangeBlockTypeSelect/ChangeBlockTypeSelect';
+import { BlockType } from '../../../../../../model/types/Template';
+import { Labels } from '../../../../../../model/types/Labels';
+import { Status } from '../../../../../../model/types/Status';
 import { EditingContext } from '../../../context';
-import { BlockType } from '../../../../../model/types/Template';
-import { Labels } from '../../../../../model/types/Labels';
-import { Status } from '../../../../../model/types/Status';
 import { Validation } from '../../Validation/Validation';
 
-interface RadioGroupProps {
+interface TextBlockProps {
 	name: string;
 }
 
-export const RadioGroup = ({
+export const TextBlock = ({
 	name,
 	...restProps
-}: RadioGroupProps) => {
+}: TextBlockProps) => {
 	const { status } = useContext(EditingContext);
 
 	return (
 		<>
-			<FormRadioGroup
+			<FormTextEditor
 				{ ...restProps }
 				name={`${name}.${BlockPath.Value}`}
 				hidden={status === Status.Editing}
-				disabled={status === Status.Preview}
+				readOnly={status === Status.Preview}
 				isRegister={status === Status.User}
 			/>
 			<ChangeBlockTypeSelect
 				name={name}
-				defaultValue={BlockType.RadioButton}
+				defaultValue={BlockType.TextEditor}
 				hidden={status !== Status.Editing}
 			/>
 			<FormInput
 				label={Labels.Label}
 				name={`${name}.${BlockPath.Label}`}
-				hidden={status !== Status.Editing}
-			/>
-			<FormMultiSelect
-				label={Labels.Options}
-				name={`${name}.${BlockPath.Options}`}
-				initialOptions={[]}
-				isMulti={true}
 				hidden={status !== Status.Editing}
 			/>
 			<Validation

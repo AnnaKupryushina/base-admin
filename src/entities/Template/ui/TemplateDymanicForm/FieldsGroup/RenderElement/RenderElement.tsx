@@ -14,8 +14,8 @@ import { TextBlock } from './Blocks/TextBlock/TextBlock';
 import { Label } from './Blocks/Label/Label';
 import { CheckBox } from './Blocks/CheckBox/CheckBox';
 import { RadioGroup } from './Blocks/RadioGroup/RadioGroup';
-import { BlockType } from '../../../model/types/Template';
-import { Status } from '../../../model/types/Status';
+import { BlockType } from '../../../../model/types/Template';
+import { Status } from '../../../../model/types/Status';
 
 import cls from '../FieldsGroup.module.scss';
 

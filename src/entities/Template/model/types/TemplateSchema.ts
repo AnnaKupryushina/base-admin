@@ -1,3 +1,5 @@
+import { EntityState } from '@reduxjs/toolkit';
+
 import { Template } from './Template';
 
 export interface TemplateSchema {
@@ -6,8 +8,7 @@ export interface TemplateSchema {
 	data: Template;
 }
 
-export interface TemplatesSchema {
+export interface TemplatesSchema  extends EntityState<Template> {
 	isLoading: boolean;
 	error?: string;
-	data: Template[];
 }

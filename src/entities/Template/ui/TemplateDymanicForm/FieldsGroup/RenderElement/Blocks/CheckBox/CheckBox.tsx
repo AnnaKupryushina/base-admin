@@ -1,36 +1,36 @@
 import { useContext } from 'react';
 
-import { FormInput, FormTextEditor, BlockPath } from 'shared/ui/Form';
+import { FormCheckBox, FormInput, BlockPath } from 'shared/ui/Form';
 
 import { ChangeBlockTypeSelect } from '../../ChangeBlockTypeSelect/ChangeBlockTypeSelect';
-import { BlockType } from '../../../../../model/types/Template';
-import { Labels } from '../../../../../model/types/Labels';
-import { Status } from '../../../../../model/types/Status';
 import { EditingContext } from '../../../context';
+import { BlockType } from '../../../../../../model/types/Template';
+import { Labels } from '../../../../../../model/types/Labels';
+import { Status } from '../../../../../../model/types/Status';
 import { Validation } from '../../Validation/Validation';
 
-interface TextBlockProps {
+interface CheckBoxProps {
 	name: string;
 }
 
-export const TextBlock = ({
+export const CheckBox = ({
 	name,
 	...restProps
-}: TextBlockProps) => {
+}: CheckBoxProps) => {
 	const { status } = useContext(EditingContext);
 
 	return (
 		<>
-			<FormTextEditor
+			<FormCheckBox
 				{ ...restProps }
 				name={`${name}.${BlockPath.Value}`}
 				hidden={status === Status.Editing}
-				readOnly={status === Status.Preview}
+				disabled={status === Status.Preview}
 				isRegister={status === Status.User}
 			/>
 			<ChangeBlockTypeSelect
 				name={name}
-				defaultValue={BlockType.TextEditor}
+				defaultValue={BlockType.CheckBox}
 				hidden={status !== Status.Editing}
 			/>
 			<FormInput

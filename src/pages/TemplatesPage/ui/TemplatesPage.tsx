@@ -7,7 +7,7 @@ import { ContentHeader, Content, Container } from 'shared/ui/Content';
 import { Route } from 'shared/configs/routes';
 import { DeleteButtonIcon } from 'shared/ui/Button/IconButton/DeleteIconButton';
 import { fetchTemplates, deleteTemplate } from 'entities/Template';
-import { getTemplates } from 'entities/Template/model/selectors';
+import { getTemplates } from 'entities/Template/model/slice/templatesSlice';
 
 import cls from './Templates.module.scss';
 
@@ -29,7 +29,7 @@ interface TemplatesPageProps {
 export const TemplatesPage = ({ className }: TemplatesPageProps) => {
 	const dispatch = useAppDispatch();
 
-	//const templates = useSelector(getTemplates);
+	//const templates = useSelector(getTemplates.selectAll);
 
 	useEffect(() => {
 		dispatch(fetchTemplates());

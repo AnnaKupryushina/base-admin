@@ -3,7 +3,7 @@ import { useFormContext } from 'react-hook-form';
 
 import { BlockPath, ControlledFormSelect } from 'shared/ui/Form';
 
-import { BlockType } from '../../../../model/types/Template';
+import { BlockType } from '../../../../../model/types/Template';
 import { blockTypesOptions } from '../../constants';
 
 interface ChangeBlockTypeSelectProps {

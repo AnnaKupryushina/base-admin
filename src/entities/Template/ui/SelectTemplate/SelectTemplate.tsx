@@ -4,8 +4,9 @@ import { useSelector } from 'react-redux';
 import { useAppDispatch } from 'shared/lib/hooks/useAppDispatch';
 import { Select } from 'shared/ui/Select/ControllesSelect';
 
-import { getTemplatesSelect } from '../../model/selectors';
+//import { getTemplatesSelect } from '../../model/selectors';
 import { fetchTemplates } from '../../model/services/fetchTemplates';
+import { getTemplatesSelect } from 'entities/Template/model/slice/templatesSlice';
 
 interface SelectTemplateProps {
 	className: string;
