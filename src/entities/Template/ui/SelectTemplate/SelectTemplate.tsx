@@ -4,14 +4,13 @@ import { useSelector } from 'react-redux';
 import { useAppDispatch } from 'shared/lib/hooks/useAppDispatch';
 import { Select } from 'shared/ui/Select/ControllesSelect';
 
-//import { getTemplatesSelect } from '../../model/selectors';
+import { getTemplatesSelect } from '../../model/slice/templatesSlice';
 import { fetchTemplates } from '../../model/services/fetchTemplates';
-import { getTemplatesSelect } from 'entities/Template/model/slice/templatesSlice';
 
 interface SelectTemplateProps {
 	className: string;
-	value: number;
-	setValue: React.Dispatch<React.SetStateAction<number>>;
+	value: string;
+	setValue: React.Dispatch<React.SetStateAction<string>>;
 }
 
 export const SelectTemplate = ({ className, value, setValue }: SelectTemplateProps) => {
@@ -24,9 +23,9 @@ export const SelectTemplate = ({ className, value, setValue }: SelectTemplatePro
 	}, [dispatch]);
 
 	return (
-		<Select<number>
+		<Select<string>
 			className={className}
-			label='Select a template'
+			label='Выберите шаблон'
 			options={[
 				{ value: null, label: '' },
 				...templates,

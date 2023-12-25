@@ -8,6 +8,8 @@ import { BusinessProcess } from 'pages/BusinessProcessPage/BusinessProcessPage/B
 import { SelectTemplate } from 'entities/Template/ui/SelectTemplate/SelectTemplate';
 
 import cls from './BusinessProcessModal.module.scss';
+import { useToggle } from 'shared/lib/hooks/useToggle';
+import { TemplateModal } from './TemplateModal/TemplateModal';
 
 interface BusinessProcessModalProps {
 	isOpen: boolean;
@@ -23,41 +25,49 @@ export const BusinessProcessModal = ({
 	onAddDocument,
 }: BusinessProcessModalProps) => {
 	const [selectedValue, setSelectedValue] = useState<BusinessProcess | null>(null);
-	const [selectedTemplate, setSelectedTemplate] = useState<number | null>(null);
+	const [templateId, setTemplateId] = useState<string | null>(null);
+	const [isOpenTemplate, setOpenTemplate] = useToggle(false);
 
 	const handleAddDocument = () => {
-		console.log('new template appears');
+		setOpenTemplate();
 		onClose();
 	};
 
 	return (
-		<Modal isOpen={isOpen}>
-			<Select<BusinessProcess>
-				className={cls.select}
-				label='Select a value'
-				options={[{ value: null, label: '' }, ...dropdownOptions]}
-				onChange={setSelectedValue}
-				value={selectedValue}
-			/>
-			{selectedValue && (
-				<SelectTemplate
+		<>
+			<Modal isOpen={isOpen}>
+				<Select<BusinessProcess>
 					className={cls.select}
-					value={selectedTemplate}
-					setValue={setSelectedTemplate}
+					label='Выберите тип'
+					options={[{ value: null, label: '' }, ...dropdownOptions]}
+					onChange={setSelectedValue}
+					value={selectedValue}
 				/>
-			)}
-			<div className={cls.buttonsContainer}>
-				<Button variant={ButtonVariant.Outlined} onClick={onClose}>
+				{selectedValue && (
+					<SelectTemplate
+						className={cls.select}
+						value={templateId}
+						setValue={setTemplateId}
+					/>
+				)}
+				<div className={cls.buttonsContainer}>
+					<Button variant={ButtonVariant.Outlined} onClick={onClose}>
 					Cancel
-				</Button>
-				<Button
-					disabled={!selectedTemplate}
-					variant={ButtonVariant.Contained}
-					onClick={handleAddDocument}
-				>
+					</Button>
+					<Button
+						disabled={!templateId}
+						variant={ButtonVariant.Contained}
+						onClick={handleAddDocument}
+					>
 					Add Document
-				</Button>
-			</div>
-		</Modal>
+					</Button>
+				</div>
+			</Modal>
+			<TemplateModal
+				isOpen={isOpenTemplate}
+				onClose={setOpenTemplate}
+				templateId={templateId}
+			/>
+		</>
 	);
 };

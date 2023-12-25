@@ -10,6 +10,7 @@ import { Error } from 'shared/ui/Error/Error';
 
 import { ChooseElementTypeModal } from './ChooseElementModal/ChooseElementTypeModal';
 import { RenderElement } from './RenderElement/RenderElement';
+import { Status, TemplateView } from '../../../model/types/Status';
 
 import cls from './FieldsGroup.module.scss';
 
@@ -56,6 +57,8 @@ export const FieldsGroup = ({ className }: { className: string }) => {
 						onAddButtonClick={onAddButtonClick}
 						index={index}
 						setOrder={setOrder}
+						initialStatus={Status.Editing}
+						type={TemplateView.Template}
 					/>
 				))}
 				<ChooseElementTypeModal

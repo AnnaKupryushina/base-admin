@@ -4,7 +4,7 @@ import { FormCheckBox } from 'shared/ui/Form';
 import { ValidationPath } from 'shared/ui/Form/types';
 
 import { EditingContext } from '../../context';
-import { Status } from '../../../../../model/types/Status';
+import { Status, TemplateView } from '../../../../../model/types/Status';
 import { Labels } from '../../../../../model/types/Labels';
 
 export interface Validation {
@@ -19,7 +19,7 @@ interface ValidationProps {
 }
 
 export const Validation = ({ name, validation }: ValidationProps) => {
-	const { status } = useContext(EditingContext);
+	const { status, type } = useContext(EditingContext);
 
 	return (
 		validation.required &&
@@ -27,6 +27,7 @@ export const Validation = ({ name, validation }: ValidationProps) => {
 				name={`${name}.${ValidationPath.Required}`}
 				label={Labels.Required}
 				hidden={status !== Status.Editing}
+				isRegister={type === TemplateView.Template}
 			/>
 	);
 };

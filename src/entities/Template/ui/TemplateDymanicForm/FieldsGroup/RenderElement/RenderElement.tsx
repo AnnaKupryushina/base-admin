@@ -15,7 +15,7 @@ import { Label } from './Blocks/Label/Label';
 import { CheckBox } from './Blocks/CheckBox/CheckBox';
 import { RadioGroup } from './Blocks/RadioGroup/RadioGroup';
 import { BlockType } from '../../../../model/types/Template';
-import { Status } from '../../../../model/types/Status';
+import { Status, TemplateView } from '../../../../model/types/Status';
 
 import cls from '../FieldsGroup.module.scss';
 
@@ -42,24 +42,26 @@ const RenderBlock = ({ path }: { path: string }) => {
 
 interface RenderBlockProps {
 	keyOfBlock: string;
-	onAddButtonClick: (index: number) => void;
+	onAddButtonClick?: (index: number) => void;
 	index: number;
 	setOrder: Dispatch<SetStateAction<string[]>>;
+	initialStatus: Status;
+	type: TemplateView;
 }
 
-export const RenderElement = ({ keyOfBlock, onAddButtonClick, index, setOrder }: RenderBlockProps) => {
-	const [status, setStatus] = useState(Status.Editing);
+export const RenderElement = ({ keyOfBlock, onAddButtonClick, index, setOrder, initialStatus, type }: RenderBlockProps) => {
+	const [status, setStatus] = useState(initialStatus);
 
 	const { unregister } = useFormContext();
 
 	const path = `${BlockPath.Fields}.${keyOfBlock}`;
 
 	return (
-		<EditingContext.Provider value={{ status, index, setOrder }} key={keyOfBlock}>
+		<EditingContext.Provider value={{ status, index, setOrder, type }} key={keyOfBlock}>
 			<div className={cn(cls.block, { [cls.isEditing]: status === Status.Editing })}>
 				<AddButtonIcon
 					className={cn(cls.addBefore, 'add_outer')} //TODO check add button classes
-					onClick={() => onAddButtonClick(index - 1)}
+					onClick={() => onAddButtonClick?.(index - 1)}
 					hidden={status !== Status.Editing}
 				/>
 				<RenderBlock path={path} />
@@ -78,7 +80,7 @@ export const RenderElement = ({ keyOfBlock, onAddButtonClick, index, setOrder }:
 				/>
 				<AddButtonIcon
 					className={cn(cls.add, 'add_outer')}
-					onClick={() => onAddButtonClick(index)}
+					onClick={() => onAddButtonClick?.(index)}
 					hidden={status !== Status.Editing}
 				/>
 			</div>

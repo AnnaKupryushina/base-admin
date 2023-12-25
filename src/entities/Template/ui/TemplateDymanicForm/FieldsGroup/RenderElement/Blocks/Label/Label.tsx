@@ -7,7 +7,7 @@ import { ChangeBlockTypeSelect } from '../../ChangeBlockTypeSelect/ChangeBlockTy
 import { EditingContext } from '../../../context';
 import { BlockName, BlockType } from '../../../../../../model/types/Template';
 import { Labels } from '../../../../../../model/types/Labels';
-import { Status } from '../../../../../../model/types/Status';
+import { Status, TemplateView } from '../../../../../../model/types/Status';
 import { Validation } from '../../Validation/Validation';
 
 interface LabelProps {
@@ -20,7 +20,7 @@ export const Label = ({
 }: LabelProps) => {
 	const { register, setValue } = useForm();
 
-	const { status } = useContext(EditingContext);
+	const { status, type } = useContext(EditingContext);
 
 	useEffect(() => {
 		const path = `${name}.${BlockPath.Label}`;
@@ -39,12 +39,13 @@ export const Label = ({
 				isMulti={true}
 				hidden={status === Status.Editing}
 				isDisabled={status === Status.Preview}
-				isRegister={status === Status.User}
+				isRegister={type === TemplateView.Implementation}
 			/>
 			<ChangeBlockTypeSelect
 				name={name}
 				defaultValue={BlockType.Label}
 				hidden={status !== Status.Editing}
+				isRegister={type === TemplateView.Template}
 			/>
 			<FormMultiSelect
 				{ ...restProps }
@@ -53,6 +54,7 @@ export const Label = ({
 				initialOptions={[]}
 				isMulti={true}
 				hidden={status !== Status.Editing}
+				isRegister={type === TemplateView.Template}
 			/>
 			<Validation
 				name={name}

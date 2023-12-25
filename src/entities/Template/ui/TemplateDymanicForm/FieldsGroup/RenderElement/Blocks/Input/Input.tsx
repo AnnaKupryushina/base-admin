@@ -7,7 +7,7 @@ import { ChangeBlockTypeSelect } from '../../ChangeBlockTypeSelect/ChangeBlockTy
 import { EditingContext } from '../../../context';
 import { BlockType } from '../../../../../../model/types/Template';
 import { Labels } from '../../../../../../model/types/Labels';
-import { Status } from '../../../../../../model/types/Status';
+import { Status, TemplateView } from '../../../../../../model/types/Status';
 import { Validation } from '../../Validation/Validation';
 
 type InputType = BlockType.Input | BlockType.Date | BlockType.DateTime | BlockType.Number | BlockType.File;
@@ -30,7 +30,7 @@ export const Input = ({
 	type = BlockType.Input,
 	...restProps
 }: InputProps) => {
-	const { status } = useContext(EditingContext);
+	const { status, type: templateType } = useContext(EditingContext); //fix naming
 
 	return (
 		<>
@@ -40,17 +40,19 @@ export const Input = ({
 				type={getBlockType[type]}
 				hidden={status === Status.Editing}
 				readOnly={status === Status.Preview}
-				isRegister={status === Status.User}
+				isRegister={templateType === TemplateView.Implementation}
 			/>
 			<ChangeBlockTypeSelect
 				name={name}
 				defaultValue={type}
 				hidden={status !== Status.Editing}
+				isRegister={templateType === TemplateView.Template}
 			/>
 			<FormInput
 				label={Labels.Label}
 				name={`${name}.${BlockPath.Label}`}
 				hidden={status !== Status.Editing}
+				isRegister={templateType === TemplateView.Template}
 			/>
 			<Validation
 				name={name}

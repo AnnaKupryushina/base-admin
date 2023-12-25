@@ -5,7 +5,7 @@ import { FormInput, FormTextEditor, BlockPath } from 'shared/ui/Form';
 import { ChangeBlockTypeSelect } from '../../ChangeBlockTypeSelect/ChangeBlockTypeSelect';
 import { BlockType } from '../../../../../../model/types/Template';
 import { Labels } from '../../../../../../model/types/Labels';
-import { Status } from '../../../../../../model/types/Status';
+import { Status, TemplateView } from '../../../../../../model/types/Status';
 import { EditingContext } from '../../../context';
 import { Validation } from '../../Validation/Validation';
 
@@ -17,7 +17,7 @@ export const TextBlock = ({
 	name,
 	...restProps
 }: TextBlockProps) => {
-	const { status } = useContext(EditingContext);
+	const { status, type } = useContext(EditingContext);
 
 	return (
 		<>
@@ -26,17 +26,19 @@ export const TextBlock = ({
 				name={`${name}.${BlockPath.Value}`}
 				hidden={status === Status.Editing}
 				readOnly={status === Status.Preview}
-				isRegister={status === Status.User}
+				isRegister={type === TemplateView.Implementation}
 			/>
 			<ChangeBlockTypeSelect
 				name={name}
 				defaultValue={BlockType.TextEditor}
 				hidden={status !== Status.Editing}
+				isRegister={type === TemplateView.Template}
 			/>
 			<FormInput
 				label={Labels.Label}
 				name={`${name}.${BlockPath.Label}`}
 				hidden={status !== Status.Editing}
+				isRegister={type === TemplateView.Template}
 			/>
 			<Validation
 				name={name}

@@ -6,7 +6,7 @@ import { ChangeBlockTypeSelect } from '../../ChangeBlockTypeSelect/ChangeBlockTy
 import { EditingContext } from '../../../context';
 import { BlockType } from '../../../../../../model/types/Template';
 import { Labels } from '../../../../../../model/types/Labels';
-import { Status } from '../../../../../../model/types/Status';
+import { Status, TemplateView } from '../../../../../../model/types/Status';
 import { Validation } from '../../Validation/Validation';
 
 interface SelectProps {
@@ -17,7 +17,7 @@ export const Select = ({
 	name,
 	...restProps
 }: SelectProps) => {
-	const { status } = useContext(EditingContext);
+	const { status, type } = useContext(EditingContext);
 
 	return (
 		<>
@@ -26,17 +26,19 @@ export const Select = ({
 				name={`${name}.${BlockPath.Value}`}
 				hidden={status === Status.Editing}
 				disabled={status === Status.Preview}
-				isRegister={status === Status.User}
+				isRegister={type === TemplateView.Implementation}
 			/>
 			<ChangeBlockTypeSelect
 				name={name}
 				defaultValue={BlockType.Select}
 				hidden={status !== Status.Editing}
+				isRegister={type === TemplateView.Template}
 			/>
 			<FormInput
 				label={Labels.Label}
 				name={`${name}.${BlockPath.Label}`}
 				hidden={status !== Status.Editing}
+				isRegister={type === TemplateView.Template}
 			/>
 			<FormMultiSelect
 				label={Labels.Options}
@@ -44,6 +46,7 @@ export const Select = ({
 				initialOptions={[]}
 				isMulti={true}
 				hidden={status !== Status.Editing}
+				isRegister={type === TemplateView.Template}
 			/>
 			<Validation
 				name={name}

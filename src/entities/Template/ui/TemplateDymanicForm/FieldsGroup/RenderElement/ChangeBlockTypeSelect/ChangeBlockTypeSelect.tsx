@@ -10,9 +10,10 @@ interface ChangeBlockTypeSelectProps {
 	name: string;
 	defaultValue: BlockType;
 	hidden: boolean;
+	isRegister: boolean;
 }
 
-export const ChangeBlockTypeSelect = ({ name, defaultValue, hidden }: ChangeBlockTypeSelectProps) => {
+export const ChangeBlockTypeSelect = ({ name, defaultValue, hidden, isRegister }: ChangeBlockTypeSelectProps) => {
 	const { setValue } = useFormContext();
 
 	const path = `${name}.${BlockPath.Type}`;
@@ -29,6 +30,7 @@ export const ChangeBlockTypeSelect = ({ name, defaultValue, hidden }: ChangeBloc
 			options={blockTypesOptions}
 			hidden={hidden}
 			removeEmpty
+			isRegister={isRegister}
 		/>
 	);
 };
