@@ -1,15 +1,13 @@
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { UseFormProps, useForm, Resolver } from 'react-hook-form';
 import { useSelector } from 'react-redux';
 
 import { Button, ButtonVariant } from 'shared/ui/Button/Button';
 import { Modal } from 'shared/ui/Modal/Modal';
-import { Template, FormData, validationSchema, fetchTemplate, useYupValidationResolver, getTemplate } from 'entities/Template';
 import { useAppDispatch } from 'shared/lib/hooks/useAppDispatch';
+import { FormData, validationSchema, fetchTemplate, useYupValidationResolver, getTemplate, Implementation } from 'entities/Template';
 
 import cls from '../BusinessProcessModal.module.scss';
-import { Status, TemplateView } from 'entities/Template/model/types/Status';
-import { Implementation } from 'entities/Template/ui/DynamicForm/Implementation/Implementation';
 
 export const FORM_CONFIG: {
 	mode: UseFormProps['mode'];
@@ -36,8 +34,6 @@ export const TemplateModal = ({
 
 	const defaultValues = useSelector(getTemplate);
 
-	//console.log(defaultValues);
-
 	const methods = useForm<FormData>({
 		...FORM_CONFIG,
 		resolver: useYupValidationResolver(validationSchema) as unknown as Resolver<FormData, object>, //TODO fix this type
@@ -47,18 +43,15 @@ export const TemplateModal = ({
 	const { reset, handleSubmit } = methods;
 
 	const onSubmit = async (data: FormData) => {
-		//console.log(data);
-		//dispatch(createTemplate(data));
+		//dispatch(createDocument(data));
 	};
 
 	useEffect(() => {
 		templateId && dispatch(fetchTemplate(templateId));
 	}, [dispatch, templateId]);
 
-
-	const handleAddDocument = () => {
-		//
-
+	const createDocument = () => {
+		handleSubmit(onSubmit);
 		onClose();
 	};
 
@@ -72,9 +65,8 @@ export const TemplateModal = ({
 					Cancel
 				</Button>
 				<Button
-					//disabled={}
 					variant={ButtonVariant.Contained}
-					onClick={handleAddDocument}
+					onClick={createDocument}
 				>
 					Add Document
 				</Button>

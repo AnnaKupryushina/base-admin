@@ -24,8 +24,6 @@ export const TemplatePage = () => {
 
 	const defaultValues = useSelector(getTemplate);
 
-	//console.log(defaultValues);
-
 	const methods = useForm<FormData>({
 		...FORM_CONFIG,
 		resolver: useYupValidationResolver(validationSchema) as unknown as Resolver<FormData, object>, //TODO fix this type
@@ -35,7 +33,6 @@ export const TemplatePage = () => {
 	const { reset, handleSubmit } = methods;
 
 	const onSubmit = async (data: FormData) => {
-		//console.log(data);
 		dispatch(createTemplate(data));
 	};
 
