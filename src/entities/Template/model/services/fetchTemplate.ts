@@ -8,7 +8,7 @@ Template,
 string,
 ThunkConfig<string>
 >(
-	'template/fetchTemplateData', //change
+	'template/fetchTemplate',
 	async (templateId, thunkApi) => {
 		const { extra, rejectWithValue } = thunkApi;
 
@@ -21,7 +21,6 @@ ThunkConfig<string>
 
 			return response.data;
 		} catch (e) {
-			console.log(e.message);
 			return rejectWithValue(e.message);
 		}
 	},
