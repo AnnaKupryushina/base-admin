@@ -4,17 +4,17 @@ import { Button, ButtonVariant } from 'shared/ui/Button/Button';
 import { Modal } from 'shared/ui/Modal/Modal';
 import { Select } from 'shared/ui/Select/ControllesSelect';
 import { SelectItem } from 'shared/ui/Select/type';
-import { BusinessProcess } from 'pages/BusinessProcessPage/BusinessProcessPage/BusinessProcessPage'; //import from pages
+import { useToggle } from 'shared/lib/hooks/useToggle';
+import { BusinessProcess } from 'pages/BusinessProcessPage/BusinessProcessPage/BusinessProcessPage'; //TODO fix import from pages
 import { SelectTemplate } from 'entities/Template/ui/SelectTemplate/SelectTemplate';
 
-import cls from './BusinessProcessModal.module.scss';
-import { useToggle } from 'shared/lib/hooks/useToggle';
 import { TemplateModal } from './TemplateModal/TemplateModal';
+
+import cls from './BusinessProcessModal.module.scss';
 
 interface BusinessProcessModalProps {
 	isOpen: boolean;
 	dropdownOptions: SelectItem<BusinessProcess>[];
-	onAddDocument: (selectedValue: BusinessProcess, selectedTemplate: string) => void;
 	onClose: () => void;
 }
 
@@ -22,7 +22,6 @@ export const BusinessProcessModal = ({
 	isOpen,
 	dropdownOptions,
 	onClose,
-	onAddDocument,
 }: BusinessProcessModalProps) => {
 	const [selectedValue, setSelectedValue] = useState<BusinessProcess | null>(null);
 	const [templateId, setTemplateId] = useState<string | null>(null);
@@ -52,14 +51,14 @@ export const BusinessProcessModal = ({
 				)}
 				<div className={cls.buttonsContainer}>
 					<Button variant={ButtonVariant.Outlined} onClick={onClose}>
-					Cancel
+						Cancel
 					</Button>
 					<Button
 						disabled={!templateId}
 						variant={ButtonVariant.Contained}
 						onClick={handleAddDocument}
 					>
-					Add Document
+						Add Document
 					</Button>
 				</div>
 			</Modal>

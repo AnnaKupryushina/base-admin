@@ -1,6 +1,5 @@
 import { useState } from 'react';
 
-import { BusinessProcess } from 'pages/BusinessProcessPage/BusinessProcessPage/BusinessProcessPage';
 import { Button, ButtonVariant, ButtonSize } from 'shared/ui/Button/Button';
 import Tabs, { Tab } from 'shared/ui/Tabs/Tabs';
 import { useToggle } from 'shared/lib/hooks/useToggle';
@@ -13,10 +12,6 @@ export const TabsContainer = ({ tabs }: { tabs: Tab[] }) => {
 	const [activeTab, setActive] = useState(tabs[0]);
 
 	const [isChooseElTypeModalOpen, toggleChooseElTypeModal] = useToggle(false);
-
-	const handleAddDocument = (selectedValue: BusinessProcess, selectedTemplate: string) => {
-		console.log('Adding document:', selectedValue, selectedTemplate);
-	};
 
 	return (
 		<>
@@ -48,7 +43,6 @@ export const TabsContainer = ({ tabs }: { tabs: Tab[] }) => {
 				isOpen={isChooseElTypeModalOpen}
 				dropdownOptions={activeTab.dropdownChoices}
 				onClose={toggleChooseElTypeModal}
-				onAddDocument={handleAddDocument}
 			/>
 		</>
 	);
