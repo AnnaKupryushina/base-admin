@@ -8,7 +8,7 @@ import { RenderElement } from '../Components/RenderElement/RenderElement';
 import { Status, TemplateView } from '../../../model/types/Status';
 import { FormData } from '../../../model/types/FormData';
 
-import cls from '../Template/Template.module.scss'; //fix
+import cls from './Implementation.module.scss';
 
 export const Implementation = ({ methods }: { methods: UseFormReturn<FormData> }) => {
 	const [order, setOrder] = useState<string[]>([]);
@@ -19,7 +19,7 @@ export const Implementation = ({ methods }: { methods: UseFormReturn<FormData> }
 		<FormProvider {...methods}>
 			<div className={cls.container}>
 				<div className={cls.title}>{getValues(BlockPath.Title)}</div>
-				<div className={cn(cls.form)}> {/*// , className*/}
+				<div className={cls.document}>
 					{/* <ScrollToError /> */}
 					{order.map((keyOfBlock, index) => (
 						<RenderElement

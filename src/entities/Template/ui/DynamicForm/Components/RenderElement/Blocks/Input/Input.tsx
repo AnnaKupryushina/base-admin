@@ -30,7 +30,7 @@ export const Input = ({
 	type = BlockType.Input,
 	...restProps
 }: InputProps) => {
-	const { status, type: templateType } = useContext(EditingContext); //fix naming
+	const { status, type: templateType } = useContext(EditingContext);
 
 	return (
 		<>
