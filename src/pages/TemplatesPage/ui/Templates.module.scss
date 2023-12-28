@@ -1,1 +1,12 @@
 
+.items {
+    width: 100%;
+    cursor: pointer;
+}
+
+.item {
+    position: relative;
+    margin: 15px;
+    text-decoration: none;
+    display: block;
+}

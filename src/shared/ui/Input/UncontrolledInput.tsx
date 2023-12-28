@@ -35,7 +35,7 @@ export const Input = forwardRef(({
 				type={type}
 				hidden={hidden}
 			/>
-			<Error error={error} />
+			{!hidden && <Error error={error} />}
 		</div>
 	);
 });

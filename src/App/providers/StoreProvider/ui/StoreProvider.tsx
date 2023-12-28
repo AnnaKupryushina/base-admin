@@ -5,8 +5,8 @@ import { createReduxStore } from '../config/store';
 import { StateSchema } from '../config/StateSchema';
 
 interface StoreProviderProps {
-    children?: ReactNode;
-    initialState?: StateSchema;
+	children?: ReactNode;
+	initialState?: StateSchema;
 }
 
 export const StoreProvider = ({

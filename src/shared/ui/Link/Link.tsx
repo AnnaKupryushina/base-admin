@@ -5,13 +5,13 @@ import cn from 'classnames';
 import cls from './Link.module.scss';
 
 export enum AppLinkTheme {
-    Primary = 'primary',
-    Secondary = 'secondary'
+	Primary = 'primary',
+	Secondary = 'secondary'
 }
 
 interface AppLinkProps extends LinkProps {
-    className?: string;
-    theme?: AppLinkTheme;
+	className?: string;
+	theme?: AppLinkTheme;
 	isActive?: boolean;
 }
 

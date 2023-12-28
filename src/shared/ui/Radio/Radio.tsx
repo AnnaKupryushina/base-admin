@@ -36,7 +36,7 @@ export const Radio = forwardRef(({
 				{ ...otherProps }
 			/>
 			<label htmlFor={name} className={cls.label}>{label}</label>
-			<Error error={error} />
+			{!otherProps.hidden && <Error error={error} />}
 		</div>
 	);
 });

@@ -1,8 +1,8 @@
-import { ChangeEvent, InputHTMLAttributes, forwardRef } from 'react';
+import { ChangeEvent, RefObject, forwardRef } from 'react';
 
-import { UncontrolledCheckBox } from './UncontrolledCheckbox';
+import { UncontrolledCheckBox, CheckBoxProps as UncontrolledCheckBoxProps } from './UncontrolledCheckbox';
 
-export interface CheckBoxProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'value' | 'onChange'> {
+export interface CheckBoxProps extends Omit<UncontrolledCheckBoxProps, 'value' | 'onChange'> {
 	onChange?: (value: string) => void;
 }
 
@@ -11,7 +11,7 @@ export const CheckBox = forwardRef(({
 	//error,
 	checked,
 	...otherProps
-}: CheckBoxProps) => {
+}: CheckBoxProps, ref: RefObject<HTMLInputElement>) => {
 	const onChangeHandler = (event: ChangeEvent<HTMLInputElement>) => {
 		onChange?.(event.target.checked.toString());
 	};
@@ -21,6 +21,7 @@ export const CheckBox = forwardRef(({
 			{...otherProps}
 			checked={checked}
 			onChange={onChangeHandler}
+			ref={ref}
 		/>
 	);
 });

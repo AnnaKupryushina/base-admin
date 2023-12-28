@@ -13,6 +13,7 @@ export interface RadioGroupProps<T extends OptionValue> extends Omit<InputHTMLAt
 	label?: string;
 	error?: string;
 	options?: SelectItem<T>[];
+	onChange?: (value: string) => void;
 }
 
 const ClickableRadioGroup = <T extends OptionValue>({
@@ -30,20 +31,29 @@ const ClickableRadioGroup = <T extends OptionValue>({
 		<div className={cn(className, { [cls.hidden]: hidden })}>
 			<legend>{label}</legend>
 			<>
-				{options.map(({ value }) => (
-					<Radio
-						{...otherProps}
-						key={value}
-						name={name}
-						value={value}
-						label={`${value}`}
-						checked={value === checkedValue}
-						onChange={() => setValue(value)}
-						ref={ref}
-					/>
-				))}
+				{options.map((option) => {
+					const element = {
+						value: typeof option === 'string' ? option : option.value,
+						label: typeof option === 'string' ? option : option.label,
+						description: typeof option === 'string' ? '' : option.description,
+					};
+
+					return (
+						<Radio
+							{...otherProps}
+							key={element.value}
+							name={name}
+							value={element.value}
+							label={`${element.value}`}
+							checked={element.value === checkedValue}
+							onChange={() => setValue(element.value)}
+							ref={ref}
+						/>
+					);
+
+				})}
 			</>
-			<Error error={error} />
+			{!hidden && <Error error={error} />}
 		</div>
 	);
 };
@@ -51,4 +61,3 @@ const ClickableRadioGroup = <T extends OptionValue>({
 export const RadioGroup = forwardRef(ClickableRadioGroup) as <T extends OptionValue>(
 	props: RadioGroupProps<T> & { ref?: React.ForwardedRef<HTMLInputElement> }
 ) => ReturnType<typeof ClickableRadioGroup>;
-

@@ -79,7 +79,7 @@ const ClickableSelect = <T extends OptionValue>({
 					);
 				})}
 			</select>
-			<Error error={error} />
+			{!hidden && <Error error={error} />}
 		</div>
 	);
 };

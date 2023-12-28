@@ -1,8 +1,8 @@
-import { useFormContext } from 'react-hook-form';
+import { Controller, useFormContext } from 'react-hook-form';
 import cn from 'classnames';
 
-import { UncontrolledCheckBox as CheckBox, CheckBoxProps } from '../../CheckBox/UncontrolledCheckbox';
-import { getLabel, getValidation } from '../utils';
+import { UncontrolledCheckBox, CheckBoxProps, CheckBox } from '../../CheckBox';
+import { getLabel } from '../utils';
 
 import cls from '../Form.module.scss';
 
@@ -16,17 +16,39 @@ export const FormCheckBox = ({
 	name,
 	label,
 	isRegister = true,
+	className,
 	...rest
 }: FormCheckBoxProps) => {
-	const { register, getValues } = useFormContext();
+	const { control, register, getValues, formState: { errors }, trigger } = useFormContext();
 
 	return (
-		<CheckBox
-			{...rest}
-			{...isRegister ? register(name, getValidation(getValues, name)) : {}} //TODO fix as other
-			label={label ?? getLabel(getValues, name)}
-			//error={error?.message}
-			className={cn({ [cls.indents]: !rest.hidden })}
-		/>
+		isRegister
+			? <Controller
+				name={name}
+				control={control}
+				render={({ field, fieldState: { error } }) => {
+					return (
+						<CheckBox
+							{...rest}
+							{...register(name)}
+							{...field}
+							onChange={(value: string) => {
+								field.onChange(value);
+								trigger();
+							}}
+							label={label ?? getLabel(getValues, name)}
+							error={error?.message}
+							className={cn(className, { [cls.indents]: !rest.hidden })}
+						/>
+					);
+				}}
+			/>
+			: 	<UncontrolledCheckBox
+				{...rest}
+				onChange={undefined}
+				label={label ?? getLabel(getValues, name)}
+				error={errors?.[name]?.message as string}
+				className={cn(className, { [cls.indents]: !rest.hidden })}
+			/>
 	);
 };
