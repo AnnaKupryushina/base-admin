@@ -1,27 +1,31 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 interface DragDropOptions {
-  onDragStart: (e: React.DragEvent, index: number) => void;
-  onDragOver: (e: React.DragEvent, index: number) => void;
-  onDragEnd: () => void;
+	onDragStart: (e: React.DragEvent, index: number) => void;
+	onDragOver: (e: React.DragEvent, index: number) => void;
+	onDragEnd: () => void;
 }
 
-interface DragDropState<T> extends DragDropOptions {
-  draggedIndex: number | null;
-  setDraggedIndex: React.Dispatch<React.SetStateAction<number | null>>;
-  items: T[];
-  setItems: React.Dispatch<React.SetStateAction<T[]>>;
+export interface DragDropState<T> extends DragDropOptions {
+	draggedIndex: number | null;
+	setDraggedIndex: React.Dispatch<React.SetStateAction<number | null>>;
+	items: T[];
+	setItems: React.Dispatch<React.SetStateAction<T[]>>;
 }
 
 const useDragDrop = <T>(initialItems: T[]): DragDropState<T> => {
 	const [draggedIndex, setDraggedIndex] = useState<number | null>(null);
 	const [items, setItems] = useState(initialItems);
 
-	const handleDragStart = (e: React.DragEvent, index: number) => {
+	useEffect(() => {
+		setItems(initialItems);
+	}, [initialItems]);
+
+	const onDragStart = (e: React.DragEvent, index: number) => {
 		setDraggedIndex(index);
 	};
 
-	const handleDragOver = (e: React.DragEvent, index: number) => {
+	const onDragOver = (e: React.DragEvent, index: number) => {
 		e.preventDefault();
 		if (draggedIndex === null || draggedIndex === index) return;
 
@@ -34,7 +38,7 @@ const useDragDrop = <T>(initialItems: T[]): DragDropState<T> => {
 		setDraggedIndex(index);
 	};
 
-	const handleDragEnd = () => {
+	const onDragEnd = () => {
 		setDraggedIndex(null);
 	};
 
@@ -43,9 +47,9 @@ const useDragDrop = <T>(initialItems: T[]): DragDropState<T> => {
 		setDraggedIndex,
 		items,
 		setItems,
-		onDragStart: handleDragStart,
-		onDragOver: handleDragOver,
-		onDragEnd: handleDragEnd,
+		onDragStart,
+		onDragOver,
+		onDragEnd,
 	};
 };
 

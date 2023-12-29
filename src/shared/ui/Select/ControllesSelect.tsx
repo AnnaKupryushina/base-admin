@@ -30,9 +30,9 @@ const ClickableSelect = <T extends OptionValue>({
 
 	useEffect(() => {
 		if (value && removeEmpty && firstSet.current) {
-			setOptions(otherProps.options.filter(element => element.value !== ''));
+			setOptions(otherProps.options.filter(element => element.value !== null));
 			firstSet.current = false;
-		} else {
+		} else if (!removeEmpty) {
 			setOptions(otherProps.options);
 		}
 	}, [otherProps.options, removeEmpty, value]);
