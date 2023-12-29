@@ -1,3 +1,7 @@
 .dragged {
     background-color: rgba(var(--accent-color-transparent), 0.2);
 }
+
+.draggable {
+    cursor: pointer !important;
+}

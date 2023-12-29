@@ -17,7 +17,7 @@ export const Draggable = <T, >({ index, tag: CustomTag, className, children, ...
 	return (
 		<CustomTag
 			{...rest}
-			className={cn(className, { [cls.dragged]: draggedIndex === index })}
+			className={cn(cls.draggable, className, { [cls.dragged]: draggedIndex === index })}
 			onDragStart={(e) => onDragStart(e, index)}
 			onDragOver={(e) => onDragOver(e, index)}
 			onDragEnd={onDragEnd}
