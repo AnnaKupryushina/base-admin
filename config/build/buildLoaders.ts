@@ -1,39 +1,68 @@
-import webpack from 'webpack';
+import { ModuleOptions } from 'webpack';
+import MiniCssExtractPlugin from 'mini-css-extract-plugin';
+import ReactRefreshTypeScript from 'react-refresh-typescript';
 
-export function buildLoaders(): webpack.RuleSetRule[] {
+import { BuildOptions } from './types/config';
+
+export function buildLoaders({ isDev }: BuildOptions): ModuleOptions['rules'] {
+
 	const svgLoader = {
 		test: /\.svg$/,
-		use: ['@svgr/webpack'],
+		use: [
+			{
+				loader: '@svgr/webpack',
+				options: {
+					icon: true,
+				}
+			}
+		],
 	};
 
-	const cssLoader = {
-		test: /\.scss|css$/i,
+	const assetLoader = {
+		test: /\.(png|jpe?g|gif)$/i,
+		type: 'asset/resource'
+	};
+
+	const scssLoader = {
+		test: /\.((c|sc)ss)$/i,
 		use: [
-			'style-loader',
-			'css-loader',
-			'sass-loader',
+			isDev ? 'style-loader' : MiniCssExtractPlugin.loader,
+			{
+				loader: 'css-loader',
+				options: {
+					importLoaders: 1,
+					modules: {
+						auto: true,
+						localIdentName: isDev ? '[path]__[local]' : '[hash:base64:8]',
+					}
+				}
+			},
+			{
+				loader: 'sass-loader',
+			},
 		],
 	};
 
 	const typescriptLoader = {
 		test: /\.tsx?$/,
-		use: 'ts-loader',
+		use: [
+			{
+				loader: 'ts-loader',
+				options: {
+					getCustomTransformers: () => ({
+						before: [isDev && ReactRefreshTypeScript()].filter(Boolean),
+					}),
+					transpileOnly: isDev,
+				},
+			},
+		],
 		exclude: /node_modules/,
 	};
 
-	const fileLoader = {
-		test: /\.(png|jpe?g|gif)$/i,
-		use: [
-			{
-				loader: 'file-loader',
-			}
-		]
-	};
-
 	return [
-		fileLoader,
+		assetLoader,
 		svgLoader,
 		typescriptLoader,
-		cssLoader,
+		scssLoader,
 	];
 }
