@@ -10,7 +10,7 @@ import { loginActions } from '../../model/slice/loginSlice';
 import cls from './LoginModal.module.scss';
 
 interface LoginModalProps {
-    className?: string;
+	className?: string;
 	isOpen: boolean;
 	setIsAuthModal: (open: boolean) => void;
 }

@@ -1,11 +1,11 @@
-import { useEffect } from 'react';
+import { useEffect, useMemo } from 'react';
 import { useParams } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import { useForm, UseFormProps, Resolver } from 'react-hook-form';
 
-import { ContentHeader, Content, Container } from 'shared/ui/Content';
 import { useAppDispatch } from 'shared/lib/hooks/useAppDispatch';
 import { Template, FormData, validationSchema, useYupValidationResolver, createTemplate, fetchTemplate, getTemplate } from 'entities/Template';
+import { MainContainer } from 'layouts/User';
 
 export const FORM_CONFIG: {
 	mode: UseFormProps['mode'];
@@ -16,6 +16,14 @@ export const FORM_CONFIG: {
 	reValidateMode: 'onChange',
 	shouldUnregister: true,
 };
+
+const getHeader = (getHeader: () => void) => ({
+	title: 'Шаблон',
+	primaryButton: {
+		text: 'Сохранить и закрыть',
+		onClick: () => getHeader(),
+	}
+});
 
 export const TemplatePage = () => {
 	const { templateId } = useParams();
@@ -32,26 +40,19 @@ export const TemplatePage = () => {
 
 	const { reset, handleSubmit } = methods;
 
-	const onSubmit = async (data: FormData) => {
-		dispatch(createTemplate(data));
-	};
-
 	useEffect(() => {
-		templateId && dispatch(fetchTemplate(templateId));
+		+templateId && dispatch(fetchTemplate(templateId));
 	}, [dispatch, templateId]);
 
+	const header = useMemo(() => {
+		return getHeader(handleSubmit(async (data: FormData) => {
+			dispatch(createTemplate(data));
+		}));
+	}, [dispatch, handleSubmit]);
+
 	return (
-		<Container>
-			<ContentHeader
-				title='Шаблон'
-				primaryButton={{
-					text: 'Сохранить и закрыть',
-					onClick: handleSubmit(onSubmit),
-				}}
-			/>
-			<Content>
-				<Template methods={methods} />
-			</Content>
-		</Container>
+		<MainContainer header={header}>
+			<Template methods={methods} />
+		</MainContainer>
 	);
 };

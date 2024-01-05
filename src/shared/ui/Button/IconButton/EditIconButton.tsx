@@ -6,7 +6,7 @@ import { ButtonProps, ButtonSize, Button, ButtonShape, ButtonVariant } from 'sha
 import cls from './IconButton.module.scss';
 
 export interface EditButtonIconProps extends Omit<ButtonProps, 'name'> {
-    onClick?: () => void;
+	onClick?: () => void;
 	className?: string;
 }
 
@@ -25,7 +25,7 @@ export const EditButtonIcon = ({
 			shape={ButtonShape.Circle}
 			variant={ButtonVariant.Outlined}
 		>
-			<EditIcon />
+			<EditIcon width={24} height={24} />
 		</Button>
 	);
 };

@@ -1,11 +1,18 @@
+import { createSelector } from '@reduxjs/toolkit';
+
 import { StateSchema } from 'app/providers/StoreProvider/config/StateSchema';
 
-export const getTemplate = (state: StateSchema) => state.template?.data ?? {
+const initial = {
 	id: 0,
 	title: '',
 	order: [] as string[],
 	fields: {},
 };
+
+export const getTemplate = createSelector(
+	(state: StateSchema) => state.template?.data,
+	(state) => state ?? initial,
+);
 
 export const getTemplatelsIsLoading = (state: StateSchema) => state.template?.isLoading || false;
 

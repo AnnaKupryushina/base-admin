@@ -7,7 +7,7 @@ import { Modal } from 'shared/ui/Modal/Modal';
 import { useAppDispatch } from 'shared/lib/hooks/useAppDispatch';
 import { FormData, validationSchema, fetchTemplate, useYupValidationResolver, getTemplate, Implementation } from 'entities/Template';
 
-import cls from '../BusinessProcessModal.module.scss';
+import cls from '../BusinessProcessModal/BusinessProcessModal.module.scss';
 
 export const FORM_CONFIG: {
 	mode: UseFormProps['mode'];
@@ -61,7 +61,10 @@ export const TemplateModal = ({
 				methods={methods}
 			/>
 			<div className={cls.buttonsContainer}>
-				<Button variant={ButtonVariant.Outlined} onClick={onClose}>
+				<Button
+					variant={ButtonVariant.Outlined}
+					onClick={onClose}
+				>
 					Cancel
 				</Button>
 				<Button

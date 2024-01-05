@@ -1,2 +1,2 @@
 export { UncontrolledCheckBox } from './UncontrolledCheckbox';
-export { CheckBox, CheckBoxProps } from './CheckBox';
+export { CheckBox, type CheckBoxProps } from './CheckBox';

@@ -26,7 +26,7 @@ export const DeleteButtonIcon = memo(({
 			shape={ButtonShape.Circle}
 			variant={ButtonVariant.Outlined}
 		>
-			<Trash />
+			<Trash width={24} height={24} />
 		</Button>
 	);
 });

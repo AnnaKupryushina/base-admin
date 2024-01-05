@@ -15,7 +15,7 @@ import { getLoginState } from '../../model/selectors/getLoginState/getLoginState
 import cls from './LoginForm.module.scss';
 
 interface LoginFormProps {
-    className?: string;
+	className?: string;
 	onSuccess: () => void;
 }
 

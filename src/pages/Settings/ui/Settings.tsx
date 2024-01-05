@@ -1,10 +1,12 @@
-import { ContentHeader, Content, Container } from 'shared/ui/Content';
-import { ThemeSwitcher } from 'widgets/Container/SideBar/ThemeSwither';
+import { MainContainer, ThemeSwitcher } from 'layouts/User';
 
 import cls from './Settings.module.scss';
 
-const PRIMARY_BUTTON = {
-	text: 'Редактировать',
+const HEADER = {
+	title: 'Настройки',
+	primaryButton: {
+		text: 'Редактировать',
+	},
 };
 
 interface SettingsPageProps {
@@ -13,17 +15,11 @@ interface SettingsPageProps {
 
 export const SettingsPage = ({ className }: SettingsPageProps) => {
 	return (
-		<Container>
-			<ContentHeader
-				title='Настройки'
-				primaryButton={PRIMARY_BUTTON}
-			/>
-			<Content>
-				<div className={cls.item}>
-					<div>Переключить тему:</div>
-					<ThemeSwitcher />
-				</div>
-			</Content>
-		</Container>
+		<MainContainer header={HEADER}>
+			<div className={cls.item}>
+				<div>Переключить тему:</div>
+				<ThemeSwitcher />
+			</div>
+		</MainContainer>
 	);
 };

@@ -6,7 +6,7 @@ import Add from 'shared/assets/icons/add.svg';
 import cls from './IconButton.module.scss';
 
 interface AddButtonIconProps extends ButtonProps {
-    onClick: () => void;
+	onClick: () => void;
 	className: string;
 }
 
@@ -25,7 +25,7 @@ export const AddButtonIcon = ({
 			shape={ButtonShape.Circle}
 			variant={ButtonVariant.Outlined}
 		>
-			<Add />
+			<Add width={24} height={24} />
 		</Button>
 	);
 };

@@ -1,9 +1,12 @@
-import { ContentHeader, Content, Container } from 'shared/ui/Content';
+import { MainContainer } from 'layouts/User';
 
 //import cls from './Main.module.scss';
 
-const PRIMARY_BUTTON = {
-	text: 'Добавить задачу',
+const HEADER = {
+	title: 'Задачи',
+	primaryButton: {
+		text: 'Добавить задачу',
+	},
 };
 
 interface MainPageProps {
@@ -12,14 +15,7 @@ interface MainPageProps {
 
 export const MainPage = ({ className }: MainPageProps) => {
 	return (
-		<Container>
-			<ContentHeader
-				title='Задачи'
-				primaryButton={PRIMARY_BUTTON}
-			/>
-			<Content>
-
-			</Content>
-		</Container>
+		<MainContainer header={HEADER}>
+		</MainContainer>
 	);
 };

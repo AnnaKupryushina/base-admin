@@ -1,14 +1,14 @@
+import { ReactNode } from 'react';
 import cn from 'classnames';
 
 import cls from './Content.module.scss';
-import { ReactNode } from 'react';
 
 export enum ContentTheme {
-    Default = 'default',
+	Default = 'default',
 }
 
 interface ContentProps {
-    theme?: ContentTheme;
+	theme?: ContentTheme;
 	className?: string;
 	children: ReactNode;
 }

@@ -1,0 +1,34 @@
+import { Link } from 'react-router-dom';
+
+import { Button, ButtonVariant } from '../Button';
+
+export interface Button {
+	text: string;
+	onClick?: () => void;
+	route?: string;
+}
+
+export const ButtonVsLink = ({ buttonInfo, variant }: { buttonInfo: Button, variant: ButtonVariant }) => {
+	return (
+		buttonInfo &&
+			<>
+				{buttonInfo.onClick &&
+					<Button
+						variant={variant}
+						onClick={buttonInfo.onClick}
+					>
+						{buttonInfo.text}
+					</Button>
+				}
+				{buttonInfo.route &&
+					<Link to={buttonInfo.route}>
+						<Button
+							variant={variant}
+						>
+							{buttonInfo.text}
+						</Button>
+					</Link>
+				}
+			</>
+	);
+};

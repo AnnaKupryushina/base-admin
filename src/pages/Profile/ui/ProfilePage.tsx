@@ -1,10 +1,13 @@
 //import { Profile } from 'entities/Profile';
-import { Content, ContentHeader, Container } from 'shared/ui/Content';
+import { MainContainer } from 'layouts/User';
 
 //import cls from './Profile.module.scss';
 
-const PRIMARY_BUTTON = {
-	text: 'Редактировать',
+const HEADER = {
+	title: 'Профиль',
+	primaryButton: {
+		text: 'Редактировать',
+	},
 };
 
 interface ProfilePageProps {
@@ -13,14 +16,7 @@ interface ProfilePageProps {
 
 export const ProfilePage = ({ className }: ProfilePageProps) => {
 	return (
-		<Container>
-			<ContentHeader
-				title='Профиль'
-				primaryButton={PRIMARY_BUTTON}
-			/>
-			<Content>
-
-			</Content>
-		</Container>
+		<MainContainer header={HEADER}>
+		</MainContainer>
 	);
 };

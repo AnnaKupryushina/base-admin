@@ -1,2 +1,2 @@
 export { StoreProvider } from './ui/StoreProvider';
-export {  ThunkConfig } from './config/StateSchema';
+export { type ThunkConfig } from './config/StateSchema';

@@ -1,21 +1,15 @@
-import { Link } from 'react-router-dom';
 import cn from 'classnames';
 
-import { Button, ButtonVariant } from '../../Button/Button';
+import { Button, ButtonVsLink } from 'shared/ui/Button/ButtonVsLink/ButtonVsLink';
+import { ButtonVariant } from 'shared/ui/Button/Button';
 
 import cls from './ContentHeader.module.scss';
-
-interface Button {
-	text: string;
-	onClick?: () => void;
-	route?: string;
-}
 
 export enum ContentHeaderTheme {
 	Default = 'default',
 }
 
-interface ContentHeaderProps {
+export interface ContentHeaderProps {
 	title: string;
 	primaryButton?: Button;
 	secondaryButton?: Button;
@@ -49,28 +43,3 @@ export const ContentHeader = ({
 	);
 };
 
-const ButtonVsLink = ({ buttonInfo, variant }: { buttonInfo: Button, variant: ButtonVariant }) => { //move to shared
-	return (
-		buttonInfo &&
-			<>
-				{buttonInfo.onClick &&
-					<Button
-						variant={variant}
-						onClick={buttonInfo.onClick}
-					>
-						{buttonInfo.text}
-					</Button>
-				}
-				{buttonInfo.route &&
-					<Link to={buttonInfo.route}>
-						<Button
-							variant={variant}
-						>
-							{buttonInfo.text}
-						</Button>
-					</Link>
-				}
-			</>
-
-	);
-};

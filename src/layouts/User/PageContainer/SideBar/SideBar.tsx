@@ -55,7 +55,7 @@ export const SideBar = ({ className }: SidebarProps) => {
 						className={cls.item}
 						isActive={activeLink === index}
 					>
-						<item.icon className={cls.icon} />
+						<item.icon className={cls.icon} width={24} height={24} />
 						<span className={cls.link}>{item.title}</span>
 					</AppLink>
 				))}

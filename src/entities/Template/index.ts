@@ -1,6 +1,6 @@
 export type { Template as TemplateType } from './model/types/Template';
 export type { TemplateSchema } from './model/types/TemplateSchema';
-export { FormData } from './model/types/FormData';
+export { type FormData } from './model/types/FormData';
 
 export { createTemplate } from './model/services/createTemplate';
 export { fetchTemplate } from './model/services/fetchTemplate';
