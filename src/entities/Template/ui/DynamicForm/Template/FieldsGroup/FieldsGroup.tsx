@@ -7,6 +7,8 @@ import { getKey } from 'shared/lib/helpers/getKey';
 import { AddButtonIcon } from 'shared/ui/Button/IconButton/AddIconButton';
 import { BlockPath } from 'shared/ui/Form';
 import { Error } from 'shared/ui/Error/Error';
+import { useDragDrop } from 'shared/lib/hooks/useDragDrop';
+import { Draggable } from 'shared/ui/Draggable/Draggable';
 
 import { ChooseElementTypeModal } from './ChooseElementModal/ChooseElementTypeModal';
 import { RenderElement } from '../../Components/RenderElement/RenderElement';
@@ -33,10 +35,12 @@ export const FieldsGroup = ({ className }: { className: string }) => {
 		toggleIsOpen();
 	}, [toggleIsOpen]);
 
+	const draggable = useDragDrop(order);
+
 	useEffect(() => {
 		register(BlockPath.Order);
-		setValue(BlockPath.Order, [...order]);
-	}, [order, register, setValue]);
+		setValue(BlockPath.Order, [...draggable.items]);
+	}, [draggable, register, setValue]);
 
 	return (
 		<>
@@ -50,16 +54,17 @@ export const FieldsGroup = ({ className }: { className: string }) => {
 						/>
 					</div>
 				}
-				{order.map((keyOfBlock, index) => (
-					<RenderElement
-						key={keyOfBlock}
-						keyOfBlock={keyOfBlock}
-						onAddButtonClick={onAddButtonClick}
-						index={index}
-						setOrder={setOrder}
-						initialStatus={Status.Editing}
-						type={TemplateView.Template}
-					/>
+				{draggable.items.map((keyOfBlock, index) => (
+					<Draggable tag='div' key={keyOfBlock}  index={index} {...draggable}>
+						<RenderElement
+							keyOfBlock={keyOfBlock}
+							onAddButtonClick={onAddButtonClick}
+							index={index}
+							setOrder={setOrder}
+							initialStatus={Status.Editing}
+							type={TemplateView.Template}
+						/>
+					</Draggable>
 				))}
 				<ChooseElementTypeModal
 					index={index}
