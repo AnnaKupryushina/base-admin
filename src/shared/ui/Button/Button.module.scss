@@ -6,7 +6,6 @@
     &:hover {
         background-color: rgba(var(--accent-color-transparent), 0.5);
         color: var(--light-color);
-        //fill: var(--light-color);
 
         transition: 
             color .15s ease-in-out, 
@@ -34,7 +33,6 @@
 
 .outlined {
     color: var(--accent-color);
-    //fill: var(--accent-color);
     border: 1px solid var(--accent-color);
     background: none;
 }

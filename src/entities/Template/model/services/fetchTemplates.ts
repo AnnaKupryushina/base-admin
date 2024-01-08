@@ -1,6 +1,6 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
-import { ThunkConfig } from 'app/providers/StoreProvider';
 
+import { ThunkConfig } from 'app/providers/StoreProvider';
 import { PageAble } from 'shared/models/Pageable';
 import { showErrorNotification } from 'shared/lib/helpers/notification';
 
