@@ -25,7 +25,7 @@ export function buildPlugins({ paths, isDev, apiUrl }: BuildOptions): Configurat
 			new webpack.HotModuleReplacementPlugin(),
 			new ReactRefreshWebpackPlugin(),
 		);
-	} else{
+	} else {
 		plugins.push(
 			new MiniCssExtractPlugin({
 				filename: 'css/[name].[contenthash:8].css',
