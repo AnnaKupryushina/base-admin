@@ -23,7 +23,7 @@ export function buildWebpackConfig(options: BuildOptions): webpack.Configuration
 		},
 		resolve: buildResolvers(options),
 		plugins: buildPlugins(options),
-		devtool: isDev ? 'inline-source-map' : undefined,
+		devtool: isDev ? 'eval-source-map' : 'source-map',
 		devServer: isDev ? buildDevServer(options) : undefined,
 	};
 }

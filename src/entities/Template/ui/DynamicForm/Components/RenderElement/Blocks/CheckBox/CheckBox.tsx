@@ -23,7 +23,8 @@ export const CheckBox = ({
 		<>
 			<FormCheckBox
 				{ ...restProps }
-				name={`${name}.${BlockPath.Value}`}
+				name={`${BlockPath.Values}.${name}`}
+				formPath={name}
 				hidden={status === Status.Editing}
 				disabled={status === Status.Preview}
 				isRegister={type === TemplateView.Implementation}

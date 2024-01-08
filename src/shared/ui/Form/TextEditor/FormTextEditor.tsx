@@ -12,16 +12,20 @@ export interface FormTextEditorProps extends TextEditorProps {
 	name: string;
 	label?: string;
 	isRegister?: boolean;
+	formPath?: string;
 }
 
 const FormTextEditorBase = ({
 	name,
 	label,
+	formPath,
 	isRegister = true,
 	...rest
 }: FormTextEditorProps,
 ref: RefObject<ReactQuill>): JSX.Element => {
 	const { control, getValues } = useFormContext();
+
+	const path = `${formPath}.` ?? name;
 
 	return (
 		<>
@@ -33,7 +37,7 @@ ref: RefObject<ReactQuill>): JSX.Element => {
 						<TextEditor
 							{...rest}
 							{...field}
-							label={label ?? getLabel(getValues, name)}
+							label={label ?? getLabel(getValues, path)}
 							error={error?.message}
 							className={cn({ [cls.indents]: !rest.hidden })}
 						/>
@@ -43,7 +47,7 @@ ref: RefObject<ReactQuill>): JSX.Element => {
 					{...rest}
 					name={name}
 					ref={ref}
-					label={label ?? getLabel(getValues, name)}
+					label={label ?? getLabel(getValues, path)}
 					//error={error?.message}
 					className={cn({ [cls.indents]: !rest.hidden })}
 				/>

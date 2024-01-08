@@ -1,16 +1,16 @@
 import { Dispatch, FC, SetStateAction } from 'react';
 import cn from 'classnames';
 
-import { OptionValue, SelectItem } from '../Select/type';
+import { OptionValue } from '../Select/type';
 
 import cls from './Tabs.module.scss';
+
 export interface Tab <T extends OptionValue>{
-	id: number;
+	type: number;
 	title: string;
 	icon: FC<React.SVGProps<SVGSVGElement>>;
 	content?: () => JSX.Element;
 	buttonText: string;
-	dropdownChoices: SelectItem<T>[];
 }
 
 interface TabsProps<T extends OptionValue> {

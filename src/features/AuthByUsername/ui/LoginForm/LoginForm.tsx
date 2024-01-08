@@ -3,7 +3,7 @@ import { useSelector } from 'react-redux';
 import { AnyAction } from '@reduxjs/toolkit';
 import cn from 'classnames';
 
-import { Button, ButtonVariant } from 'shared/ui/Button/Button';
+import { Button, ButtonVariant } from 'shared/ui/Button';
 import { Input } from 'shared/ui/Input/ControlledInput';
 import { Text, TextTheme } from 'shared/ui/Text/Text';
 import { useAppDispatch } from 'shared/lib/hooks/useAppDispatch';

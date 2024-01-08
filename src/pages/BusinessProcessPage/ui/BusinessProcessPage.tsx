@@ -4,9 +4,9 @@ import BusinessProcessesIcon from 'shared/assets/icons/businessProcesses.svg';
 import CommunicationsIcon from 'shared/assets/icons/communications.svg';
 import { useToggle } from 'shared/lib/hooks/useToggle';
 import Table from 'shared/ui/Table/Table';
+import { TemplateType } from 'entities/Template';
 import { TabsContainer } from 'layouts/User';
 
-import { businessProcessOptions, communicationProcessOptions } from '../model/types/BusinessProcess';
 import { BusinessProcessModal } from './BusinessProcessModal/BusinessProcessModal';
 import { TemplateModal } from './TemplateModal/TemplateModal';
 import { initCommunicationColumns, initCommunicationRows, initialColumns, initialRows } from './constants';
@@ -15,18 +15,16 @@ import cls from './BusinessProcess.module.scss';
 
 const TABS = [
 	{
-		id: 0,
+		type: TemplateType.Business,
 		title: 'Бизнес-процессы',
 		icon: BusinessProcessesIcon,
 		buttonText: 'Добавить Бизнес-процесс',
-		dropdownChoices: businessProcessOptions,
 	},
 	{
-		id: 1,
+		type: TemplateType.Communications,
 		title: 'Коммуникации',
 		icon: CommunicationsIcon,
 		buttonText: 'Добавить Коммуникацию',
-		dropdownChoices: communicationProcessOptions,
 	}
 ];
 
@@ -37,8 +35,8 @@ export const BusinessProcessPage = () => {
 	const [isChooseElTypeModalOpen, toggleChooseElTypeModal] = useToggle(false);
 	const [isOpenTemplate, setOpenTemplate] = useToggle(false);
 
-	const columns = useMemo(() => activeTab.id === 0 ? initialColumns : initCommunicationColumns, [activeTab.id]);
-	const data = useMemo(() => activeTab.id === 0 ? initialRows : initCommunicationRows, [activeTab.id]);
+	const columns = useMemo(() => activeTab.type === TemplateType.Business ? initialColumns : initCommunicationColumns, [activeTab.type]);
+	const data = useMemo(() => activeTab.type === TemplateType.Business ? initialRows : initCommunicationRows, [activeTab.type]);
 
 	return (
 		<>
@@ -61,7 +59,7 @@ export const BusinessProcessPage = () => {
 				key={activeTab.title}
 				isOpen={isChooseElTypeModalOpen}
 				onClose={toggleChooseElTypeModal}
-				dropdownOptions={activeTab.dropdownChoices}
+				type={activeTab.type}
 				setOpenTemplate={setOpenTemplate}
 				setTemplateId={setTemplateId}
 				templateId={templateId}
@@ -69,7 +67,10 @@ export const BusinessProcessPage = () => {
 			<TemplateModal
 				key={templateId}
 				isOpen={isOpenTemplate}
-				onClose={setOpenTemplate}
+				onClose={() => {
+					setOpenTemplate();
+					setTemplateId(null);
+				}}
 				templateId={templateId}
 			/>
 		</>

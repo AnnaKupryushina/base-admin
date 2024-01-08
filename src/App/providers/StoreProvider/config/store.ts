@@ -7,6 +7,7 @@ import { loginReducer } from 'features/AuthByUsername';
 
 import { StateSchema, ThunkExtraArg } from './StateSchema';
 import { createReducerManager } from './reducerManager';
+import { templatesReducer } from 'entities/Template/model/slice/templatesSlice';
 
 export function createReduxStore(
 	initialState?: StateSchema,
@@ -17,6 +18,7 @@ export function createReduxStore(
 		user: userReducer,
 		loginForm: loginReducer,
 		template: templateReducer,
+		templatesPage: templatesReducer,
 	};
 
 	const reducerManager = createReducerManager(rootReducers);

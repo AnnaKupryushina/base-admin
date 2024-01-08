@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import cn from 'classnames';
 
-import { Button, ButtonVariant } from 'shared/ui/Button/Button';
+import { Button, ButtonVariant } from 'shared/ui/Button';
 import { getUserAuthData } from 'entities/User/model/selectors/getUserAuthData';
 import { userActions } from 'entities/User';
 import { LoginModal } from 'features/AuthByUsername';
@@ -10,7 +10,7 @@ import { LoginModal } from 'features/AuthByUsername';
 import cls from './Navbar.module.scss';
 
 interface NavBarProps {
-    className: string;
+	className: string;
 }
 
 export const Navbar = ({ className }: NavBarProps) => {

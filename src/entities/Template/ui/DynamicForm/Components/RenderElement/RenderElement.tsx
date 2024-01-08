@@ -2,9 +2,7 @@ import { Dispatch, SetStateAction, useState } from 'react';
 import cn from 'classnames';
 import { useFormContext } from 'react-hook-form';
 
-import { EditButtonIcon } from 'shared/ui/Button/IconButton/EditIconButton';
-import { DeleteButtonIcon } from 'shared/ui/Button/IconButton/DeleteIconButton';
-import { AddButtonIcon } from 'shared/ui/Button/IconButton/AddIconButton';
+import { EditButtonIcon, DeleteButtonIcon, AddButtonIcon } from 'shared/ui/Button';
 import { BlockPath } from 'shared/ui/Form';
 
 import { EditingContext } from '../context';
@@ -42,11 +40,11 @@ const RenderBlock = ({ path }: { path: string }) => {
 
 interface RenderBlockProps {
 	keyOfBlock: string;
-	onAddButtonClick?: (index: number) => void;
 	index: number;
-	setOrder: Dispatch<SetStateAction<string[]>>;
 	initialStatus: Status;
 	type: TemplateView;
+	onAddButtonClick?: (index: number) => void;
+	setOrder?: Dispatch<SetStateAction<string[]>>;
 }
 
 export const RenderElement = ({ keyOfBlock, onAddButtonClick, index, setOrder, initialStatus, type }: RenderBlockProps) => {

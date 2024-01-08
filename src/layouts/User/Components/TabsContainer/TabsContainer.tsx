@@ -1,6 +1,6 @@
 import { PropsWithChildren } from 'react';
 
-import { Button, ButtonSize, ButtonVariant } from 'shared/ui/Button/Button';
+import { Button, ButtonVariant } from 'shared/ui/Button';
 import { OptionValue } from 'shared/ui/Select/type';
 import Tabs, { Tab } from 'shared/ui/Tabs/Tabs';
 
@@ -34,7 +34,6 @@ export const TabsContainer = <T extends OptionValue,>({
 						<Button
 							className={cls.createButton}
 							variant={ButtonVariant.Contained}
-							size={ButtonSize.M}
 							onClick={onClick}
 						>
 							{activeTab.buttonText}

@@ -1,21 +1,14 @@
-import { useEffect, MouseEvent } from 'react';
+import { useEffect, MouseEvent, Fragment } from 'react';
 import { Link } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 
 import { useAppDispatch } from 'shared/lib/hooks/useAppDispatch';
 import { Route } from 'shared/configs/routes';
-import { DeleteButtonIcon } from 'shared/ui/Button/IconButton/DeleteIconButton';
-import { fetchTemplates, deleteTemplate } from 'entities/Template';
-import { getTemplates } from 'entities/Template/model/slice/templatesSlice';
-import { MainContainer } from 'layouts/User';
+import { DeleteButtonIcon } from 'shared/ui/Button';
+import { fetchTemplates, deleteTemplate, getTemplates, getTemplateslsIsLoading } from 'entities/Template';
+import { MainContainer, LoadingContainer } from 'layouts/User';
 
 import cls from './Templates.module.scss';
-
-// const templates = [
-// 	{ id: '1', title: '1', createdAt: '', type: '' },
-// 	{ id: '2', title: '2', createdAt: '', type: '' },
-// 	{ id: '3', title: '3', createdAt: '', type: '' },
-// ];
 
 const HEADER = {
 	title: 'Шаблоны',
@@ -37,21 +30,28 @@ export const TemplatesPage = () => {
 	return (
 		<MainContainer header={HEADER}>
 			<div className={cls.items}>
-				{templates.map(element => (
-					<Link
-						key={element.id}
-						className={cls.item}
-						to={`/${Route.Templates}/${element.id}`}
-					>
-						{element.title}
-						<DeleteButtonIcon
-							onClick={(event: MouseEvent) => {
-								event.preventDefault();
-								dispatch(deleteTemplate(element.id));
-							}}
-						/>
-					</Link>
-				))}
+				<LoadingContainer getElements={getTemplateslsIsLoading}>
+					<>
+						{templates.map(element => (
+							<Fragment key={element.id}>
+								<Link
+									className={cls.item}
+									to={`/${Route.Templates}/${element.id}`}
+								>
+									{element.title}
+									<DeleteButtonIcon
+										className={cls.delete}
+										onClick={(event: MouseEvent) => {
+											event.preventDefault();
+											dispatch(deleteTemplate(element.id));
+										}}
+									/>
+								</Link>
+								<hr className={cls.divider} />
+							</Fragment>
+						))}
+					</>
+				</LoadingContainer>
 			</div>
 		</MainContainer>
 	);

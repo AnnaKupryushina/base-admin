@@ -1,7 +1,6 @@
 import cn from 'classnames';
 
-import { Button, ButtonVsLink } from 'shared/ui/Button/ButtonVsLink/ButtonVsLink';
-import { ButtonVariant } from 'shared/ui/Button/Button';
+import { ButtonI, ButtonVsLink, ButtonVariant } from 'shared/ui/Button';
 
 import cls from './ContentHeader.module.scss';
 
@@ -11,8 +10,8 @@ export enum ContentHeaderTheme {
 
 export interface ContentHeaderProps {
 	title: string;
-	primaryButton?: Button;
-	secondaryButton?: Button;
+	primaryButton?: ButtonI;
+	secondaryButton?: ButtonI;
 	theme?: ContentHeaderTheme;
 	className?: string;
 }

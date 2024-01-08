@@ -1,12 +1,13 @@
-import { useFormContext } from 'react-hook-form';
+import { Controller, useFormContext } from 'react-hook-form';
 import cn from 'classnames';
 
 import { getSubstrBeforeLastDot } from 'shared/lib/helpers/string/getSubstrBeforeDot';
 import { OptionValue, SelectItem } from 'shared/ui/Select/type';
 
 import { Select, SelectProps } from '../../Select/UncontrolledSelect';
+import { Select as SelectC } from '../../Select/ControllesSelect';
 import { BlockPath } from '../types';
-import { getLabel, getValidation } from '../utils';
+import { getLabel } from '../utils';
 
 import cls from '../Form.module.scss';
 
@@ -15,25 +16,50 @@ export interface FormSelectProps<T extends OptionValue> extends Omit<SelectProps
 	label?: string;
 	options?: SelectItem<T>[];
 	isRegister?: boolean;
+	formPath?: string;
 }
 
 export const FormSelect = <T extends OptionValue>({
 	name,
 	label,
+	formPath,
 	options,
 	isRegister = true,
 	...rest
 }: FormSelectProps<T>): JSX.Element => {
-	const { getValues, register } = useFormContext();
+	const { getValues, register, control, trigger } = useFormContext();
+
+	const path = `${formPath}.` ?? name;
 
 	return (
-		<Select
-			{...rest}
-			{...isRegister ? register(name, getValidation(getValues, name)) : {}} //TODO fix as other
-			label={label ?? getLabel(getValues, name)}
-			options={options ?? getValues(`${getSubstrBeforeLastDot(name)}.${BlockPath.Options}`)}
-			//error={error?.message}
-			className={cn({ [cls.indents]: !rest.hidden })}
-		/>
+		isRegister
+			? <Controller
+				name={name}
+				control={control}
+				render={({ field, fieldState: { error } }) => {
+					return (
+						<SelectC
+							{...rest}
+							{...register(name)}
+							{...field}
+							label={label ?? getLabel(getValues, path)}
+							options={options ?? getValues(`${getSubstrBeforeLastDot(path)}.${BlockPath.Options}`)}
+							//error={error?.message}
+							className={cn({ [cls.indents]: !rest.hidden })}
+							onChange={(value: string) => {
+								field.onChange(value);
+								trigger();
+							}}
+						/>
+					);}}
+			/>
+			: <Select
+				{...rest}
+				label={label ?? getLabel(getValues, path)}
+				onChange={undefined}
+				options={options ?? getValues(`${getSubstrBeforeLastDot(path)}.${BlockPath.Options}`)}
+				//error={error?.message}
+				className={cn({ [cls.indents]: !rest.hidden })}
+			/>
 	);
 };

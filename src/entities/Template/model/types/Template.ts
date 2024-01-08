@@ -135,7 +135,7 @@ export type Block =
 export interface Template {
 	id: string;
 	title: string;
-	createdAt: Dayjs;
+	createdAt?: Dayjs;
 	order: string[];
 	fields: Record<string, Block>;
 }

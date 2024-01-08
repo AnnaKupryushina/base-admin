@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 
 import { Button, ButtonVariant } from '../Button';
 
-export interface Button {
+export interface ButtonI {
 	text: string;
 	onClick?: () => void;
 	route?: string;

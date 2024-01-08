@@ -1,6 +1,6 @@
 import cn from 'classnames';
 
-import { Button } from 'shared/ui/Button/Button';
+import { Button } from 'shared/ui/Button';
 
 import cls from './PageError.module.scss';
 

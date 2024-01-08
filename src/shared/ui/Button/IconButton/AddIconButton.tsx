@@ -1,6 +1,6 @@
 import cn from 'classnames';
 
-import { Button, ButtonProps, ButtonShape, ButtonSize, ButtonVariant } from 'shared/ui/Button/Button';
+import { Button, ButtonProps, ButtonShape, ButtonSize, ButtonVariant } from 'shared/ui/Button';
 import Add from 'shared/assets/icons/add.svg';
 
 import cls from './IconButton.module.scss';

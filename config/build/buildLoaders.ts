@@ -43,7 +43,7 @@ export function buildLoaders({ isDev }: BuildOptions): ModuleOptions['rules'] {
 		],
 	};
 
-	const typescriptLoader = {
+	const typescriptLoader = { //TODO change to babel if add jest
 		test: /\.tsx?$/,
 		use: [
 			{

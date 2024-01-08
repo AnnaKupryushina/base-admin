@@ -1,7 +1,7 @@
 import { MouseEventHandler, memo } from 'react';
 import cn from 'classnames';
 
-import { ButtonProps, ButtonSize, Button, ButtonShape, ButtonVariant } from 'shared/ui/Button/Button';
+import { ButtonProps, ButtonSize, Button, ButtonShape, ButtonVariant } from 'shared/ui/Button';
 import Trash from 'shared/assets/icons/delete.svg';
 
 import cls from './IconButton.module.scss';

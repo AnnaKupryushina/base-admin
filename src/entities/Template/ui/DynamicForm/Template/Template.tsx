@@ -4,10 +4,16 @@ import { BlockPath, FormInput } from 'shared/ui/Form';
 
 import { FieldsGroup } from './FieldsGroup';
 import { FormData } from '../../../model/types/FormData';
+import { Template as TemplateI } from '../../../model/types/Template';
 
 import cls from './Template.module.scss';
 
-export const Template = ({ methods }: { methods: UseFormReturn<FormData> }) => {
+interface TemplateProps {
+	methods: UseFormReturn<FormData>;
+	initialValues: TemplateI
+}
+
+export const Template = ({ methods, initialValues }: TemplateProps) => {
 	return (
 		<FormProvider {...methods}>
 			<div className={cls.container}>
@@ -16,7 +22,10 @@ export const Template = ({ methods }: { methods: UseFormReturn<FormData> }) => {
 					label='Введите название шаблона'
 					name={BlockPath.Title}
 				/>
-				<FieldsGroup className={cls.fieldsGroup} />
+				<FieldsGroup
+					className={cls.fieldsGroup}
+					initialValues={initialValues}
+				/>
 			</div>
 		</FormProvider>
 	);

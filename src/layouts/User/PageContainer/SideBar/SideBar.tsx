@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import cn from 'classnames';
 
-import { Button, ButtonSize } from 'shared/ui/Button/Button';
+import { Button, ButtonSize } from 'shared/ui/Button';
 import { AppLink } from 'shared/ui/Link/Link';
 import { Route } from 'shared/configs/routes';
 import Home from 'shared/assets/icons/home.svg';
@@ -63,7 +63,7 @@ export const SideBar = ({ className }: SidebarProps) => {
 			<Button
 				onClick={onToggle}
 				className={cls.collapsedBtn}
-				size={ButtonSize.M}
+				size={ButtonSize.S}
 			>
 				{collapsed ? '>' : '<'}
 			</Button>

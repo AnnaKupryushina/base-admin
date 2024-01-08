@@ -8,10 +8,10 @@ const mapRules = (dynamicValues: object, rule: Yup.AnyObject) => Object.keys(dyn
 
 const fieldsSchema = {
 	[BlockPath.Label]: Yup.string().required(REQUIRED_FIELD).max(255, MAX_LENGTH_255),
-	[BlockPath.Options]: Yup.array().when({
-		is: (a: []) => !!a,
-		then: (schema) => schema.min(1, MIN_LENGTH_1).required(REQUIRED_FIELD),
-	}),
+	// [BlockPath.Options]: Yup.array().when({
+	// 	is: (a: []) => !!a,
+	// 	then: (schema) => schema.min(1, MIN_LENGTH_1).required(REQUIRED_FIELD),
+	// }),
 };
 
 export const validationSchema = Yup.object({

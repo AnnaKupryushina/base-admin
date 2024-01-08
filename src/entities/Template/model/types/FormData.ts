@@ -1,7 +1,7 @@
-import { Block } from './Template';
+import { Block, Template } from './Template';
 
-export interface FormData {
-	title: string;
-	order: string[];
-	fields: Record<string, Block>
+export interface FormData extends Template {
+	values?: {
+		fields: Record<string, Block>;
+	}
 }

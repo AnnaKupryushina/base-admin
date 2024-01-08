@@ -1,12 +1,12 @@
 import cn from 'classnames';
 
 import { useTheme, Theme } from 'app/providers/ThemeProvider/ui/ThemeProvider';
-import { Button, ButtonSize, ButtonVariant } from 'shared/ui/Button/Button';
+import { Button, ButtonVariant } from 'shared/ui/Button';
 
 import cls from './ThemeSwitcher.module.scss';
 
 interface ThemeSwitcherProps {
-    className?: string;
+	className?: string;
 }
 
 export const ThemeSwitcher = ({ className }: ThemeSwitcherProps) => {
@@ -17,7 +17,6 @@ export const ThemeSwitcher = ({ className }: ThemeSwitcherProps) => {
 			onClick={toggleTheme}
 			className={cn(cls.themeSwitcher, className)}
 			variant={ButtonVariant.Clear}
-			size={ButtonSize.M}
 		>
 			{theme === Theme.Dark ? 'Dark theme' : 'Light theme'}
 		</Button>

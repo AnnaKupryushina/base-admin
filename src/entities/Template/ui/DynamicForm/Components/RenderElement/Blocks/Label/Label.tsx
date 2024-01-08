@@ -33,7 +33,8 @@ export const Label = ({
 		<>
 			<FormMultiSelect
 				{ ...restProps }
-				name={`${name}.${BlockPath.Value}`}
+				name={`${BlockPath.Values}.${name}`}
+				formPath={name}
 				label={Labels.ChooseLabels}
 				initialOptions={[]}
 				isMulti={true}

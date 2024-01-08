@@ -1,7 +1,7 @@
 import cn from 'classnames';
 
 import EditIcon from 'shared/assets/icons/edit.svg';
-import { ButtonProps, ButtonSize, Button, ButtonShape, ButtonVariant } from 'shared/ui/Button/Button';
+import { ButtonProps, ButtonSize, Button, ButtonShape, ButtonVariant } from 'shared/ui/Button';
 
 import cls from './IconButton.module.scss';
 

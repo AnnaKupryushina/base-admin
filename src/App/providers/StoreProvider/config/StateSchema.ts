@@ -10,9 +10,7 @@ export interface StateSchema {
 	user: UserSchema;
 	loginForm?: LoginScheme;
 	template?: TemplateSchema;
-	templatesPage: {
-		templates: TemplatesSchema;
-	}
+	templatesPage: TemplatesSchema;
 }
 
 export type StateSchemaKey = keyof StateSchema;

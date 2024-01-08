@@ -36,7 +36,8 @@ export const Input = ({
 		<>
 			<FormInput
 				{ ...restProps }
-				name={`${name}.${BlockPath.Value}`}
+				name={`${BlockPath.Values}.${name}`}
+				formPath={name}
 				type={getBlockType[type]}
 				hidden={status === Status.Editing}
 				readOnly={status === Status.Preview}
