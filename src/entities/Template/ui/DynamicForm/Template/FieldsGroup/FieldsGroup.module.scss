@@ -1,69 +1,14 @@
-.form { //TODO check styles after connect to backend
-    // .block {
-    //     position: relative;
-    //     width: 395px;
-    //     display: flex;
-    //     flex-direction: column;
-    // }
-
-    // .block.isEditing {
-    //     margin: 24px 0;
-    // }
-
-    // .block:hover {
-    //     background-color: var(--middle-light-color);
-    //     border-radius: 8px;
-
-    //     .edit {
-    //         opacity: 1;
-    //     }
-    // }
-
-    .buttonContainer {
-        position: relative;
-        display: flex;
-        justify-content: center;
-    }
+.buttonContainer {
+    position: relative;
+    display: flex;
+    justify-content: center;
 }
-
-// .edit {
-//     position: absolute;
-//     top: -3px;
-//     right: -4px;
-//     opacity: 0;
-// }
-
-.isEditing .edit {
-    opacity: 1;
-}
-
-// .delete {
-//     position: absolute;
-// }
 
 .add {
     z-index: 0;
-    
-    &_inner {
-        display: flex !important;
-        margin: 5px auto !important;
-    }
-
-    &_outer {
-        position: absolute !important;
-        left: -17px;
-        bottom: -30px;
-    }
-}
-
-.addBefore {
-    top: -28px;
-    bottom: unset;
-}
-
-.isEditing {
-    background-color: rgba(var(--accent-color-transparent), 0.2) !important;
-    border-radius: 8px;
+    position: absolute;
+    left: -17px;
+    bottom: -30px;
 }
 
 .error {

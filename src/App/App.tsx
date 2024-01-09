@@ -5,7 +5,7 @@ import { ThemeProvider } from './providers/ThemeProvider/ui/ThemeProvider';
 import { ErrorBoundary } from './providers/ErrorBoundary';
 import { StoreProvider } from './providers/StoreProvider';
 
-//import 'react-notifications-component/dist/theme.css';
+import 'react-notifications-component/dist/theme.css';
 
 export const App = () => {
 	return (

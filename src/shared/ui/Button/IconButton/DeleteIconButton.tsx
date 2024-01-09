@@ -19,7 +19,7 @@ export const DeleteButtonIcon = memo(({
 	return (
 		<Button
 			{...restProps}
-			className={cn(cls.delete, className)}
+			className={cn(cls.iconButton, cls.delete, className)}
 			onClick={onClick}
 			aria-label='delete'
 			size={ButtonSize.XS}

@@ -7,7 +7,7 @@ import cls from './IconButton.module.scss';
 
 interface AddButtonIconProps extends ButtonProps {
 	onClick: () => void;
-	className: string;
+	className?: string;
 }
 
 export const AddButtonIcon = ({
@@ -18,7 +18,7 @@ export const AddButtonIcon = ({
 	return (
 		<Button
 			{...restProps}
-			className={cn(cls.add, className)}
+			className={cn(cls.iconButton, cls.add, className)}
 			onClick={onClick}
 			aria-label='add'
 			size={ButtonSize.XS}

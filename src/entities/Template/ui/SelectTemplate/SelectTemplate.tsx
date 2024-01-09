@@ -3,8 +3,8 @@ import { useSelector } from 'react-redux';
 
 import { useAppDispatch } from 'shared/lib/hooks/useAppDispatch';
 import { Select } from 'shared/ui/Select/ControllesSelect';
-import { TemplateType } from 'entities/Template/model/types/Type';
 
+import { TemplateType } from '../../model/types/Type';
 import { getTemplatesSelect } from '../../model/slice/templatesSlice';
 import { fetchTemplates } from '../../model/services/fetchTemplates';
 

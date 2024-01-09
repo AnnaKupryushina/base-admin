@@ -8,7 +8,7 @@ export interface ButtonI {
 	route?: string;
 }
 
-export const ButtonVsLink = ({ buttonInfo, variant }: { buttonInfo: Button, variant: ButtonVariant }) => {
+export const ButtonVsLink = ({ buttonInfo, variant }: { buttonInfo: ButtonI, variant: ButtonVariant }) => {
 	return (
 		buttonInfo &&
 			<>

@@ -45,12 +45,12 @@ export const FieldsGroup = ({ className, initialValues }: { className: string, i
 
 	return (
 		<>
-			<div className={cn(cls.form, className)}>
+			<div className={className}>
 				{/* <ScrollToError /> */}
 				{!hasItems &&
 					<div className={cls.buttonContainer}>
 						<AddButtonIcon
-							className={cn(cls.add, `add_${hasItems ? 'outer' : 'inner'}`)}
+							className={cls.add}
 							onClick={() => onAddButtonClick(-1)}
 						/>
 					</div>

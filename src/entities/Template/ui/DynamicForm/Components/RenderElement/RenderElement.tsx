@@ -58,7 +58,7 @@ export const RenderElement = ({ keyOfBlock, onAddButtonClick, index, setOrder, i
 		<EditingContext.Provider value={{ status, index, setOrder, type }} key={keyOfBlock}>
 			<div className={cn(cls.block, { [cls.isEditing]: status === Status.Editing })}>
 				<AddButtonIcon
-					className={cn(cls.addBefore, 'add_outer')} //TODO check add button classes
+					className={cls.add}
 					onClick={() => onAddButtonClick?.(index - 1)}
 					hidden={status !== Status.Editing}
 				/>
@@ -77,7 +77,7 @@ export const RenderElement = ({ keyOfBlock, onAddButtonClick, index, setOrder, i
 					hidden={status !== Status.Editing}
 				/>
 				<AddButtonIcon
-					className={cn(cls.add, 'add_outer')}
+					className={cls.add}
 					onClick={() => onAddButtonClick?.(index)}
 					hidden={status !== Status.Editing}
 				/>

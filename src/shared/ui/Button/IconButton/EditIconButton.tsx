@@ -18,7 +18,7 @@ export const EditButtonIcon = ({
 	return (
 		<Button
 			{...restProps}
-			className={cn(cls.edit, className)}
+			className={cn(cls.iconButton, cls.edit, className)}
 			onClick={onClick}
 			aria-label='edit'
 			size={ButtonSize.XS}
