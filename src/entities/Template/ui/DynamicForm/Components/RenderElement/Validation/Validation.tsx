@@ -1,7 +1,6 @@
 import { useContext } from 'react';
 
-import { FormCheckBox } from 'shared/ui/Form';
-import { ValidationPath } from 'shared/ui/Form/types';
+import { FormCheckBox, ValidationPath } from 'shared/ui/Form';
 
 import { EditingContext } from '../../context';
 import { Status, TemplateView } from '../../../../../model/types/Status';

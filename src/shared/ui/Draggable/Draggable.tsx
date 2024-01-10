@@ -9,14 +9,15 @@ interface DraggableProps<T> extends DragDropState<T> {
 	index: number;
 	tag?: keyof JSX.IntrinsicElements;
 	className?: string;
+	role?: string;
 }
 
 export const Draggable = <T, >({ index, tag: CustomTag, className, children, ...rest }: PropsWithChildren<DraggableProps<T>>) => {
-	const { draggedIndex, onDragStart, onDragOver, onDragEnd } = rest;
+	const { draggedIndex, onDragStart, onDragOver, onDragEnd, role } = rest;
 
 	return (
 		<CustomTag
-			{...rest}
+			role={role}
 			className={cn(cls.draggable, className, { [cls.dragged]: draggedIndex === index })}
 			onDragStart={(e) => onDragStart(e, index)}
 			onDragOver={(e) => onDragOver(e, index)}

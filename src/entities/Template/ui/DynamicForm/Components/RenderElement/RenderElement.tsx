@@ -2,9 +2,7 @@ import { Dispatch, SetStateAction, useState } from 'react';
 import cn from 'classnames';
 import { useFormContext } from 'react-hook-form';
 
-import { EditButtonIcon } from 'shared/ui/Button/IconButton/EditIconButton';
-import { DeleteButtonIcon } from 'shared/ui/Button/IconButton/DeleteIconButton';
-import { AddButtonIcon } from 'shared/ui/Button/IconButton/AddIconButton';
+import { EditButtonIcon, DeleteButtonIcon, AddButtonIcon } from 'shared/ui/Button';
 import { BlockPath } from 'shared/ui/Form';
 
 import { EditingContext } from '../context';
@@ -42,11 +40,11 @@ const RenderBlock = ({ path }: { path: string }) => {
 
 interface RenderBlockProps {
 	keyOfBlock: string;
-	onAddButtonClick?: (index: number) => void;
 	index: number;
-	setOrder: Dispatch<SetStateAction<string[]>>;
 	initialStatus: Status;
 	type: TemplateView;
+	onAddButtonClick?: (index: number) => void;
+	setOrder?: Dispatch<SetStateAction<string[]>>;
 }
 
 export const RenderElement = ({ keyOfBlock, onAddButtonClick, index, setOrder, initialStatus, type }: RenderBlockProps) => {
@@ -60,7 +58,7 @@ export const RenderElement = ({ keyOfBlock, onAddButtonClick, index, setOrder, i
 		<EditingContext.Provider value={{ status, index, setOrder, type }} key={keyOfBlock}>
 			<div className={cn(cls.block, { [cls.isEditing]: status === Status.Editing })}>
 				<AddButtonIcon
-					className={cn(cls.addBefore, 'add_outer')} //TODO check add button classes
+					className={cls.add}
 					onClick={() => onAddButtonClick?.(index - 1)}
 					hidden={status !== Status.Editing}
 				/>
@@ -79,7 +77,7 @@ export const RenderElement = ({ keyOfBlock, onAddButtonClick, index, setOrder, i
 					hidden={status !== Status.Editing}
 				/>
 				<AddButtonIcon
-					className={cn(cls.add, 'add_outer')}
+					className={cls.add}
 					onClick={() => onAddButtonClick?.(index)}
 					hidden={status !== Status.Editing}
 				/>

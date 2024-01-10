@@ -21,7 +21,7 @@ const useDragDrop = <T>(initialItems: T[]): DragDropState<T> => {
 		setItems(initialItems);
 	}, [initialItems]);
 
-	const onDragStart = (e: React.DragEvent, index: number) => {
+	const onDragStart = (_: React.DragEvent, index: number) => {
 		setDraggedIndex(index);
 	};
 

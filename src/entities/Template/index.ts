@@ -1,13 +1,16 @@
-export type { Template as TemplateType } from './model/types/Template';
+export type { Template as TemplateI } from './model/types/Template';
+export { TemplateType } from './model/types/Type';
 export type { TemplateSchema } from './model/types/TemplateSchema';
-export { FormData } from './model/types/FormData';
+export { type FormData } from './model/types/FormData';
 
-export { createTemplate } from './model/services/createTemplate';
-export { fetchTemplate } from './model/services/fetchTemplate';
 export { fetchTemplates } from './model/services/fetchTemplates';
 export { deleteTemplate } from './model/services/deleteTemplate';
-export { getTemplate } from './model/selectors';
+export { getTemplates, templatesReducer } from './model/slice/templatesSlice';
+export { getTemplateslsIsLoading, getTemplatelsIsLoading } from './model/selectors';
 
 export { Template } from './ui/DynamicForm/Template/Template';
 export { Implementation } from './ui/DynamicForm/Implementation/Implementation';
 export { validationSchema, useYupValidationResolver } from './ui/DynamicForm/Template/FieldsGroup/validationSchema';
+export { SelectTemplate } from './ui/SelectTemplate/SelectTemplate';
+export { useTemplate } from './ui/DynamicForm/useTemplate';
+export { useDocument } from './ui/DynamicForm/useDocument';

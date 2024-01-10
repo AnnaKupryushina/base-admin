@@ -2,7 +2,7 @@ import { createEntityAdapter, createSelector, createSlice, PayloadAction } from 
 
 import { StateSchema } from 'app/providers/StoreProvider/config/StateSchema';
 
-import { fetchTemplates } from '../services/fetchTemplates';
+import { fetchTemplates, Templates } from '../services/fetchTemplates';
 import { Template } from '../types/Template';
 import { TemplatesSchema } from '../types/TemplateSchema';
 
@@ -11,6 +11,33 @@ const initial: TemplatesSchema = {
 	error: undefined,
 	ids: [],
 	entities: {},
+	pageable: {
+		pageable: {
+			pageNumber: 0,
+			pageSize: 0,
+			sort: {
+				empty: false,
+				unsorted: false,
+				sorted: false
+			},
+			offset: 0,
+			paged: false,
+			unpaged: false
+		},
+		totalPages: 0,
+		totalElements: 0,
+		last: false,
+		size: 0,
+		number: 0,
+		sort: {
+			empty: false,
+			unsorted: false,
+			sorted: false
+		},
+		numberOfElements: 0,
+		first: false,
+		empty: false
+	}
 };
 
 const templatesAdapter = createEntityAdapter<Template>({
@@ -20,7 +47,7 @@ const templatesAdapter = createEntityAdapter<Template>({
 const initialState = templatesAdapter.getInitialState<TemplatesSchema>(initial);
 
 export const getTemplates = templatesAdapter.getSelectors<StateSchema>(
-	(state: StateSchema) => state.templatesPage?.templates || templatesAdapter.getInitialState()
+	(state: StateSchema) => state.templatesPage || templatesAdapter.getInitialState()
 );
 
 export const getTemplatesSelect = createSelector(
@@ -40,10 +67,11 @@ const templatesSlice = createSlice({
 			})
 			.addCase(fetchTemplates.fulfilled, (
 				state,
-				action: PayloadAction<Template[]>,
+				action: PayloadAction<Templates>,
 			) => {
 				state.isLoading = false;
-				templatesAdapter.setAll(state, action.payload);
+				state.pageable = action.payload;
+				templatesAdapter.setAll(state, action.payload.content);
 			})
 			.addCase(fetchTemplates.rejected, (state, action) => {
 				state.isLoading = false;

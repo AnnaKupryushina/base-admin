@@ -5,7 +5,7 @@ import { useDispatch } from 'react-redux';
 import { routes } from 'shared/configs/routes';
 import { Loader } from 'shared/ui/Loader';
 import { userActions } from 'entities/User';
-import { Container } from 'widgets/Container';
+import { Container } from 'layouts/User';
 
 export const AppRouter = () => {
 	const dispatch = useDispatch();

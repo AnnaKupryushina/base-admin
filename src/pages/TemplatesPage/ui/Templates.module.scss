@@ -1,12 +1,29 @@
 
 .items {
     width: 100%;
-    cursor: pointer;
 }
 
 .item {
     position: relative;
-    margin: 15px;
+    padding: 15px;
     text-decoration: none;
-    display: block;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: var(--dark-color);
+    cursor: pointer;
+
+    &:hover {
+        color: rgba(var(--accent-color-transparent), .9); 
+        background-color: rgba(var(--dark-color-transparent), .02);
+        font-weight: 700;
+    }
+}
+
+.divider {
+    border-color: rgba(var(--dark-color-transparent), .04);
+}
+
+.delete {
+    top: unset;
 }

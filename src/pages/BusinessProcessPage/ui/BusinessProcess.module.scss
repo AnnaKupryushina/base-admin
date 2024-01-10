@@ -1,0 +1,17 @@
+.dropdownItem {
+    cursor: pointer;
+
+    &:hover {
+        background-color: var(--middle-light-color);
+    }
+}
+
+.tableContainer {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.scrollContainer {
+    overflow-x: auto;
+    max-width: 100%;
+}  

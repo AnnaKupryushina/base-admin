@@ -6,4 +6,4 @@ export { FormRadioGroup } from './RadioGroup/FormRadioGroup';
 export { FormSelect } from './Select/FormSelect';
 export { FormSelect as ControlledFormSelect } from './Select/ControlledFormSelect';
 export { FormTextEditor } from './TextEditor/FormTextEditor';
-export { BlockPath } from './types';
+export { BlockPath, ValidationPath } from './types';

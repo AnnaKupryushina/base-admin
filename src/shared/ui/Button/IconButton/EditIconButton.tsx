@@ -1,12 +1,12 @@
 import cn from 'classnames';
 
 import EditIcon from 'shared/assets/icons/edit.svg';
-import { ButtonProps, ButtonSize, Button, ButtonShape, ButtonVariant } from 'shared/ui/Button/Button';
+import { ButtonProps, ButtonSize, Button, ButtonShape, ButtonVariant } from 'shared/ui/Button';
 
 import cls from './IconButton.module.scss';
 
 export interface EditButtonIconProps extends Omit<ButtonProps, 'name'> {
-    onClick?: () => void;
+	onClick?: () => void;
 	className?: string;
 }
 
@@ -18,14 +18,14 @@ export const EditButtonIcon = ({
 	return (
 		<Button
 			{...restProps}
-			className={cn(cls.edit, className)}
+			className={cn(cls.iconButton, cls.edit, className)}
 			onClick={onClick}
 			aria-label='edit'
 			size={ButtonSize.XS}
 			shape={ButtonShape.Circle}
 			variant={ButtonVariant.Outlined}
 		>
-			<EditIcon />
+			<EditIcon width={24} height={24} />
 		</Button>
 	);
 };

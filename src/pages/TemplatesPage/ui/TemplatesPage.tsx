@@ -1,25 +1,21 @@
-import { useEffect, MouseEvent } from 'react';
+import { useEffect, MouseEvent, Fragment } from 'react';
 import { Link } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 
 import { useAppDispatch } from 'shared/lib/hooks/useAppDispatch';
-import { ContentHeader, Content, Container } from 'shared/ui/Content';
 import { Route } from 'shared/configs/routes';
-import { DeleteButtonIcon } from 'shared/ui/Button/IconButton/DeleteIconButton';
-import { fetchTemplates, deleteTemplate } from 'entities/Template';
-import { getTemplates } from 'entities/Template/model/slice/templatesSlice';
+import { DeleteButtonIcon } from 'shared/ui/Button';
+import { fetchTemplates, deleteTemplate, getTemplates, getTemplateslsIsLoading } from 'entities/Template';
+import { MainContainer, LoadingContainer } from 'layouts/User';
 
 import cls from './Templates.module.scss';
 
-// const templates = [
-// 	{ id: '1', title: '1', createdAt: '', type: '' },
-// 	{ id: '2', title: '2', createdAt: '', type: '' },
-// 	{ id: '3', title: '3', createdAt: '', type: '' },
-// ];
-
-const PRIMARY_BUTTON = {
-	text: 'Добавить шаблон',
-	route: '0',
+const HEADER = {
+	title: 'Шаблоны',
+	primaryButton: {
+		text: 'Добавить шаблон',
+		route: '0',
+	},
 };
 
 export const TemplatesPage = () => {
@@ -31,32 +27,32 @@ export const TemplatesPage = () => {
 		dispatch(fetchTemplates());
 	}, [dispatch]);
 
-
 	return (
-		<Container>
-			<ContentHeader
-				title='Шаблоны'
-				primaryButton={PRIMARY_BUTTON}
-			/>
-			<Content>
-				<div className={cls.items}>
-					{templates.map(element => (
-						<Link
-							key={element.id}
-							className={cls.item}
-							to={`/${Route.Templates}/${element.id}`}
-						>
-							{element.title}
-							<DeleteButtonIcon
-								onClick={(event: MouseEvent) => {
-									event.preventDefault();
-									dispatch(deleteTemplate(element.id));
-								}}
-							/>
-						</Link>
-					))}
-				</div>
-			</Content>
-		</Container>
+		<MainContainer header={HEADER}>
+			<div className={cls.items}>
+				<LoadingContainer getElements={getTemplateslsIsLoading}>
+					<>
+						{templates.map(element => (
+							<Fragment key={element.id}>
+								<Link
+									className={cls.item}
+									to={`/${Route.Templates}/${element.id}`}
+								>
+									{element.title}
+									<DeleteButtonIcon
+										className={cls.delete}
+										onClick={(event: MouseEvent) => {
+											event.preventDefault();
+											dispatch(deleteTemplate(element.id));
+										}}
+									/>
+								</Link>
+								<hr className={cls.divider} />
+							</Fragment>
+						))}
+					</>
+				</LoadingContainer>
+			</div>
+		</MainContainer>
 	);
 };

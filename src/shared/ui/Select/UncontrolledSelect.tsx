@@ -2,9 +2,9 @@ import { SelectHTMLAttributes, RefObject, forwardRef, useState } from 'react';
 import cn from 'classnames';
 
 import { OptionValue, SelectItem } from './type';
+import { Error } from '../Error/Error';
 
 import cls from './Select.module.scss';
-import { Error } from '../Error/Error';
 
 export enum SelectTheme {
 	Clear = 'clear',

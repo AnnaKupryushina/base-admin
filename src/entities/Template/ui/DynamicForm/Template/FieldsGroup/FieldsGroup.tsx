@@ -4,7 +4,7 @@ import { useFormContext } from 'react-hook-form';
 
 import { useToggle } from 'shared/lib/hooks/useToggle';
 import { getKey } from 'shared/lib/helpers/getKey';
-import { AddButtonIcon } from 'shared/ui/Button/IconButton/AddIconButton';
+import { AddButtonIcon } from 'shared/ui/Button';
 import { BlockPath } from 'shared/ui/Form';
 import { Error } from 'shared/ui/Error/Error';
 import { useDragDrop } from 'shared/lib/hooks/useDragDrop';
@@ -13,13 +13,14 @@ import { Draggable } from 'shared/ui/Draggable/Draggable';
 import { ChooseElementTypeModal } from './ChooseElementModal/ChooseElementTypeModal';
 import { RenderElement } from '../../Components/RenderElement/RenderElement';
 import { Status, TemplateView } from '../../../../model/types/Status';
+import { Template } from '../../../../model/types/Template';
 
 import cls from './FieldsGroup.module.scss';
 
-export const FieldsGroup = ({ className }: { className: string }) => {
+export const FieldsGroup = ({ className, initialValues }: { className: string, initialValues: Template }) => {
 	const { register, setValue, formState: { errors } } = useFormContext();
 
-	const [order, setOrder] = useState<string[]>([]);
+	const [order, setOrder] = useState<string[]>(initialValues.order);
 	const [newBlockKey, setNewBlockKey] = useState('');
 	const [index, setIndex] = useState<number>(order.length);
 
@@ -44,18 +45,18 @@ export const FieldsGroup = ({ className }: { className: string }) => {
 
 	return (
 		<>
-			<div className={cn(cls.form, className)}>
+			<div className={className}>
 				{/* <ScrollToError /> */}
 				{!hasItems &&
 					<div className={cls.buttonContainer}>
 						<AddButtonIcon
-							className={cn(cls.add, `add_${hasItems ? 'outer' : 'inner'}`)}
+							className={cls.add}
 							onClick={() => onAddButtonClick(-1)}
 						/>
 					</div>
 				}
 				{draggable.items.map((keyOfBlock, index) => (
-					<Draggable tag='div' key={keyOfBlock}  index={index} {...draggable}>
+					<Draggable tag='div' key={keyOfBlock} index={index} {...draggable}>
 						<RenderElement
 							keyOfBlock={keyOfBlock}
 							onAddButtonClick={onAddButtonClick}
@@ -72,7 +73,7 @@ export const FieldsGroup = ({ className }: { className: string }) => {
 					setOrder={setOrder}
 					isOpen={isOpen}
 					setToggle={toggleIsOpen}
-					key={isOpen.toString()}
+					key={String(isOpen)}
 				/>
 			</div>
 			{!hasItems &&

@@ -14,17 +14,21 @@ export interface FormSelectProps extends CreatableSelectProps {
 	hidden: boolean;
 	isMulti?: boolean;
 	isRegister?: boolean;
+	formPath?: string;
 }
 
 const FormMultiSelectBase = ({
 	name,
 	label,
+	formPath,
 	hidden,
 	isRegister = true,
 	...rest
 }: FormSelectProps,
 ref: RefObject<Select>): JSX.Element => {
 	const { control, getValues, trigger } = useFormContext();
+
+	const path = `${formPath}.` ?? name;
 
 	return (
 		<>
@@ -41,7 +45,7 @@ ref: RefObject<Select>): JSX.Element => {
 								field.onChange(value);
 								trigger();
 							}}
-							label={label ?? getLabel(getValues, name)}
+							label={label ?? getLabel(getValues, path)}
 							error={error?.message}
 							className={cn({ [cls.indents]: !hidden })}
 							hidden={hidden}
@@ -51,7 +55,7 @@ ref: RefObject<Select>): JSX.Element => {
 				: <CreatableSelect
 					{...rest}
 					ref={ref}
-					label={label ?? getLabel(getValues, name)}
+					label={label ?? getLabel(getValues, path)}
 					//error={error?.message}
 					className={cn({ [cls.indents]: !hidden })}
 					hidden={hidden}

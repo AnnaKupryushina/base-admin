@@ -5,8 +5,8 @@ import { USER_LOCAL_STORAGE_KEY } from 'shared/const/localstorage';
 import { User, userActions } from 'entities/User';
 
 interface LoginByUsernameProps {
-    userName: string;
-    password: string;
+	userName: string;
+	password: string;
 }
 
 export const loginByUsername = createAsyncThunk<User, LoginByUsernameProps, { rejectValue: string }>(

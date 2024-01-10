@@ -19,11 +19,11 @@ export function buildWebpackConfig(options: BuildOptions): webpack.Configuration
 			publicPath: '/',
 		},
 		module: {
-			rules: buildLoaders(),
+			rules: buildLoaders(options),
 		},
 		resolve: buildResolvers(options),
 		plugins: buildPlugins(options),
-		devtool: isDev ? 'inline-source-map' : undefined,
+		devtool: isDev ? 'eval-source-map' : 'source-map',
 		devServer: isDev ? buildDevServer(options) : undefined,
 	};
 }

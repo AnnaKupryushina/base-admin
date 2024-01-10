@@ -13,7 +13,11 @@ const initialState: TemplateSchema = {
 export const templateSlice = createSlice({
 	name: 'template',
 	initialState,
-	reducers: {},
+	reducers: {
+		reset(state) {
+			state.data = undefined;
+		},
+	},
 	extraReducers: (builder) => {
 		builder
 			.addCase(fetchTemplate.pending, (state) => {

@@ -1,0 +1,11 @@
+.select {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 16px;
+}
+
+.buttonsContainer {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+}

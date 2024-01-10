@@ -1,0 +1,44 @@
+import cn from 'classnames';
+
+import { ButtonI, ButtonVsLink, ButtonVariant } from 'shared/ui/Button';
+
+import cls from './ContentHeader.module.scss';
+
+export enum ContentHeaderTheme {
+	Default = 'default',
+}
+
+export interface ContentHeaderProps {
+	title: string;
+	primaryButton?: ButtonI;
+	secondaryButton?: ButtonI;
+	theme?: ContentHeaderTheme;
+	className?: string;
+}
+
+export const ContentHeader = ({
+	className,
+	title,
+	primaryButton,
+	secondaryButton,
+	theme = ContentHeaderTheme.Default,
+}: ContentHeaderProps) => {
+	return (
+		<div className={cn(cls.contentHeader, className, cls[theme])}>
+			{title &&
+				<div className={cls.title}>{title}</div>
+			}
+			<div className={cls.buttons}>
+				<ButtonVsLink
+					buttonInfo={secondaryButton}
+					variant={ButtonVariant.Outlined}
+				/>
+				<ButtonVsLink
+					buttonInfo={primaryButton}
+					variant={ButtonVariant.Contained}
+				/>
+			</div>
+		</div>
+	);
+};
+
