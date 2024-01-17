@@ -43,7 +43,7 @@ export const FormSelect = <T extends OptionValue>({
 							{...register(name)}
 							{...field}
 							label={label ?? getLabel(getValues, path)}
-							options={options ?? getValues(`${getSubstrBeforeLastDot(path)}.${BlockPath.Options}`)}
+							options={options ?? ['', ...getValues(`${getSubstrBeforeLastDot(path)}.${BlockPath.Options}`)]}
 							//error={error?.message}
 							className={cn({ [cls.indents]: !rest.hidden })}
 							onChange={(value: string) => {
@@ -57,7 +57,7 @@ export const FormSelect = <T extends OptionValue>({
 				{...rest}
 				label={label ?? getLabel(getValues, path)}
 				onChange={undefined}
-				options={options ?? getValues(`${getSubstrBeforeLastDot(path)}.${BlockPath.Options}`)}
+				options={options ?? ['', ...getValues(`${getSubstrBeforeLastDot(path)}.${BlockPath.Options}`)]}
 				//error={error?.message}
 				className={cn({ [cls.indents]: !rest.hidden })}
 			/>
