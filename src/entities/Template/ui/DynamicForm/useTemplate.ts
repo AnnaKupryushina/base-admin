@@ -12,7 +12,7 @@ import { fetchTemplate } from '../../model/services/fetchTemplate';
 import { templateSlice } from '../../model/slice/templateSlice';
 import { updateTemplate } from '../../model/services/updateTemplate';
 import { createTemplate } from '../../model/services/createTemplate';
-import { Template } from 'entities/Template/model/types/Template';
+import { Template } from '../../model/types/Template';
 
 export const FORM_CONFIG: {
 	mode: UseFormProps['mode'];

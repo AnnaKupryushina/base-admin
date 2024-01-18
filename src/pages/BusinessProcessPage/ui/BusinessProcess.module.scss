@@ -6,12 +6,10 @@
     }
 }
 
-.tableContainer {
-    width: 100%;
-    overflow-x: auto;
+.header {
+    display: flex;
+    justify-content: flex-end;
+    align-items: end;
+    gap: 15px;
+    margin: 20px;
 }
-
-.scrollContainer {
-    overflow-x: auto;
-    max-width: 100%;
-}  

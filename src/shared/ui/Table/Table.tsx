@@ -11,9 +11,8 @@ interface Column {
 	accessor: string;
 }
 
-interface Row {
+interface Row extends Record<string, string | number> {
 	id: string;
-	[key: string]: string | number;
 }
 
 interface TableProps {

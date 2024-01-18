@@ -1,15 +1,15 @@
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 
 import BusinessProcessesIcon from 'shared/assets/icons/businessProcesses.svg';
 import CommunicationsIcon from 'shared/assets/icons/communications.svg';
 import { useToggle } from 'shared/lib/hooks/useToggle';
-import Table from 'shared/ui/Table/Table';
-import { TemplateType } from 'entities/Template';
+import { Button, ButtonVariant } from 'shared/ui/Button';
+import { SelectTemplate, TemplateType, DocumentsTable } from 'entities/Template';
+
 import { TabsContainer } from 'layouts/User';
 
 import { BusinessProcessModal } from './BusinessProcessModal/BusinessProcessModal';
 import { TemplateModal } from './TemplateModal/TemplateModal';
-import { initCommunicationColumns, initCommunicationRows, initialColumns, initialRows } from './constants';
 
 import cls from './BusinessProcess.module.scss';
 
@@ -31,12 +31,10 @@ const TABS = [
 export const BusinessProcessPage = () => {
 	const [activeTab, setActive] = useState(TABS[0]);
 	const [templateId, setTemplateId] = useState<string | null>(null);
+	const [templateIdForList, setTemplateIdForList] = useState<string | null>(null);
 
 	const [isChooseElTypeModalOpen, toggleChooseElTypeModal] = useToggle(false);
 	const [isOpenTemplate, setOpenTemplate] = useToggle(false);
-
-	const columns = useMemo(() => activeTab.type === TemplateType.Business ? initialColumns : initCommunicationColumns, [activeTab.type]);
-	const data = useMemo(() => activeTab.type === TemplateType.Business ? initialRows : initCommunicationRows, [activeTab.type]);
 
 	return (
 		<>
@@ -44,25 +42,36 @@ export const BusinessProcessPage = () => {
 				tabs={TABS}
 				activeTab={activeTab}
 				setActive={setActive}
-				onClick={toggleChooseElTypeModal}
 			>
-				<div className={cls.tableContainer}> {/* TODO move inside shared component? */}
-					<div className={cls.scrollContainer}>
-						<Table
-							tableColumns={columns}
-							data={data}
+				<>
+					<div className={cls.header}>
+						<SelectTemplate
+							className={cls.select}
+							value={templateIdForList}
+							setValue={setTemplateIdForList}
+							type={activeTab.type}
 						/>
+						<div className={cls.createButtonContainer}>
+							<Button
+								className={cls.createButton}
+								variant={ButtonVariant.Contained}
+								onClick={toggleChooseElTypeModal}
+							>
+								{activeTab.buttonText}
+							</Button>
+						</div>
 					</div>
-				</div>
+					<DocumentsTable
+						templateId={templateIdForList}
+					/>
+				</>
 			</TabsContainer>
 			<BusinessProcessModal
-				key={activeTab.title}
 				isOpen={isChooseElTypeModalOpen}
 				onClose={toggleChooseElTypeModal}
 				type={activeTab.type}
 				setOpenTemplate={setOpenTemplate}
 				setTemplateId={setTemplateId}
-				templateId={templateId}
 			/>
 			<TemplateModal
 				key={templateId}

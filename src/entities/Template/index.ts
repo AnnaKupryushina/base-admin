@@ -12,5 +12,6 @@ export { Template } from './ui/DynamicForm/Template/Template';
 export { Implementation } from './ui/DynamicForm/Implementation/Implementation';
 export { validationSchema, useYupValidationResolver } from './ui/DynamicForm/Template/FieldsGroup/validationSchema';
 export { SelectTemplate } from './ui/SelectTemplate/SelectTemplate';
+export { DocumentsTable } from './ui/DocumentsTable/DocumentsTable';
 export { useTemplate } from './ui/DynamicForm/useTemplate';
 export { useDocument } from './ui/DynamicForm/useDocument';
