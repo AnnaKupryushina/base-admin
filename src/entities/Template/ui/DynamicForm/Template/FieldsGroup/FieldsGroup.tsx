@@ -1,5 +1,4 @@
 import { useState, useCallback, useEffect } from 'react';
-import cn from 'classnames';
 import { useFormContext } from 'react-hook-form';
 
 import { useToggle } from 'shared/lib/hooks/useToggle';

@@ -1,3 +1,5 @@
+import { useState } from 'react';
+
 import { Button, ButtonVariant } from 'shared/ui/Button';
 import { Modal } from 'shared/ui/Modal/Modal';
 import { SelectTemplate } from 'entities/Template';
@@ -9,7 +11,6 @@ interface BusinessProcessModalProps {
 	onClose: () => void;
 	setOpenTemplate: () => void;
 	setTemplateId: React.Dispatch<React.SetStateAction<string>>;
-	templateId: string;
 	type: number;
 }
 
@@ -18,28 +19,37 @@ export const BusinessProcessModal = ({
 	onClose,
 	setOpenTemplate,
 	setTemplateId,
-	templateId,
 	type,
 }: BusinessProcessModalProps) => {
+	const [id, setId] = useState('');
+
+	const onCancel = () => {
+		setId('');
+		onClose();
+	};
+
 	const handleAddDocument = () => {
 		setOpenTemplate();
-		onClose();
+		onCancel();
 	};
 
 	return (
 		<Modal isOpen={isOpen}>
 			<SelectTemplate
 				className={cls.select}
-				value={templateId}
-				setValue={setTemplateId}
+				value={id}
+				setValue={(value: string) => {
+					setId(value);
+					setTemplateId(value);
+				}}
 				type={type}
 			/>
 			<div className={cls.buttonsContainer}>
-				<Button variant={ButtonVariant.Outlined} onClick={onClose}>
+				<Button variant={ButtonVariant.Outlined} onClick={onCancel}>
 					Закрыть
 				</Button>
 				<Button
-					disabled={!templateId}
+					disabled={!id}
 					variant={ButtonVariant.Contained}
 					onClick={handleAddDocument}
 				>
