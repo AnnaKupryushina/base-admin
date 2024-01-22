@@ -40,9 +40,6 @@ export const useYupValidationResolver = (validationSchema: Yup.AnyObjectSchema) 
 
 			return { values, errors: {} };
 		} catch (customErrors) {
-
-			//console.log(customErrors.inner);
-
 			const errors = customErrors.inner?.reduce(
 				(allErrors: Record<string, string>, currentError: { path: string; type: string; message: string; }) => ({
 					...allErrors,
