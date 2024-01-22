@@ -1,12 +1,13 @@
-import { useEffect, useCallback } from 'react';
+import { useEffect, useCallback, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import { UseFormProps, useForm, Resolver } from 'react-hook-form';
+import * as Yup from 'yup';
 
 import { useAppDispatch } from 'shared/lib/hooks/useAppDispatch';
 import { Route } from 'shared/configs/routes';
 
-import { useYupValidationResolver, validationSchema } from './Template/FieldsGroup/validationSchema';
+import { useYupValidationResolver, templateSchema, getDocumentSchema, getLazy } from './Template/FieldsGroup/validationSchema';
 import { getTemplate } from '../../model/selectors';
 import { fetchTemplate } from '../../model/services/fetchTemplate';
 import { templateSlice } from '../../model/slice/templateSlice';
@@ -24,6 +25,7 @@ export const FORM_CONFIG: {
 
 export const useTemplate = (
 	templateId: string,
+	isDocument = false,
 ) => {
 	const dispatch = useAppDispatch();
 	const navigate = useNavigate();
@@ -31,6 +33,12 @@ export const useTemplate = (
 	const initialValues = useSelector(getTemplate);
 
 	const isUpdate = +templateId;
+
+	const validationSchema = useMemo(() => {
+		const documentSchema = getDocumentSchema(initialValues.fields);
+
+		return Yup.object(isDocument ? { ...templateSchema, values: getLazy(documentSchema) } : templateSchema);
+	}, [initialValues.fields, isDocument]);
 
 	const methods = useForm<Template>({
 		...FORM_CONFIG,

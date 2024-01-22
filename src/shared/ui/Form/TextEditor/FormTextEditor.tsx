@@ -23,7 +23,7 @@ const FormTextEditorBase = ({
 	...rest
 }: FormTextEditorProps,
 ref: RefObject<ReactQuill>): JSX.Element => {
-	const { control, getValues } = useFormContext();
+	const { control, getValues, formState: { errors }, trigger } = useFormContext();
 
 	const path = `${formPath}.` ?? name;
 
@@ -40,6 +40,10 @@ ref: RefObject<ReactQuill>): JSX.Element => {
 							label={label ?? getLabel(getValues, path)}
 							error={error?.message}
 							className={cn({ [cls.indents]: !rest.hidden })}
+							onChange={(value: string) => {
+								field.onChange(value);
+								trigger();
+							}}
 						/>
 					)}
 				/>
@@ -48,7 +52,7 @@ ref: RefObject<ReactQuill>): JSX.Element => {
 					name={name}
 					ref={ref}
 					label={label ?? getLabel(getValues, path)}
-					//error={error?.message}
+					error={errors?.[name]?.message as string}
 					className={cn({ [cls.indents]: !rest.hidden })}
 				/>
 			}

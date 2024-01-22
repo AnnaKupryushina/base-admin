@@ -19,6 +19,16 @@ export enum BlockType {
 	//хранение формулы ?
 }
 
+export const noneOptions = [
+	BlockType.Input,
+	BlockType.TextEditor,
+	BlockType.Date,
+	BlockType.DateTime,
+	BlockType.CheckBox,
+	BlockType.Number,
+	BlockType.File,
+];
+
 export enum BlockName {
 	Input = 'инпут',
 	TextEditor = 'текст co стилями',
@@ -54,6 +64,7 @@ export interface BlockBase {
 	id?: string;
 	type: BlockType;
 	label: string;
+	required: boolean;
 }
 
 export interface InputBlock extends BlockBase {

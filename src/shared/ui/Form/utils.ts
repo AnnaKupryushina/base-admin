@@ -10,3 +10,8 @@ export const getLabel = (getValues: UseFormGetValues<FieldValues>, name: string)
 	return (value && typeof value === 'string') ? value : value?.[BlockPath.Label];
 };
 
+export const getOptions = (getValues: UseFormGetValues<FieldValues>, name: string) => {
+	const value = getValues(`${getSubstrBeforeLastDot(name)}.${BlockPath.Options}`);
+
+	return value ?? [];
+};

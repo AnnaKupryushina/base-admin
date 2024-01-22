@@ -22,11 +22,11 @@ export const UncontrolledCheckBox = forwardRef(({
 	return (
 		<div className={cn(className, { [cls.hidden]: hidden })}>
 			<input
+				{ ...otherProps }
 				type='checkbox'
 				id={name}
 				name={name}
 				ref={ref}
-				{ ...otherProps }
 			/>
 			<label htmlFor={name} className={cls.label}>{label}</label>
 			{!hidden && <Error error={error} />}

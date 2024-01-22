@@ -7,13 +7,20 @@ import { FormData } from '../../model/types/FormData';
 import { updateDocument } from '../../model/services/updateDocument';
 import { createDocument } from '../../model/services/createDocument';
 
-export const useDocument = (
+interface UseDocumentProps {
 	templateId: string,
 	documentId?: string,
-) => {
+	afterSubmit?: () => void,
+}
+
+export const useDocument = ({
+	templateId,
+	documentId,
+	afterSubmit,
+}: UseDocumentProps) => {
 	const dispatch = useAppDispatch();
 
-	const { methods, initialValues } = useTemplate(templateId);
+	const { methods, initialValues } = useTemplate(templateId, true);
 
 	const isUpdate = +documentId;
 
@@ -25,6 +32,7 @@ export const useDocument = (
 			const implementationValuesWithId = isUpdate ? { ...dataWithTemplateId, id: documentId } : dataWithTemplateId;
 
 			dispatch(event(implementationValuesWithId));
+			afterSubmit();
 		})();
 	// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [dispatch, documentId, isUpdate, methods.handleSubmit, templateId]);

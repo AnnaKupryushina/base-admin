@@ -36,7 +36,7 @@ export const FormCheckBox = ({
 							{...rest}
 							{...register(name)}
 							{...field}
-							onChange={(value: string) => {
+							onChange={(value: boolean) => {
 								field.onChange(value);
 								trigger();
 							}}
@@ -49,6 +49,7 @@ export const FormCheckBox = ({
 			/>
 			: 	<UncontrolledCheckBox
 				{...rest}
+				value={undefined}
 				onChange={undefined}
 				label={label ?? getLabel(getValues, path)}
 				error={errors?.[name]?.message as string}

@@ -1,12 +1,10 @@
 import { Controller, useFormContext } from 'react-hook-form';
 import cn from 'classnames';
 
-import { getSubstrBeforeLastDot } from 'shared/lib/helpers/string/getSubstrBeforeDot';
 import { OptionValue } from 'shared/ui/Select/type';
 
 import { RadioGroup, RadioGroupProps } from '../../Radio/RadioGroup/RadioGroup';
-import { BlockPath } from '../types';
-import { getLabel } from '../utils';
+import { getLabel, getOptions } from '../utils';
 
 import cls from '../Form.module.scss';
 
@@ -48,7 +46,7 @@ export const FormRadioGroup = <T extends OptionValue>({
 							label={label ?? getLabel(getValues, path)}
 							error={error?.message}
 							className={cn(className, { [cls.indents]: !rest.hidden })}
-							options={options ?? getValues(`${getSubstrBeforeLastDot(path)}.${BlockPath.Options}`)}
+							options={options ?? getOptions(getValues, path)}
 						/>
 					);
 				}}
@@ -59,7 +57,7 @@ export const FormRadioGroup = <T extends OptionValue>({
 				label={label ?? getLabel(getValues, path)}
 				error={errors?.[name]?.message as string}
 				className={cn(className, { [cls.indents]: !rest.hidden })}
-				options={options ?? getValues(`${getSubstrBeforeLastDot(path)}.${BlockPath.Options}`)}
+				options={options ?? getOptions(getValues, path)}
 			/>
 	);
 };

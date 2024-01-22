@@ -51,13 +51,13 @@ const ClickableSelect = <T extends OptionValue>({
 				<label htmlFor={name} className={cls.label}>{label}</label>
 			}
 			<select
+				{ ...otherProps }
 				ref={ref}
 				name={name}
 				id={name}
 				className={cn(cls.select, cls[theme], cls[size], { [cls.disabled]: disabled })}
 				disabled={disabled}
 				hidden={hidden}
-				{ ...otherProps }
 			>
 				{options.map(option => {
 					const element = {

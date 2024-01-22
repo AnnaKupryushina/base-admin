@@ -15,7 +15,7 @@ export const TemplateModal = ({
 	templateId,
 	onClose,
 }: TemplateModalProps) => {
-	const { methods, saveInfo, initialValues } = useDocument(templateId);
+	const { methods, saveInfo, initialValues } = useDocument({ templateId, afterSubmit: onClose });
 
 	return (
 		<Modal isOpen={isOpen}>
@@ -32,10 +32,7 @@ export const TemplateModal = ({
 				</Button>
 				<Button
 					variant={ButtonVariant.Contained}
-					onClick={() => {
-						saveInfo();
-						onClose();
-					}}
+					onClick={saveInfo}
 				>
 					Создать документ
 				</Button>

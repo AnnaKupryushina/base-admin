@@ -1,13 +1,11 @@
 import { Controller, useFormContext } from 'react-hook-form';
 import cn from 'classnames';
 
-import { getSubstrBeforeLastDot } from 'shared/lib/helpers/string/getSubstrBeforeDot';
 import { OptionValue, SelectItem } from 'shared/ui/Select/type';
 
 import { Select, SelectProps } from '../../Select/UncontrolledSelect';
 import { Select as SelectC } from '../../Select/ControllesSelect';
-import { BlockPath } from '../types';
-import { getLabel } from '../utils';
+import { getLabel, getOptions } from '../utils';
 
 import cls from '../Form.module.scss';
 
@@ -27,7 +25,7 @@ export const FormSelect = <T extends OptionValue>({
 	isRegister = true,
 	...rest
 }: FormSelectProps<T>): JSX.Element => {
-	const { getValues, register, control, trigger } = useFormContext();
+	const { getValues, register, control, formState: { errors }, trigger } = useFormContext();
 
 	const path = `${formPath}.` ?? name;
 
@@ -38,27 +36,27 @@ export const FormSelect = <T extends OptionValue>({
 				control={control}
 				render={({ field, fieldState: { error } }) => {
 					return (
-						<SelectC
+						<SelectC //TODO fix naming
 							{...rest}
 							{...register(name)}
 							{...field}
 							label={label ?? getLabel(getValues, path)}
-							options={options ?? ['', ...getValues(`${getSubstrBeforeLastDot(path)}.${BlockPath.Options}`)]}
-							//error={error?.message}
+							options={options ?? ['', ...getOptions(getValues, path)]}
+							error={error?.message}
 							className={cn({ [cls.indents]: !rest.hidden })}
 							onChange={(value: string) => {
 								field.onChange(value);
 								trigger();
 							}}
 						/>
-					);}}
+					);
+				}}
 			/>
 			: <Select
 				{...rest}
 				label={label ?? getLabel(getValues, path)}
-				onChange={undefined}
-				options={options ?? ['', ...getValues(`${getSubstrBeforeLastDot(path)}.${BlockPath.Options}`)]}
-				//error={error?.message}
+				options={options ?? ['', ...getOptions(getValues, path)]}
+				error={errors?.[name]?.message as string}
 				className={cn({ [cls.indents]: !rest.hidden })}
 			/>
 	);
