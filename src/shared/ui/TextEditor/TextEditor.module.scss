@@ -1,6 +1,8 @@
 .label {
     display: inline-block;
+    position: relative;
     margin-left: 16px;
+    top: 10px;
 }
 
 .textEditor {
@@ -16,4 +18,10 @@
     opacity: 0;
     height: 0;
     z-index: -10;
+}
+
+.error {
+    position: absolute;
+    bottom: -16px;
+    margin-left: 16px;
 }

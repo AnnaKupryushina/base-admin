@@ -26,6 +26,7 @@ export const Radio = forwardRef(({
 	return (
 		<div className={cls.radio}>
 			<input
+				{ ...otherProps }
 				type="radio"
 				id={name}
 				name={name}
@@ -33,7 +34,6 @@ export const Radio = forwardRef(({
 				checked={checked}
 				onChange={onChangeHandler}
 				ref={ref}
-				{ ...otherProps }
 			/>
 			<label htmlFor={name} className={cls.label}>{label}</label>
 			{!otherProps.hidden && <Error error={error} />}

@@ -3,7 +3,7 @@ import { useFormContext } from 'react-hook-form';
 
 import { BlockPath, ControlledFormSelect } from 'shared/ui/Form';
 
-import { BlockType } from '../../../../../model/types/Template';
+import { BlockType, noneOptions } from '../../../../../model/types/Template';
 import { blockTypesOptions } from '../../constants';
 
 interface ChangeBlockTypeSelectProps {
@@ -14,13 +14,17 @@ interface ChangeBlockTypeSelectProps {
 }
 
 export const ChangeBlockTypeSelect = ({ name, defaultValue, hidden, isRegister }: ChangeBlockTypeSelectProps) => {
-	const { setValue } = useFormContext();
+	const { setValue, unregister } = useFormContext();
 
 	const path = `${name}.${BlockPath.Type}`;
 
 	useEffect(() => {
+		if (noneOptions.includes(defaultValue)) {
+			unregister(`${name}.${BlockPath.Options}`);
+		}
+
 		setValue(path, defaultValue);
-	}, [defaultValue, path, setValue]);
+	}, [defaultValue, name, path, setValue, unregister]);
 
 	return (
 		<ControlledFormSelect<BlockType>

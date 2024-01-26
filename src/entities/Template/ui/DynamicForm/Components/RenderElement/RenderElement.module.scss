@@ -8,12 +8,14 @@
         margin: 24px 0;
     }
 
-    &:hover {
-        background-color: var(--middle-light-color);
-        border-radius: 8px;
-    
-        .edit {
-            opacity: 1;
+    &.isTemplate {
+        &:hover {
+            background-color: var(--middle-light-color);
+            border-radius: 8px;
+        
+            .edit {
+                opacity: 1;
+            }
         }
     }
 }

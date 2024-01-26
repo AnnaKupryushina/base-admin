@@ -56,7 +56,7 @@ export const RenderElement = ({ keyOfBlock, onAddButtonClick, index, setOrder, i
 
 	return (
 		<EditingContext.Provider value={{ status, index, setOrder, type }} key={keyOfBlock}>
-			<div className={cn(cls.block, { [cls.isEditing]: status === Status.Editing })}>
+			<div className={cn(cls.block, { [cls.isEditing]: status === Status.Editing, [cls.isTemplate]: type === TemplateView.Template })}>
 				<AddButtonIcon
 					className={cls.add}
 					onClick={() => onAddButtonClick?.(index - 1)}

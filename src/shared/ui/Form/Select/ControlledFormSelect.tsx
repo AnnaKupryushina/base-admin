@@ -54,7 +54,7 @@ export const FormSelect = <T extends OptionValue>({
 				{...rest}
 				label={label ?? getLabel(getValues, name)}
 				options={options ?? getValues(`${getSubstrBeforeLastDot(name)}.${BlockPath.Options}`)}
-				//error={error?.message}
+				error={errors?.[name]?.message as string}
 				className={cn({ [cls.indents]: !rest.hidden })}
 			/>
 		)

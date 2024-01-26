@@ -67,7 +67,6 @@ const DocumentsSlice = createSlice({
 				state.isLoading = false;
 				state.pageable = action.payload;
 
-				console.log(action.payload.content);
 				DocumentsAdapter.setAll(state, action.payload.content);
 			})
 			.addCase(fetchDocuments.rejected, (state, action) => {

@@ -1,7 +1,7 @@
 import { useContext, useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 
-import { BlockPath, FormMultiSelect } from 'shared/ui/Form';
+import { BlockPath, FormSelect, FormMultiSelect } from 'shared/ui/Form';
 
 import { ChangeBlockTypeSelect } from '../../ChangeBlockTypeSelect/ChangeBlockTypeSelect';
 import { EditingContext } from '../../../context';
@@ -31,15 +31,13 @@ export const Label = ({
 
 	return (
 		<>
-			<FormMultiSelect
+			<FormSelect
 				{ ...restProps }
 				name={`${BlockPath.Values}.${name}`}
 				formPath={name}
 				label={Labels.ChooseLabels}
-				initialOptions={[]}
-				isMulti={true}
 				hidden={status === Status.Editing}
-				isDisabled={status === Status.Preview}
+				disabled={status === Status.Preview}
 				isRegister={type === TemplateView.Implementation}
 			/>
 			<ChangeBlockTypeSelect
@@ -61,7 +59,6 @@ export const Label = ({
 				name={name}
 				validation={{ required: true }}
 			/>
-
 		</>
 	);
 };

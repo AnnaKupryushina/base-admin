@@ -1,4 +1,4 @@
-import { InputHTMLAttributes, RefObject, forwardRef, useState } from 'react';
+import { InputHTMLAttributes, RefObject, forwardRef } from 'react';
 import cn from 'classnames';
 
 import { OptionValue, SelectItem } from 'shared/ui/Select/type';
@@ -14,6 +14,7 @@ export interface RadioGroupProps<T extends OptionValue> extends Omit<InputHTMLAt
 	error?: string;
 	options?: SelectItem<T>[];
 	onChange?: (value: string) => void;
+	value?: string;
 }
 
 const ClickableRadioGroup = <T extends OptionValue>({
@@ -21,12 +22,10 @@ const ClickableRadioGroup = <T extends OptionValue>({
 	label,
 	error,
 	options = [],
-	name,
 	hidden,
+	value,
 	...otherProps
 }: RadioGroupProps<T>, ref: RefObject<HTMLInputElement>) => {
-	const [checkedValue, setValue] = useState<string | number>('');
-
 	return (
 		<div className={cn(className, { [cls.hidden]: hidden })}>
 			<legend>{label}</legend>
@@ -42,11 +41,9 @@ const ClickableRadioGroup = <T extends OptionValue>({
 						<Radio
 							{...otherProps}
 							key={element.value}
-							name={name}
 							value={element.value}
 							label={`${element.value}`}
-							checked={element.value === checkedValue}
-							onChange={() => setValue(element.value)}
+							checked={value === element.value}
 							ref={ref}
 						/>
 					);
