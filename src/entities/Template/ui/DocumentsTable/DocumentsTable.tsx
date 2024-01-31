@@ -12,11 +12,13 @@ import { getTemplate } from '../../model/selectors';
 import cls from './DocumentsTable.module.scss';
 
 const mapData = (columns: { id: string }[], header: {  id: string, accessor: string }[], title: string) => {
-	const transformedHeader: Record<string, string> = header.reduce((accumulator, element) =>  ({ ...accumulator, [element.id]: element.accessor }), {});
+	const headerToObj: Record<string, string> = header.reduce((accumulator, element) =>  ({ ...accumulator, [element.id]: element.accessor }), {});
 
 	const data = columns.map(elem => {
 		return Object.entries(elem).reduce((accumulator, [key, value]) => {
-			return transformedHeader[key] ? ({ ...accumulator, [transformedHeader[key]]: value }) : accumulator;
+			const fieldName = headerToObj[key];
+
+			return fieldName ? ({ ...accumulator, [fieldName]: value }) : accumulator;
 		}, { id: elem.id, 'Название': title });
 	});
 
