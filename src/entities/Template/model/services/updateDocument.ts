@@ -12,7 +12,7 @@ Data,
 Data,
 ThunkConfig<string>
 >(
-	'request/updateDocument',
+	'document/updateDocument',
 	async (data, thunkApi) => {
 		const { extra, rejectWithValue, dispatch } = thunkApi;
 

@@ -15,12 +15,12 @@ Documents,
 string | void,
 ThunkConfig<string>
 >(
-	'template/fetchDocuments',
+	'document/fetchDocuments',
 	async (templateId, thunkApi) => {
 		const { extra, rejectWithValue } = thunkApi;
 
 		try {
-			const response = await extra.api.get<Documents>('/request'); //TODO add template id
+			const response = await extra.api.get<Documents>(`/request?templateId=${templateId}`);
 
 			if (!response.data) {
 				throw new Error();

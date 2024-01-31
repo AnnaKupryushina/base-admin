@@ -11,6 +11,18 @@ import { getTemplate } from '../../model/selectors';
 
 import cls from './DocumentsTable.module.scss';
 
+const mapData = (columns: { id: string }[], header: {  id: string, accessor: string }[], title: string) => {
+	const transformedHeader: Record<string, string> = header.reduce((accumulator, element) =>  ({ ...accumulator, [element.id]: element.accessor }), {});
+
+	const data = columns.map(elem => {
+		return Object.entries(elem).reduce((accumulator, [key, value]) => {
+			return transformedHeader[key] ? ({ ...accumulator, [transformedHeader[key]]: value }) : accumulator;
+		}, { id: elem.id, 'Название': title });
+	});
+
+	return data;
+};
+
 export const DocumentsTable = ({ templateId }: { templateId: string }) => {
 	const dispatch = useAppDispatch();
 
@@ -29,12 +41,17 @@ export const DocumentsTable = ({ templateId }: { templateId: string }) => {
 	}, [template]);
 
 	const data = useMemo(() => {
-		return documents.map(document => ({ id: String(document.id), ...document.values }));
-	}, [documents]);
+		const data = documents.map(document => ({ id: String(document.id), ...document.values }));
+		const transformedData = mapData(data, columns, template.title);
+
+		return transformedData;
+	}, [columns, documents, template.title]);
 
 	useEffect(() => {
-		dispatch(fetchTemplate(templateId));
-		dispatch(fetchDocuments(templateId));
+		if (templateId) {
+			dispatch(fetchTemplate(templateId));
+			dispatch(fetchDocuments(templateId));
+		}
 	}, [dispatch, templateId]);
 
 	return (

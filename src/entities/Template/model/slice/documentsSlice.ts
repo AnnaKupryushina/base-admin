@@ -51,7 +51,7 @@ export const getDocuments = DocumentsAdapter.getSelectors<StateSchema>(
 );
 
 const DocumentsSlice = createSlice({
-	name: 'Documents',
+	name: 'documents',
 	initialState,
 	reducers: {},
 	extraReducers: (builder) => {
@@ -66,7 +66,6 @@ const DocumentsSlice = createSlice({
 			) => {
 				state.isLoading = false;
 				state.pageable = action.payload;
-
 				DocumentsAdapter.setAll(state, action.payload.content);
 			})
 			.addCase(fetchDocuments.rejected, (state, action) => {
