@@ -11,11 +11,9 @@ import { getTemplate } from '../../model/selectors';
 
 import cls from './DocumentsTable.module.scss';
 
-const mapData = (columns: { id: string }[], header: {  id: string, accessor: string }[], title: string) => {
-	const headerToObj: Record<string, string> = header.reduce((accumulator, element) =>  ({ ...accumulator, [element.id]: element.accessor }), {});
-
-	const data = columns.map(elem => {
-		return Object.entries(elem).reduce((accumulator, [key, value]) => {
+const mapData = (columns: { id: string }[], headerToObj: Record<string, string>, title: string) => {
+	const data = [...columns].map(elem => {
+		return [...Object.entries(elem)].reduce((accumulator, [key, value]) => {
 			const fieldName = headerToObj[key];
 
 			return fieldName ? ({ ...accumulator, [fieldName]: value }) : accumulator;
@@ -33,7 +31,7 @@ export const DocumentsTable = ({ templateId }: { templateId: string }) => {
 
 	const columns = useMemo(() => {
 		let list = [{ id: '1', Header: 'Название', accessor: 'Название' }];
-		const fields = template.fields;
+		const fields = { ...template.fields };
 
 		template.order.forEach(id => {
 			list = [...list, { id, Header: fields[id].label, accessor: fields[id].label }];
@@ -42,12 +40,19 @@ export const DocumentsTable = ({ templateId }: { templateId: string }) => {
 		return list;
 	}, [template]);
 
-	const data = useMemo(() => {
-		const data = documents.map(document => ({ id: String(document.id), ...document.values }));
-		const transformedData = mapData(data, columns, template.title);
+	const columnsToObj = useMemo(() => columns.reduce((accumulator, element) =>  ({ ...accumulator, [element.id]: element.accessor }), {}), [columns]);
 
-		return transformedData;
-	}, [columns, documents, template.title]);
+	const data = useMemo(() => {
+		if (templateId) {
+			const data = [...documents].map(document => ({ id: String(document.id), ...document.values }));
+			const transformedData = mapData(data, columnsToObj, template.title);
+
+			return transformedData;
+
+		} else {
+			return [];
+		}
+	}, [documents, columnsToObj, template.title, templateId]);
 
 	useEffect(() => {
 		if (templateId) {

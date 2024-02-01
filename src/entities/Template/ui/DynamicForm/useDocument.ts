@@ -6,6 +6,7 @@ import { useTemplate } from './useTemplate';
 import { FormData } from '../../model/types/FormData';
 import { updateDocument } from '../../model/services/updateDocument';
 import { createDocument } from '../../model/services/createDocument';
+import { fetchDocuments } from 'entities/Template/model/services/fetchDocuments';
 
 interface UseDocumentProps {
 	templateId: string,
@@ -33,6 +34,7 @@ export const useDocument = ({
 
 			dispatch(event(implementationValuesWithId));
 			afterSubmit();
+			//dispatch(fetchDocuments(templateId));
 		})();
 	// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [dispatch, documentId, isUpdate, methods.handleSubmit, templateId]);
