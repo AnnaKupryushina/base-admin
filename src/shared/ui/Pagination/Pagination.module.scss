@@ -1,9 +1,14 @@
 .paginationContainer {
-    margin-top: 10px;
+    margin: 10px;
     display: flex;
+    align-items: end;
 }
 
 .paginationInput {
     width: 80px;
   }
 
+.active {
+    background-color: var(--accent-color);
+    color: var(--light-color);
+}

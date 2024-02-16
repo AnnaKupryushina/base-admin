@@ -1,0 +1,43 @@
+import { useEffect, useState } from 'react';
+import { useSelector } from 'react-redux';
+import { AnyAction } from '@reduxjs/toolkit';
+
+import { useAppDispatch } from 'shared/lib/hooks/useAppDispatch';
+import PaginationShared, { ElPerPage } from 'shared/ui/Pagination/Pagination';
+import { getPagination } from 'entities/Pagination/model/selectors';
+
+import cls from './Pagination.module.scss';
+
+interface Pagination {
+	size: ElPerPage;
+	page: number;
+}
+
+interface PaginationProps <T extends object>{
+	request: (params: T | Pagination) => AnyAction;
+	params: T;
+}
+
+export const Pagination = <T extends object,>({ request, params }: PaginationProps<T>) => {
+	const dispatch = useAppDispatch();
+
+	const pagination = useSelector(getPagination);
+
+	const [size, setSize] = useState(ElPerPage.Ten);
+	const [page, setPage] = useState(1);
+
+	useEffect(() => {
+		params.templateId && dispatch(request({ ...params, size, page }));
+	}, [request, params, dispatch, size, page]);
+
+	return (pagination && (
+		<PaginationShared
+			className={cls.pagination}
+			totalPages={pagination.totalPages}
+			currentPage={page}
+			setElPerPage={setSize}
+			elPerPage={size}
+			onPageChange={setPage}
+		/>
+	));
+};

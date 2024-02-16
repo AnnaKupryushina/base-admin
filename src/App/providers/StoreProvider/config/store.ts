@@ -3,12 +3,13 @@ import { CombinedState, configureStore, Reducer, ReducersMapObject } from '@redu
 import { $api } from 'shared/api/api';
 import { userReducer } from 'entities/User';
 import { templateReducer } from 'entities/Template/model/slice/templateSlice';
+import { templatesReducer } from 'entities/Template/model/slice/templatesSlice';
+import { DocumentsReducer } from 'entities/Template/model/slice/documentsSlice';
+import { paginationReducer } from 'entities/Pagination/model/slice/paginationSlice';
 import { loginReducer } from 'features/AuthByUsername';
 
 import { StateSchema, ThunkExtraArg } from './StateSchema';
 import { createReducerManager } from './reducerManager';
-import { templatesReducer } from 'entities/Template/model/slice/templatesSlice';
-import { DocumentsReducer } from 'entities/Template/model/slice/documentsSlice';
 
 export function createReduxStore(
 	initialState?: StateSchema,
@@ -21,6 +22,7 @@ export function createReduxStore(
 		template: templateReducer,
 		templatesPage: templatesReducer,
 		documents: DocumentsReducer,
+		pagination: paginationReducer,
 	};
 
 	const reducerManager = createReducerManager(rootReducers);

@@ -24,3 +24,7 @@ export const getTemplateError = (state: StateSchema) => state.template?.error;
 export const getTemplateslsIsLoading = (state: StateSchema) => state.templatesPage.isLoading || false;
 
 export const getTemplatesError = (state: StateSchema) => state.templatesPage?.error;
+
+export const getDocumentslsIsLoading = (state: StateSchema) => state.documents.isLoading || false;
+
+export const getDocumentsError = (state: StateSchema) => state.documents.error;

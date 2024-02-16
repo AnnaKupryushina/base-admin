@@ -1,6 +1,7 @@
 import { AnyAction, CombinedState, EnhancedStore, Reducer, ReducersMapObject } from '@reduxjs/toolkit';
 import { AxiosInstance } from 'axios';
 
+import { PageAbleSchema } from 'entities/Pagination/model/slice/paginationSlice';
 import { TemplateSchema } from 'entities/Template';
 import { DocumentsSchema } from 'entities/Template/model/types/DocumentsSchema';
 import { TemplatesSchema } from 'entities/Template/model/types/TemplateSchema';
@@ -13,6 +14,7 @@ export interface StateSchema {
 	template?: TemplateSchema;
 	templatesPage: TemplatesSchema;
 	documents: DocumentsSchema;
+	pagination: PageAbleSchema;
 }
 
 export type StateSchemaKey = keyof StateSchema;
