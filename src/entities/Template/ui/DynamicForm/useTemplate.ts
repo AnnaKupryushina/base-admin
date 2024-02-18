@@ -53,9 +53,9 @@ export const useTemplate = (
 
 	useEffect(() => {
 		return () => {
-			dispatch(templateSlice.actions.reset());
+			!isDocument && dispatch(templateSlice.actions.reset());
 		};
-	}, [dispatch]);
+	}, [isDocument, dispatch]);
 
 	const saveInfo = useCallback(() => {
 		const event = isUpdate ? updateTemplate : createTemplate;
