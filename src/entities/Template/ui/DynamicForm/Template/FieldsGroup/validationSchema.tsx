@@ -20,7 +20,7 @@ export const getDocumentSchema = (fields: Record<string, Block>) => {
 };
 
 const fieldsSchema = {
-	[BlockPath.Label]: Yup.string().required(REQUIRED_FIELD).max(255, MAX_LENGTH_255),
+	[BlockPath.Label]: Yup.string().trim().required(REQUIRED_FIELD).max(255, MAX_LENGTH_255),
 	[BlockPath.Options]: Yup.array().when({
 		is: (a: []) => !!a,
 		then: (schema) => schema.min(1, MIN_LENGTH_1).required(REQUIRED_FIELD),
@@ -28,7 +28,7 @@ const fieldsSchema = {
 };
 
 export const templateSchema = {
-	[BlockPath.Title]: Yup.string().required(REQUIRED_FIELD).max(255, MAX_LENGTH_255),
+	[BlockPath.Title]: Yup.string().trim().required(REQUIRED_FIELD).max(255, MAX_LENGTH_255),
 	[BlockPath.Order]: Yup.array().min(1, REQUIRED_BLOCK),
 	[BlockPath.Fields]: getLazy(fieldsSchema),
 };
