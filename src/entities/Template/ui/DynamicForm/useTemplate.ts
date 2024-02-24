@@ -53,7 +53,7 @@ export const useTemplate = (
 
 	useEffect(() => {
 		return () => {
-			!isDocument && dispatch(templateSlice.actions.reset());
+			dispatch(templateSlice.actions.reset());
 		};
 	}, [isDocument, dispatch]);
 
