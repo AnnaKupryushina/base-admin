@@ -1,5 +1,5 @@
 import { useContext, useEffect } from 'react';
-import { useForm } from 'react-hook-form';
+import { useFormContext } from 'react-hook-form';
 
 import { BlockPath, FormSelect, FormMultiSelect } from 'shared/ui/Form';
 
@@ -18,7 +18,7 @@ export const Label = ({
 	name,
 	...restProps
 }: LabelProps) => {
-	const { register, setValue } = useForm();
+	const { register, setValue } = useFormContext();
 
 	const { status, type } = useContext(EditingContext);
 
