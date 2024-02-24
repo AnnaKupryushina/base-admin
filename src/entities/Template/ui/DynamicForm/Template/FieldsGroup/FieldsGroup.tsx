@@ -42,8 +42,6 @@ export const FieldsGroup = ({ className, initialValues }: { className: string, i
 		setValue(BlockPath.Order, [...draggable.items]);
 	}, [draggable, register, setValue]);
 
-	console.log(order);
-
 	return (
 		<>
 			<div className={className}>
