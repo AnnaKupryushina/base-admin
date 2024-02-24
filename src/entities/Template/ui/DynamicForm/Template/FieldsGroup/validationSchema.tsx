@@ -14,7 +14,7 @@ export const getDocumentSchema = (fields: Record<string, Block>) => {
 	return Object.entries(fields).reduce((accumulator, [key, value]) => {
 
 		return value.required
-			? ({ ...accumulator, [key]: Yup.string().required(REQUIRED_FIELD).max(255, MAX_LENGTH_255) })
+			? ({ ...accumulator, [key]: Yup.string().trim().required(REQUIRED_FIELD).max(255, MAX_LENGTH_255) })
 			: accumulator;
 	}, {});
 };
