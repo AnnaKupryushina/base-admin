@@ -113,7 +113,11 @@ export const CreatableSelect = forwardRef(({
 	};
 
 	const onCreateOption = (created: string) => {
-		const newOption = getOption(created);
+		const trimedCreated = created.trim();
+
+		if (!trimedCreated) return;
+
+		const newOption = getOption(created.trim());
 
 		setOptions([...options, { ...newOption }]);
 
