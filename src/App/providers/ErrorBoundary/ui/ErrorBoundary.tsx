@@ -3,11 +3,11 @@ import React, { ReactNode, ErrorInfo } from 'react';
 import { PageError } from 'widgets/PageError';
 
 interface ErrorBoundaryProps {
-    children: ReactNode;
+	children: ReactNode;
 }
 
 interface ErrorBoundaryState {
-    hasError: boolean;
+	hasError: boolean;
 }
 
 export class ErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorBoundaryState> {
