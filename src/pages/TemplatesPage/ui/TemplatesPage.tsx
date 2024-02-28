@@ -43,7 +43,7 @@ export const TemplatesPage = () => {
 										className={cls.delete}
 										onClick={(event: MouseEvent) => {
 											event.preventDefault();
-											dispatch(deleteTemplate(element.id));
+											dispatch(deleteTemplate({ templateId: element.id, fully: false }));
 										}}
 									/>
 								</Link>

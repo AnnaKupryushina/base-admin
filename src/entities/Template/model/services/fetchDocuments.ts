@@ -29,10 +29,7 @@ ThunkConfig<ParamsDocument>
 		try {
 			const response = await extra.api.get<Documents>(
 				'/request', {
-					params: {
-						...params,
-						page: params.page - 1, // TODO fix after backend fix
-					},
+					params,
 				},
 			);
 
