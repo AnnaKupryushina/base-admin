@@ -6,17 +6,26 @@ import { showErrorNotification, showSuccessNotification } from 'shared/lib/helpe
 import { Template } from '../types/Template';
 import { fetchTemplates } from './fetchTemplates';
 
+export interface ParamsTemplate {
+	templateId: string;
+	fully: boolean;
+}
+
 export const deleteTemplate = createAsyncThunk<
 Template,
-string,
-ThunkConfig<string>
+ParamsTemplate,
+ThunkConfig<ParamsTemplate>
 >(
 	'template/delete',
-	async (templateId, thunkApi) => {
+	async (params, thunkApi) => {
 		const { extra, rejectWithValue, dispatch } = thunkApi;
 
 		try {
-			const response = await extra.api.delete<Template>(`/template/${templateId}?fully=true`);
+			const response = await extra.api.delete<Template>(
+				`/template/${params.templateId}`, {
+					params,
+				},
+			);
 
 			if (response.status !== 200) {
 				throw new Error();
