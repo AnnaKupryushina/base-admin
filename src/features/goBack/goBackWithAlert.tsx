@@ -1,0 +1,56 @@
+import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+
+import { Button, ButtonVariant, ButtonSize } from '../../shared/ui/Button';
+import GoBack from '../../shared/assets/icons/goBack.svg';
+import './goBackWithAlert.scss';
+
+interface GoBackWithAlertProps {
+	hasChanged: boolean;
+	alertMessage: string;
+}
+
+const GoBackWithAlert = ({ hasChanged, alertMessage }: GoBackWithAlertProps) => {
+	const navigate = useNavigate();
+	const [showAlert, setShowAlert] = useState(false);
+
+	const handleGoBack = () => {
+		if (hasChanged) {
+			setShowAlert(true);
+		} else {
+			navigate(-1);
+		}
+	};
+
+	const handleConfirmBack = () => {
+		navigate(-1);
+		setShowAlert(false);
+	};
+
+	const handleCancelBack = () => {
+		setShowAlert(false);
+	};
+
+	return (
+		<div>
+			<div className="navigation">
+				<Button onClick={handleGoBack} variant={ButtonVariant.Clear} size={ButtonSize.XS}>
+					<GoBack />
+				</Button>
+			</div>
+			{showAlert && (
+				<div className="alert">
+					<p>{alertMessage}</p>
+					<Button onClick={handleConfirmBack} variant={ButtonVariant.Contained} size={ButtonSize.S}>
+                        Да
+					</Button>
+					<Button onClick={handleCancelBack} variant={ButtonVariant.Outlined} size={ButtonSize.S}>
+                        Нет
+					</Button>
+				</div>
+			)}
+		</div>
+	);
+};
+
+export default GoBackWithAlert;
