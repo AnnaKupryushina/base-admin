@@ -21,7 +21,7 @@ ThunkConfig<string>
 		const { extra, rejectWithValue } = thunkApi;
 
 		try {
-			const response = await extra.api.get<Templates>('/template'); //TODO add type
+			const response = await extra.api.get<Templates>('/template', { params: { all: false } }); //TODO add type
 
 			if (!response.data) {
 				throw new Error();
