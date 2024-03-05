@@ -16,7 +16,7 @@ ThunkConfig<string>
 		const { extra, rejectWithValue, dispatch } = thunkApi;
 
 		try {
-			const response = await extra.api.delete<Document>(`/Document/${DocumentId}?fully=true`);
+			const response = await extra.api.delete<Document>(`/Document/${DocumentId}`, { params: { fully: true } });
 
 			if (response.status !== 200) {
 				throw new Error();
