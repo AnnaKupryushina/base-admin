@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import { useParams } from 'react-router-dom';
 
-import GoBackWithAlert from '../../../features/goBack/goBackWithAlert';
+import GoBackWithAlert from 'features/goBack/goBackWithAlert';
 import { Template, useTemplate, getTemplatelsIsLoading } from 'entities/Template';
 import { MainContainer, LoadingContainer } from 'layouts/User';
 

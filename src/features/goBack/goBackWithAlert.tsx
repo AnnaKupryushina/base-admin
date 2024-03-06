@@ -1,8 +1,10 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
-import { Button, ButtonVariant, ButtonSize } from '../../shared/ui/Button';
-import GoBack from '../../shared/assets/icons/goBack.svg';
+import { Button, ButtonVariant, ButtonSize } from 'shared/ui/Button';
+import { Modal } from 'shared/ui/Modal/Modal';
+import GoBack from 'shared/assets/icons/goBack.svg';
+
 import './goBackWithAlert.scss';
 
 interface GoBackWithAlertProps {
