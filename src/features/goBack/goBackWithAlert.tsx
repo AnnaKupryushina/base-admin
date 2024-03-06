@@ -5,8 +5,6 @@ import { Button, ButtonVariant, ButtonSize } from 'shared/ui/Button';
 import { Modal } from 'shared/ui/Modal/Modal';
 import GoBack from 'shared/assets/icons/goBack.svg';
 
-import './goBackWithAlert.scss';
-
 interface GoBackWithAlertProps {
 	hasChanged: boolean;
 	alertMessage: string;
@@ -40,17 +38,16 @@ const GoBackWithAlert = ({ hasChanged, alertMessage }: GoBackWithAlertProps) => 
 					<GoBack />
 				</Button>
 			</div>
-			{showAlert && (
-				<div className="alert">
-					<p>{alertMessage}</p>
-					<Button onClick={handleConfirmBack} variant={ButtonVariant.Contained} size={ButtonSize.S}>
+			<Modal isOpen={showAlert}>
+				<p>{alertMessage}</p>
+				<Button onClick={handleConfirmBack} variant={ButtonVariant.Contained} size={ButtonSize.S}>
                         Да
-					</Button>
-					<Button onClick={handleCancelBack} variant={ButtonVariant.Outlined} size={ButtonSize.S}>
+				</Button>
+				<Button onClick={handleCancelBack} variant={ButtonVariant.Outlined} size={ButtonSize.S}>
                         Нет
-					</Button>
-				</div>
-			)}
+				</Button>
+			</Modal>
+
 		</div>
 	);
 };
