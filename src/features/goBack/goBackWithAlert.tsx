@@ -44,9 +44,6 @@ const GoBackWithAlert = ({ hasChanged, alertMessage }: GoBackWithAlertProps) => 
 			<Modal isOpen={showAlert}>
 				<p>{alertMessage}</p>
 				<Button onClick={handleConfirmBack} variant={ButtonVariant.Contained} size={ButtonSize.S}>
-			<Modal isOpen={showAlert}>
-				<p>{alertMessage}</p>
-				<Button onClick={handleConfirmBack} variant={ButtonVariant.Contained} size={ButtonSize.S}>
                         Да
 				</Button>
 				<Button onClick={handleCancelBack} variant={ButtonVariant.Outlined} size={ButtonSize.S}>
