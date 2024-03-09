@@ -12,6 +12,7 @@ export interface ContentHeaderProps {
 	title: string;
 	primaryButton?: ButtonI;
 	secondaryButton?: ButtonI;
+	backElement?:React.ReactNode; 
 	theme?: ContentHeaderTheme;
 	className?: string;
 }
@@ -20,11 +21,15 @@ export const ContentHeader = ({
 	className,
 	title,
 	primaryButton,
+	backElement,
 	secondaryButton,
 	theme = ContentHeaderTheme.Default,
 }: ContentHeaderProps) => {
 	return (
 		<div className={cn(cls.contentHeader, className, cls[theme])}>
+			{backElement &&
+				<div className={cls.backElement}>{backElement}</div>
+			}
 			{title &&
 				<div className={cls.title}>{title}</div>
 			}
