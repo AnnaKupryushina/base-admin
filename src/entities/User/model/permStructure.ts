@@ -1,45 +1,131 @@
-import { Administration, BusinessProcess, Communications, Documents, FinancialPlanning, OrganizationalStructure, Projects } from './types/permissionsSet';
+import {  BusinessProcesses, Communications, Documents, FinancialPlanning, OrganizationalStructure, Projects } from './types/permissionsSet';
 
 export const permissionsData = [
 	{
-		title: 'Администрирование',
-		name: 'Administration',
+		title: 'Организационная структура',
+		name: 'OrgStructure',
 		nested: [
 			{
 				title: 'Управление пользователями',
+				name: 'UserManagement',
 				nested: [
 					{
-						title: 'Создание пользователей',
-						name: Administration.CreateUser,
+						title: 'Приглашение пользователей',
+						name: OrganizationalStructure.InviteUsers,
 					},
 					{
-						title: 'Редактирование пользователей',
-						name: Administration.EditUser,
+						title: 'Редактирование карточки сотрудника',
+						name: OrganizationalStructure.EditEmployeeCard,
 					},
 					{
-						title: 'Удаление пользователей',
-						name: Administration.DeleteUser,
-					}
+						title: 'Удаление пользователей из системы',
+						name: OrganizationalStructure.DeleteUsers,
+					},
 				],
 			},
 			{
 				title: 'Назначение ролей и прав доступа',
+				name: 'AssigningRolesAndPermissions',
 				nested: [
 					{
 						title: 'Создание ролей',
-						name:  Administration.CreateRole,
+						name: OrganizationalStructure.CreatingRoles,
 					},
 					{
-						title: 'Редактирование ролей',
-						name:  Administration.EditRole,
-					},
-					{
-						title: 'Редактирование прав ролей',
-						name:  Administration.EditRoleAuthorities,
+						title: 'Редактирование ролей и прав ролей',
+						name: OrganizationalStructure.EditingRolesAndRolesPermissions,
 					},
 					{
 						title: 'Удаление ролей',
-						name: Administration.DeleteRole
+						name: OrganizationalStructure.DeletingRoles,
+					},
+				],
+			},
+			{
+				title: 'Просмотр структуры и профилей сотрудников',
+				name: 'ViewOrgStructureAndProfiles',
+				nested: [
+					{
+						title: 'Отображение организационной структуры',
+						name: OrganizationalStructure.ViewOrgStructure,
+					},
+					{
+						title: 'Отображение сотрудников в организационной структуре',
+						name: OrganizationalStructure.ViewUsersInOrgStructure,
+					},
+					{
+						title: 'Отображение общедоступной информации в карточке сотрудника',
+						name: 'DisplayPublicInfoInEmployeeCard',
+						nested: [
+							{
+								title: 'Общая информация',
+								name: OrganizationalStructure.GeneralInformation,
+							},
+							{
+								title: 'Идентификационные данные',
+								name: OrganizationalStructure.IdentificationData,
+							},
+							{
+								title: 'Корпоративная информация',
+								name: OrganizationalStructure.CorporateInformation,
+							},
+							{
+								title: 'Контакты',
+								name: OrganizationalStructure.Contacts,
+							},
+							{
+								title: 'Заявления и запросы сотрудника',
+								name: OrganizationalStructure.EmployeeRequestsAndInquiries,
+							},
+							{
+								title: 'Образование',
+								name: OrganizationalStructure.Education,
+							},
+							{
+								title: 'Семейный статус',
+								name: OrganizationalStructure.MaritalStatus,
+							},
+							{
+								title: 'Финансовая информация',
+								name: OrganizationalStructure.FinancialInformation,
+							},
+							{
+								title: 'Трудовая и профессиональная история',
+								name: OrganizationalStructure.EmploymentAndProfessionalHistory,
+							},
+						],
+					},
+				],
+			},
+			{
+				title: 'Управление структурой',
+				name: 'StructureManagement',
+				nested: [
+					{
+						title: 'Создание уровня структуры',
+						name: OrganizationalStructure.CreateStructureLevel,
+					},
+					{
+						title: 'Редактирование уровня структуры',
+						name: OrganizationalStructure.EditStructureLevel,
+					},
+					{
+						title: 'Удаление уровня структуры',
+						name: OrganizationalStructure.DeleteStructureLevel,
+					},
+				],
+			},
+			{
+				title: 'Управление иерархическими связями структуры',
+				name: 'ManageHierarchicalLinks',
+				nested: [
+					{
+						title: 'Установление иерархических связей структуры',
+						name: OrganizationalStructure.CreateLevelsOfOrgStructure,
+					},
+					{
+						title: 'Удаление иерархических связей структуры',
+						name: OrganizationalStructure.CreateHierarchyOfOrgStructure,
 					},
 				],
 			},
@@ -51,7 +137,7 @@ export const permissionsData = [
 		nested: [
 			{
 				title: 'Создание коммуникаций',
-				name: 'CREATE_COMMUNICATIONS',
+				name: 'CreateCommunications',
 				nested: [
 					{
 						title: 'Себе(необходима возможность определять к каким конкретно шаблонам дается доступ)',
@@ -69,7 +155,7 @@ export const permissionsData = [
 			},
 			{
 				title: 'Просмотр созданных и полученных коммуникаций',
-				name: 'VIEW_COMMUNICATIONS',
+				name: 'ViewCommunications',
 				nested: [
 					{
 						title: 'Своих',
@@ -86,22 +172,8 @@ export const permissionsData = [
 				],
 			},
 			{
-				title: 'Работа с созданными коммуникациями',
-				name: 'MANAGE_COMMUNICATIONS',
-				nested: [
-					{
-						title: 'Установка статуса',
-						name:  Communications.SetCommunicationStatus
-					},
-					{
-						title: 'Добавление комментариев',
-						name:  Communications.AddCommentToCommunication
-					},
-				],
-			},
-			{
 				title: 'Редактирование созданных коммуникаций',
-				name: 'EDIT_COMMUNICATIONS',
+				name: 'EditCommunications',
 				nested: [
 					{
 						title: 'Своих',
@@ -119,7 +191,7 @@ export const permissionsData = [
 			},
 			{
 				title: 'Удаление созданных коммуникаций',
-				name: 'DELETE_COMMUNICATIONS',
+				name: 'DeleteCommunications',
 				nested: [
 					{
 						title: 'Своих',
@@ -137,7 +209,7 @@ export const permissionsData = [
 			},
 			{
 				title: 'Управление настройками модуля коммуникаций',
-				name: 'MANAGE_COMMUNICATION_SETTINGS',
+				name: 'ManageCommunicationsSettings',
 				nested: [
 					{
 						title: 'Создание шаблонов',
@@ -159,7 +231,7 @@ export const permissionsData = [
 			},
 			{
 				title: 'Отчеты и статистика по коммуникациям',
-				name: 'VIEW_COMMUNICATIONS_STATS',
+				name: 'ViewCommunicationStats',
 				nested: [
 					{
 						title: 'Просмотр отчетов и статистики по своей группе',
@@ -168,6 +240,70 @@ export const permissionsData = [
 					{
 						title: 'Просмотр отчетов и статистики других сотрудников',
 						name: Communications.ViewCommunicationStats
+					},
+				],
+			},
+		],
+	},
+	{
+		title: 'Бизнес-процессы',
+		name: 'BusinessProcesses',
+		nested: [
+			{
+				title: 'Управление бизнес процессами',
+				name: 'BusinessProcessManagement',
+				nested: [
+					{
+						title: 'Создание бизнес-процессов',
+						name: BusinessProcesses.CreateBusinessProcesses,
+					},
+					{
+						title: 'Редактирование бизнес-процессов',
+						name: BusinessProcesses.EditBusinessProcesses,
+					},
+					{
+						title: 'Удаление бизнес-процессов',
+						name: BusinessProcesses.DeleteBusinessProcesses,
+					},
+				],
+			},
+			{
+				title: 'Работа с задачами в рамках бизнес-процессов',
+				name: 'TaskManagementInBusinessProcesses',
+				nested: [
+					{
+						title: 'Создание задачи',
+						name: BusinessProcesses.CreateTask,
+					},
+					{
+						title: 'Редактирование задачи',
+						name: BusinessProcesses.EditTask,
+					},
+					{
+						title: 'Право продления срока выполнения задачи',
+						name: BusinessProcesses.ExtendTaskDeadlinePermission,
+					},
+					{
+						title: 'Удаление задачи',
+						name: BusinessProcesses.DeleteTask,
+					},
+				],
+			},
+			{
+				title: 'Просмотр задач и бизнес-процессов',
+				name: 'ViewTasksAndProcesses',
+				nested: [
+					{
+						title: 'Просмотр текущего состояния и статуса выполнения задач самостоятельно созданного бизнес-процесса',
+						name: BusinessProcesses.ViewOwnTaskStatusOfBusinessProc,
+					},
+					{
+						title: 'Просмотр текущего состояния и статуса выполнения задач бизнес-процессов своей группы сотрудников',
+						name: BusinessProcesses.ViewGroupTaskStatusOfBusinessProc,
+					},
+					{
+						title: 'Просмотр текущего состояния и статуса выполнения задач бизнес-процессов других сотрудников',
+						name: BusinessProcesses.ViewTaskStatusOfBusinessProc,
 					},
 				],
 			},
@@ -193,7 +329,7 @@ export const permissionsData = [
 			},
 			{
 				title: 'Просмотр информации о проектах',
-				name: 'VIEW_PROJECTS',
+				name: 'ViewProjects',
 				nested: [
 					{
 						title: 'Своей группы сотрудников',
@@ -207,7 +343,7 @@ export const permissionsData = [
 			},
 			{
 				title: 'Редактирование проектов',
-				name: 'EDIT_PROJECTS',
+				name: 'EditProjects',
 				nested: [
 					{
 						title: 'Своей группы сотрудников',
@@ -221,7 +357,7 @@ export const permissionsData = [
 			},
 			{
 				title: 'Удаление проектов',
-				name: 'DELETE_PROJECTS',
+				name: 'DeleteProjects',
 				nested: [
 					{
 						title: 'Своей группы сотрудников',
@@ -235,7 +371,7 @@ export const permissionsData = [
 			},
 			{
 				title: 'Управление статусами проектов',
-				name: 'MANAGE_PROJECT_STATUSES',
+				name: 'ManageProjectStatuses',
 				nested: [
 					{
 						title: 'Своей группы сотрудников',
@@ -247,20 +383,6 @@ export const permissionsData = [
 					},
 				],
 			},
-			{
-				title: 'Управление этапами проектов',
-				name: 'MANAGE_PROJECT_STAGES',
-				nested: [
-					{
-						title: 'Своей группы сотрудников',
-						name: Projects.ManageGroupProject,
-					},
-					{
-						title: 'Других сотрудников',
-						name: Projects.ManageProject,
-					},
-				],
-			},
 		],
 	},
 	{
@@ -269,7 +391,7 @@ export const permissionsData = [
 		nested: [
 			{
 				title: 'Финансовое планирование',
-				name: 'FINANCIAL_PLANNING',
+				name: 'FinancialPlanning',
 				nested: [
 					{
 						title: 'Создание финансовых планов',
@@ -295,7 +417,7 @@ export const permissionsData = [
 			},
 			{
 				title: 'Бюджетирование',
-				name: 'BUDGETING',
+				name: 'Budgeting',
 				nested: [
 					{
 						title: 'Формирование бюджета',
@@ -402,258 +524,6 @@ export const permissionsData = [
 					{
 						title: 'Удаление категорий и подкатегорий документов',
 						name: Documents.DeleteCategoryOfDocument,
-					},
-				],
-			}
-		],
-	},
-	{
-		title: 'Организационная структура',
-		name: 'OrgStructure',
-		nested: [
-			{
-				title: 'Создание структуры',
-				name: 'CreateOrgStructure',
-				nested: [
-					{
-						title: 'Создание уровней структуры',
-						name: OrganizationalStructure.CreateLevelsOfOrgStructure,
-					},
-					{
-						title: 'Установление иерархических связей между уровнями структуры',
-						name: OrganizationalStructure.CreateHierarchyOfOrgStructure,
-					},
-					{
-						title: 'Добавление сотрудников в иерархию и назначение им соответствующих должностей',
-						name: OrganizationalStructure.AddUserToOrgStructure,
-					},
-				],
-			},
-			{
-				title: 'Просмотр структуры и профилей сотрудников',
-				name: 'ViewOrgStructure',
-				nested: [
-					{
-						title: 'Отображение организационной структуры',
-						name: OrganizationalStructure.ViewOrgStructure,
-					},
-					{
-						title: 'Отображение сотрудников в организационной структуре',
-						name: OrganizationalStructure.ViewUsersInOrgStructure,
-					},
-					{
-						title: 'Отображение общедоступной информации в профиле сотрудников',
-						name: 'VIEW_COMMON_INFO_IN_USER_PROFILE',
-						nested: [
-							{
-								title: 'Общая информация',
-								name: OrganizationalStructure.ViewCommonInfoInUserProfile,
-							},
-							{
-								title: 'Корпоративная информация',
-								name: OrganizationalStructure.ViewCorpInfoInUserProfile,
-							},
-							{
-								title: 'Контакты',
-								name: OrganizationalStructure.ViewContactInfoInUserProfile,
-							},
-							{
-								title: 'Заявления и запросы сотрудника',
-								name: OrganizationalStructure.ViewRequestInfoInUserProfile,
-							}
-						],
-					},
-					{
-						title: 'Отображение sensitive-информации в профиле сотрудников',
-						name: 'VIEW_SENSITIVE_INFO',
-						nested: [
-							{
-								title: 'Общая информация',
-								name: OrganizationalStructure.ViewSensitiveCommonInfoInUserProfile,
-							},
-							{
-								title: 'Корпоративная информация',
-								name: OrganizationalStructure.ViewSensitiveCorpInfoInUserProfile,
-							},
-							{
-								title: 'Контакты',
-								name: OrganizationalStructure.ViewSensitiveContactInfoInUserProfile,
-							},
-							{
-								title: 'Заявления и запросы сотрудника',
-								name: OrganizationalStructure.ViewSensitiveRequestInfoInUserProfile,
-							},
-							{
-								title: 'Идентификационные данные',
-								name: OrganizationalStructure.ViewSensitiveIdInfoInUserProfile,
-							},
-							{
-								title: 'Образование',
-								name: OrganizationalStructure.ViewSensitiveEducationInfoInUserProfile,
-							},
-							{
-								title: 'Семейный статус',
-								name: OrganizationalStructure.ViewSensitiveFamilyInfoInUserProfile,
-							},
-							{
-								title: 'Финансовая информация',
-								name: OrganizationalStructure.ViewSensitiveFinInfoInUserProfile,
-							},
-							{
-								title: 'Трудовая и профессиональная история',
-								name: OrganizationalStructure.ViewSensitiveLaborInfoInUserProfile,
-							},
-							{
-								title: 'Дополнительная информация',
-								name: OrganizationalStructure.ViewSensitiveAdditionalInfoInUserProfile,
-							},
-							{
-								title: 'Медицинская информация',
-								name: OrganizationalStructure.ViewSensitiveMedicalInfoInUserProfile,
-							},
-							{
-								title: 'Информация о биометрических данных',
-								name: OrganizationalStructure.ViewSensitiveBioInfoInUserProfile,
-							}
-						],
-					},
-				],
-			},
-			{
-				title: 'Редактирование структуры',
-				name: 'EditOrgStructure',
-				nested: [
-					{
-						title: 'Редактирование уровней структуры',
-						name: OrganizationalStructure.EditLevelsOfOrgStructure,
-					},
-					{
-						title: 'Редактирование иерархических связей структуры',
-						name: OrganizationalStructure.EditHierarchyOfOrgStructure,
-					},
-					{
-						title: 'Редактирование сотрудников и их должностей в структуре',
-						name: OrganizationalStructure.EditUsersInOrgStructure,
-					},
-				],
-			},
-			{
-				title: 'Удаление структуры',
-				name: 'DeleteOrgStructure',
-				nested: [
-					{
-						title: 'Удаление уровней структуры',
-						name: OrganizationalStructure.DeleteLevelsOfOrgStructure,
-					},
-					{
-						title: 'Удаление иерархических связей между уровнями структуры',
-						name: OrganizationalStructure.DeleteHierarchyOfOrgStructure,
-					},
-					{
-						title: 'Удаление сотрудников из иерархии и удаление их должностей',
-						name: OrganizationalStructure.DeleteUsersFromOrgStructure,
-					},
-				],
-			},
-		],
-	},
-	{
-		title: 'Бизнес-процессы',
-		name: 'BusinessProcesses',
-		nested: [
-			{
-				title: 'Маршруты, статусы и этапы',
-				name: 'RoutesStatusesStages',
-				nested: [
-					{
-						title: 'Создание маршрутов, статусов и этапов бизнес-процесса',
-						name: BusinessProcess.CreateRoutesStatusesStagesOfBusinessProcess,
-					},
-					{
-						title: 'Редактирование маршрутов, статусов и этапов бизнес-процесса',
-						name: BusinessProcess.EditRoutesStatusesStagesOfBusinessProcess,
-					},
-					{
-						title: 'Удаление маршрутов, статусов и этапов бизнес-процесса',
-						name: BusinessProcess.DeleteRoutesStatusesStagesOfBusinessProcess,
-					},
-				],
-			},
-			{
-				title: 'Шаблоны бизнес-процессов',
-				name: 'BusinessProcessTemplates',
-				nested: [
-					{
-						title: 'Создание шаблонов бизнес-процессов',
-						name: BusinessProcess.CreateTemplatesOfBusinessProcess,
-					},
-					{
-						title: 'Право доступа к шаблонам бизнес-процессов',
-						name: BusinessProcess.AccessAuthoritiesToTemplateOfBusinessProcess,
-					},
-					{
-						title: 'Редактирование шаблонов бизнес-процессов',
-						name: BusinessProcess.EditTemplatesOfBusinessProcess,
-					},
-					{
-						title: 'Удаление шаблонов бизнес-процессов',
-						name: BusinessProcess.DeleteTemplatesOfBusinessProcess,
-					},
-				],
-			},
-			{
-				title: 'Работа с задачами в рамках бизнес-процесса',
-				name: 'TasksInBusinessProcesses',
-				nested: [
-					{
-						title: 'Создание задачи',
-						name: BusinessProcess.CreateTaskOfBusinessProcess,
-					},
-					{
-						title: 'Редактирование задачи',
-						name: BusinessProcess.EditTaskOfBusinessProcess,
-					},
-					{
-						title: 'Право выносить решение и оставлять комментарий у задачи',
-						name: BusinessProcess.LeaveCommentOnTaskOfBusinessProcess,
-					},
-					{
-						title: 'Право переназначения ответственного за выполнение задачи',
-						name: BusinessProcess.ReassignTaskOfBusinessProcess,
-					},
-					{
-						title: 'Право назначения приоритета у задачи',
-						name: BusinessProcess.AssignTaskPriorityOfBusinessProcess,
-					},
-					{
-						title: 'Право продления срока выполнения задачи',
-						name: BusinessProcess.ExtendTaskTimeOfBusinessProcess,
-					},
-					{
-						title: 'Закрытие задачи',
-						name: BusinessProcess.CloseTaskOfBusinessProcess,
-					},
-					{
-						title: 'Удаление задачи',
-						name: BusinessProcess.DeleteTaskOfBusinessProcess,
-					},
-				],
-			},
-			{
-				title: 'Просмотр задач и бизнес-процессов',
-				name: 'ViewTasksAndProcesses',
-				nested: [
-					{
-						title: 'Просмотр текущего состояния и статуса выполнения задач самостоятельно созданного бизнес-процесса',
-						name: BusinessProcess.ViewOwnTaskStatusOfBusinessProc,
-					},
-					{
-						title: 'Просмотр текущего состояния и статуса выполнения задач бизнес-процессов своей группы сотрудников',
-						name: BusinessProcess.ViewGroupTaskStatusOfBusinessProc,
-					},
-					{
-						title: 'Просмотр текущего состояния и статуса выполнения задач бизнес-процессов других сотрудников',
-						name: BusinessProcess.ViewTaskStatusOfBusinessProc,
 					},
 				],
 			},
