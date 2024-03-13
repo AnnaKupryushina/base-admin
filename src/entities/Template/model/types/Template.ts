@@ -24,7 +24,6 @@ export const noneOptions = [
 	BlockType.TextEditor,
 	BlockType.Date,
 	BlockType.DateTime,
-	BlockType.CheckBox,
 	BlockType.Number,
 	BlockType.File,
 ];
