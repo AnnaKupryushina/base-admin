@@ -5,10 +5,10 @@ export type ErrorDescription = {
 	canceled?: boolean;
 };
 
-export const showErrorNotification = (error?: ErrorDescription) => {
+export const showErrorNotification = (error: any) => { //TODO fix type
 	notify({
 		type: 'danger',
-		message: error ? error.message : 'Упс, что-то пошло не так',
+		message: error ? error.response.data : 'Упс, что-то пошло не так',
 	});
 };
 
