@@ -63,8 +63,8 @@ export const useTemplate = (
 		methods.handleSubmit(async (data: Template) => {
 			const dataWithId = isUpdate ? { ...data, id: templateId } : data;
 
-			dispatch(event(dataWithId));
-			navigate(`/${Route.Templates}`);
+			const result = await dispatch(event(dataWithId));
+			!result?.error && navigate(`/${Route.Templates}`);
 		})();
 	// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [isUpdate, methods.handleSubmit, templateId, dispatch, navigate]);

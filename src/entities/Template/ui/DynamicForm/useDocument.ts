@@ -32,8 +32,9 @@ export const useDocument = ({
 			const dataWithTemplateId = { ...data.values, templateId };
 			const implementationValuesWithId = isUpdate ? { ...dataWithTemplateId, id: documentId } : dataWithTemplateId;
 
-			dispatch(event(implementationValuesWithId));
-			afterSubmit();
+			const result = await dispatch(event(implementationValuesWithId));
+
+			!result?.error && afterSubmit();
 			//dispatch(fetchDocuments(templateId));
 		})();
 	// eslint-disable-next-line react-hooks/exhaustive-deps
