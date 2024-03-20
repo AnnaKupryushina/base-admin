@@ -12,7 +12,7 @@ export interface ContentHeaderProps {
 	title: string;
 	primaryButton?: ButtonI;
 	secondaryButton?: ButtonI;
-	backElement?:React.ReactNode; 
+	backElement?:React.ReactNode;
 	theme?: ContentHeaderTheme;
 	className?: string;
 }
