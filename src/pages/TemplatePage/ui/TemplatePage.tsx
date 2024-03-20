@@ -1,38 +1,66 @@
-import { useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useParams } from 'react-router-dom';
+import cn from 'classnames';
 
 import GoBackWithAlert from 'features/goBack/goBackWithAlert';
 import { Template, useTemplate, getTemplatelsIsLoading } from 'entities/Template';
-import { MainContainer, LoadingContainer } from 'layouts/User';
+import { LoadingContainer, HeadlessContainer, ContentHeaderTheme } from 'layouts/User';
+import { ButtonVariant, ButtonVsLink } from 'shared/ui/Button';
+import { EditableTextField } from 'features/EditableTextField/EditableTextField';
+
+import cls from '../../../layouts/User/Components/MainContainer/ContentHeader/ContentHeader.module.scss';
+import templateCls from './Template.module.scss';
+
+const theme =  ContentHeaderTheme.Default;
 
 export const TemplatePage = () => {
 	const { templateId } = useParams();
 	const { methods, saveInfo, initialValues } = useTemplate(templateId);
 	const { formState } = methods;
 
+	const primaryButton = useMemo(() => ({
+		text: 'Сохранить и закрыть',
+		onClick: saveInfo,
+	}), [saveInfo]);
 
-	const header = useMemo(() => ({
-		title: 'Шаблон',
-		primaryButton: {
-			text: 'Сохранить и закрыть',
-			onClick: saveInfo,
-		},
-		backElement: (
-			<GoBackWithAlert
-				hasChanged={formState.isDirty}
-				alertMessage="У вас есть несохраненные изменения. Вы уверены, что хотите продолжить?"
-			/>
-		),
-	}), [saveInfo, formState.isDirty]);
+	const [title, setTitle] = useState('');
+
+	useEffect(() => {
+		initialValues.title && setTitle(initialValues.title);
+	}, [initialValues.title]);
+
+	const initialValuesWithTitle = useMemo(() => ({ ...initialValues, title }), [initialValues, title]);
 
 	return (
-		<MainContainer header={header}>
+		<HeadlessContainer
+			header={
+				<div className={cn(cls.contentHeader, templateCls.contentHeader, cls[theme])}>
+					<div className={cls.backElement}>
+						<GoBackWithAlert
+							hasChanged={formState.isDirty}
+							alertMessage="У вас есть несохраненные изменения. Вы уверены, что хотите продолжить?"
+						/>
+					</div>
+					<EditableTextField
+						className={templateCls.title}
+						value={initialValuesWithTitle.title}
+						setValue={setTitle}
+					/>
+					<div className={cls.buttons}>
+						<ButtonVsLink
+							buttonInfo={primaryButton}
+							variant={ButtonVariant.Contained}
+						/>
+					</div>
+				</div>
+			}
+		>
 			<LoadingContainer getElements={getTemplatelsIsLoading}>
 				<Template
 					methods={methods}
-					initialValues={initialValues}
+					initialValues={initialValuesWithTitle}
 				/>
 			</LoadingContainer>
-		</MainContainer>
+		</HeadlessContainer>
 	);
 };

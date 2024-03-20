@@ -1,0 +1,11 @@
+.contentHeader {
+    align-items: flex-start;
+    gap: 20px;
+}
+
+.title {
+    flex: 1;
+    font: var(--font-l);
+    font-weight: 700;
+    color: var(--dark-color);
+}

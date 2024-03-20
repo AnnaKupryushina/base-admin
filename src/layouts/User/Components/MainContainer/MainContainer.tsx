@@ -7,7 +7,7 @@ import { ContentHeader, ContentHeaderProps } from './ContentHeader/ContentHeader
 export const MainContainer = ({ header, children }: PropsWithChildren<{ header: ContentHeaderProps }>) => {
 	return (
 		<Container>
-			<ContentHeader {...header}/>
+			<ContentHeader {...header} />
 			<Content>
 				{children}
 			</Content>
