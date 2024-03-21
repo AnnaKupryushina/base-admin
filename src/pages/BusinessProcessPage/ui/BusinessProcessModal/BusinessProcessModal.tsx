@@ -33,8 +33,6 @@ export const BusinessProcessModal = ({
 		onCancel();
 	};
 
-	console.log(isOpen);
-
 	return (
 		<Modal isOpen={isOpen} onClose={onClose}>
 			<SelectTemplate
