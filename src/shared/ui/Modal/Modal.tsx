@@ -15,7 +15,7 @@ import cls from './Modal.module.scss';
 const ANIMATION_DELAY = 300;
 
 interface ModalProps {
-    className?: string;
+	className?: string;
 	isOpen: boolean;
 	onClose?: () => void;
 	lazy?: boolean;
