@@ -25,7 +25,7 @@ export const FieldsGroup = ({ className, initialValues }: { className: string, i
 
 	const hasItems = order.length;
 
-	const [isOpen, toggleIsOpen] = useToggle(false);
+	const [isOpen, toggleIsOpen, setToggle] = useToggle(false);
 
 	const onAddButtonClick = useCallback((index: number) => {
 		const keyOfBlock = getKey();
@@ -76,7 +76,7 @@ export const FieldsGroup = ({ className, initialValues }: { className: string, i
 					keyOfBlock={newBlockKey}
 					setOrder={setOrder}
 					isOpen={isOpen}
-					setToggle={toggleIsOpen}
+					setToggle={setToggle}
 					key={String(isOpen)}
 				/>
 			</div>

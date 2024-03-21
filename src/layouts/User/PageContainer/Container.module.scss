@@ -1,12 +1,9 @@
 .baseAdmin {
-    min-height: 100vh;
     display: flex;
 }
 
 .contentPage {
-    display: flex;
-    flex-direction: column;
     width: 100%;
     background-color: var(--middle-light-color);
-    height: auto;
+    height: 100vh;
 }

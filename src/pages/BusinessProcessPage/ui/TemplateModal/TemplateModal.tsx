@@ -18,7 +18,7 @@ export const TemplateModal = ({
 	const { methods, saveInfo, initialValues } = useDocument({ templateId, afterSubmit: onClose });
 
 	return (
-		<Modal isOpen={isOpen}>
+		<Modal isOpen={isOpen} onClose={onClose}>
 			<Implementation
 				methods={methods}
 				initialValues={initialValues}

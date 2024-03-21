@@ -2,17 +2,17 @@ import { useEffect } from 'react';
 
 export function useCloseByOutsideClick(
 	ref: React.MutableRefObject<HTMLElement | null>,
-	setOpen: React.Dispatch<React.SetStateAction<boolean>>,
+	onClose: () => void,
 ) {
 	useEffect(() => {
 		const handleOutsideClick = (event: MouseEvent) => {
 			if (ref.current && !event.composedPath().includes(ref.current)) {
-				setOpen(false);
+				onClose();
 			}
 		};
 
 		document.body.addEventListener('mousedown', handleOutsideClick);
 
 		return () => document.body.removeEventListener('mousedown', handleOutsideClick);
-	}, [ref, setOpen]);
+	}, [ref, onClose]);
 }
