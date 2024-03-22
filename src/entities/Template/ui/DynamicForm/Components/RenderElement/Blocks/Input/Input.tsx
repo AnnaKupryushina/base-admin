@@ -20,6 +20,14 @@ const getBlockType: Record<InputType, string> = {
 	[BlockType.File]: 'file',
 };
 
+const getPlaceholderText: Record<InputType, string> = {
+	[BlockType.Input]: 'Введите текст',
+	[BlockType.Date]: '',
+	[BlockType.DateTime]: '',
+	[BlockType.Number]: 'Введите число',
+	[BlockType.File]: '',
+};
+
 interface InputProps extends Omit<InputPropsShared, 'type'> {
 	name: string;
 	type?: InputType;
@@ -42,6 +50,7 @@ export const Input = ({
 				hidden={status === Status.Editing}
 				readOnly={status === Status.Preview}
 				isRegister={templateType === TemplateView.Implementation}
+				placeholder={getPlaceholderText[type]}
 			/>
 			<ChangeBlockTypeSelect
 				name={name}

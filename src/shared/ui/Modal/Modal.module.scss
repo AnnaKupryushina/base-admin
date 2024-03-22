@@ -22,6 +22,8 @@
     max-width: 60%;
     transition: .3s transform;
     transform: scale(.5);
+    overflow-y: scroll;
+    max-height: 95vh;
 }
 
 .opened {

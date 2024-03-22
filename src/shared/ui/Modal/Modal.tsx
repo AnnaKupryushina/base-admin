@@ -8,14 +8,16 @@ import {
 } from 'react';
 import cn from 'classnames';
 
+import { useCloseByOutsideClick } from 'shared/lib/hooks/useCloseByOutsideClick';
+
 import { Portal } from '../Portal/Portal';
 
 import cls from './Modal.module.scss';
 
-const ANIMATION_DELAY = 300;
+const ANIMATION_DELAY = 100;
 
 interface ModalProps {
-    className?: string;
+	className?: string;
 	isOpen: boolean;
 	onClose?: () => void;
 	lazy?: boolean;
@@ -28,10 +30,10 @@ export const Modal = ({
 	lazy = true,
 	children,
 }: PropsWithChildren<ModalProps>) => {
-
 	const [isClosing, setIsClosing] = useState(false);
 	const [isMounted, setIsMounted] = useState(false);
 	const timerRef = useRef<ReturnType<typeof setTimeout>>(null);
+	const ref = useRef<HTMLDivElement>(null);
 
 	const onContentClick = (event: MouseEvent) => {
 		event.stopPropagation();
@@ -44,6 +46,8 @@ export const Modal = ({
 			setIsClosing(false);
 		}
 	}, [onClose]);
+
+	useCloseByOutsideClick(ref, onCloseHandler);
 
 	useEffect(() => {
 		const onKeyDown = (event: KeyboardEvent) => {
@@ -79,7 +83,7 @@ export const Modal = ({
 					className={cls.overlay}
 					onClick={onCloseHandler}
 				>
-					<div className={cn(cls.content, className)} onClick={onContentClick}>
+					<div className={cn(cls.content, className)} onClick={onContentClick} ref={ref}>
 						{children}
 					</div>
 				</div>

@@ -5,7 +5,6 @@ import CommunicationsIcon from 'shared/assets/icons/communications.svg';
 import { useToggle } from 'shared/lib/hooks/useToggle';
 import { Button, ButtonVariant } from 'shared/ui/Button';
 import { SelectTemplate, TemplateType, DocumentsTable } from 'entities/Template';
-
 import { TabsContainer } from 'layouts/User';
 
 import { BusinessProcessModal } from './BusinessProcessModal/BusinessProcessModal';
@@ -33,7 +32,7 @@ export const BusinessProcessPage = () => {
 	const [templateId, setTemplateId] = useState<string | null>(null);
 	const [templateIdForList, setTemplateIdForList] = useState<string | null>(null);
 
-	const [isChooseElTypeModalOpen, toggleChooseElTypeModal] = useToggle(false);
+	const [isChooseElTypeModalOpen, toggleChooseElTypeModal, setToggle] = useToggle(false);
 	const [isOpenTemplate, setOpenTemplate] = useToggle(false);
 
 	return (
@@ -68,7 +67,7 @@ export const BusinessProcessPage = () => {
 			</TabsContainer>
 			<BusinessProcessModal
 				isOpen={isChooseElTypeModalOpen}
-				onClose={toggleChooseElTypeModal}
+				onClose={() => setToggle(false)}
 				type={activeTab.type}
 				setOpenTemplate={setOpenTemplate}
 				setTemplateId={setTemplateId}

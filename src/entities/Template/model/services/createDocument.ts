@@ -1,6 +1,6 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
-import { ThunkConfig } from 'app/providers/StoreProvider';
 
+import { ThunkConfig } from 'app/providers/StoreProvider';
 import { showErrorNotification, showSuccessNotification } from 'shared/lib/helpers/notification/showNotification';
 
 import { Block } from '../types/Template';

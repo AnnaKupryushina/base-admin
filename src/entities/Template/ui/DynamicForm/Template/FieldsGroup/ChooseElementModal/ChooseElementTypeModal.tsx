@@ -15,7 +15,7 @@ import cls from './ChooseElementTypeModal.module.scss';
 interface ChooseElementTypeProps {
 	isOpen: boolean;
 	keyOfBlock: string;
-	setToggle: () => void;
+	setToggle: (isOpen: boolean) => void;
 	index: number;
 	setOrder: Dispatch<SetStateAction<string[]>>;
 }
@@ -33,7 +33,7 @@ export const ChooseElementTypeModal = ({
 
 	const onCancel = useCallback(() => {
 		setBlockType(null);
-		setToggle();
+		setToggle(false);
 	}, [setToggle]);
 
 	const addBlock = useCallback(() => {
@@ -43,7 +43,7 @@ export const ChooseElementTypeModal = ({
 	}, [blockType, index, keyOfBlock, onCancel, setOrder, setValue]);
 
 	return (
-		<Modal isOpen={isOpen} className={cls.container}>
+		<Modal isOpen={isOpen} onClose={onCancel} className={cls.container}>
 			<Select<BlockType>
 				className={cls.select}
 				label='Выберите блок'

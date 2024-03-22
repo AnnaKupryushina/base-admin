@@ -1,11 +1,7 @@
-//import classNames from 'classnames';
 import { Dispatch, SetStateAction, useRef, useState } from 'react';
 
 import { REQUIRED_FIELD } from 'shared/const/validationErrors';
-//import { EditButtonIcon } from 'shared/ui/Button';
 import { TextArea } from 'shared/ui/TextArea/TextArea';
-
-//import cls from './EditableTextField.module.scss';
 
 interface EditableTextFieldProps {
 	value: string;
@@ -20,8 +16,6 @@ export const EditableTextField = ({ value, setValue, className, ...rest }: Edita
 	const [error, setError] = useState('');
 
 	return (
-		// <div className={classNames(className, cls.container)}>
-	// {/* <EditButtonIcon className={classNames(cls.editButton, { [cls.hide]: !isFocused })} /> */}
 		<TextArea
 			{...rest}
 			ref={titleRef}
@@ -40,6 +34,5 @@ export const EditableTextField = ({ value, setValue, className, ...rest }: Edita
 			hideBorder={!!value && !isFocused}
 			error={error}
 		/>
-		// </div>
 	);
 };
