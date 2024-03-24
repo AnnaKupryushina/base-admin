@@ -2,11 +2,11 @@ import { useEffect, useMemo, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import cn from 'classnames';
 
-import GoBackWithAlert from 'features/goBack/goBackWithAlert';
 import { Template, useTemplate, getTemplatelsIsLoading } from 'entities/Template';
 import { LoadingContainer, HeadlessContainer, ContentHeaderTheme } from 'layouts/User';
 import { ButtonVariant, ButtonVsLink } from 'shared/ui/Button';
 import { EditableTextField } from 'features/EditableTextField/EditableTextField';
+import GoBackWithAlert from 'features/goBack/goBackWithAlert';
 
 import cls from '../../../layouts/User/Components/MainContainer/ContentHeader/ContentHeader.module.scss';
 import templateCls from './Template.module.scss';

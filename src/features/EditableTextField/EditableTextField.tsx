@@ -1,6 +1,6 @@
 import { Dispatch, SetStateAction, useRef, useState } from 'react';
 
-import { REQUIRED_FIELD } from 'shared/const/validationErrors';
+import { useValidate } from 'shared/lib/hooks/useValidate';
 import { TextArea } from 'shared/ui/TextArea/TextArea';
 
 interface EditableTextFieldProps {
@@ -9,11 +9,17 @@ interface EditableTextFieldProps {
 	className: string;
 }
 
-export const EditableTextField = ({ value, setValue, className, ...rest }: EditableTextFieldProps) => {
+export const EditableTextField = ({
+	value,
+	setValue,
+	className,
+	...rest
+}: EditableTextFieldProps) => {
 	const titleRef = useRef(null);
 
 	const [isFocused, setIsFocused] = useState(false);
-	const [error, setError] = useState('');
+
+	const { error, validate } = useValidate();
 
 	return (
 		<TextArea
@@ -24,12 +30,12 @@ export const EditableTextField = ({ value, setValue, className, ...rest }: Edita
 			value={value}
 			onChange={(value) => {
 				setValue(value);
-				setError(value ? '' : REQUIRED_FIELD);
+				validate(value);
 			}}
 			onFocus={() => setIsFocused(true)}
 			onBlur={() => {
 				setIsFocused(false);
-				setError(value ? '' : REQUIRED_FIELD);
+				validate(value);
 			}}
 			hideBorder={!!value && !isFocused}
 			error={error}
