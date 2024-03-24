@@ -1,10 +1,10 @@
 import * as Yup from 'yup';
 import { useCallback } from 'react';
 
-import { MAX_LENGTH_255, MIN_LENGTH_1, REQUIRED_BLOCK, REQUIRED_FIELD } from 'shared/const/validationErrors';
+import { MAX_LENGTH_255, MIN_LENGTH_1, NOT_NUMBER, REQUIRED_BLOCK, REQUIRED_FIELD } from 'shared/const/validationErrors';
 import { BlockPath } from 'shared/ui/Form';
 
-import { Block } from '../../../../model/types/Template';
+import { Block, BlockType } from '../../../../model/types/Template';
 
 const mapRules = (dynamicValues: object, rule: Yup.AnyObject) => Object.keys(dynamicValues)?.reduce((newMap, key) => ({ ...newMap, [key]: rule }), {});
 
@@ -12,9 +12,16 @@ export const getLazy = (schema: Record<string, Yup.AnySchema>) => Yup.lazy(dynam
 
 export const getDocumentSchema = (fields: Record<string, Block>) => {
 	return Object.entries(fields).reduce((accumulator, [key, value]) => {
+		let errors = value.type === BlockType.Number
+			? Yup.number().typeError(NOT_NUMBER)
+			: Yup.string().trim().max(255, MAX_LENGTH_255);
 
-		return value.required
-			? ({ ...accumulator, [key]: Yup.string().trim().required(REQUIRED_FIELD).max(255, MAX_LENGTH_255) })
+		if (value.required) {
+			errors = errors.required(REQUIRED_FIELD);
+		}
+
+		return errors
+			? ({ ...accumulator, [key]: errors })
 			: accumulator;
 	}, {});
 };

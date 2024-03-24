@@ -16,7 +16,7 @@ const getBlockType: Record<InputType, string> = {
 	[BlockType.Input]: 'text',
 	[BlockType.Date]: 'date',
 	[BlockType.DateTime]: 'datetime-local',
-	[BlockType.Number]: 'number',
+	[BlockType.Number]: 'text',
 	[BlockType.File]: 'file',
 };
 
