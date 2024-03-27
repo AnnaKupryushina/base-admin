@@ -1,0 +1,46 @@
+.permissionBlock {
+    width: 90%;
+    margin-left: 20px;
+    border: 1px solid #000000; 
+    border-radius: 10px;
+    margin-top: 10px;
+    padding: 10px;
+}
+
+.nestedPermissionBlock {
+    background-color: #ffffff;
+    border-radius: 10px;
+    margin-top: 10px;
+    padding: 10px;
+}
+
+.permissionHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+label {
+    font-weight: bold;
+}
+
+.permissionBlock {
+    border: 1px solid #ccc;
+    background-color: rgba(var(--accent-color-transparent), 0.2);
+
+.permissionHeader {
+    padding: 10px;
+}
+
+.nestedPermissionBlock {
+    border: 1px solid #000000; 
+    margin-top: 10px;
+    padding: 10px;
+
+    .nestedPermissionItem {
+        border: 1px solid #000000; 
+        border-radius: 10px;
+        margin-bottom: 5px;
+    }
+}
+}

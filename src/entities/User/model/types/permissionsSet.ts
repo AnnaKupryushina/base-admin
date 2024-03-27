@@ -1,4 +1,5 @@
 export enum OrganizationalStructure {
+	StructureManagement = 'STRUCTURE_MANAGEMENT',
 	InviteUsers = 'INVITE_USERS',
 	EditEmployeeCard = 'EDIT_EMPLOYEE_CARD',
 	DeleteUsers = 'DELETE_USERS',

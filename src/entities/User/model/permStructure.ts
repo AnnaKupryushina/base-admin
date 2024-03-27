@@ -3,7 +3,7 @@ import {  BusinessProcesses, Communications, Documents, FinancialPlanning, Organ
 export const permissionsData = [
 	{
 		title: 'Организационная структура',
-		name: 'OrgStructure',
+		name: 'OrganizationalStructure',
 		nested: [
 			{
 				title: 'Управление пользователями',
@@ -99,7 +99,7 @@ export const permissionsData = [
 			},
 			{
 				title: 'Управление структурой',
-				name: 'StructureManagement',
+				name: OrganizationalStructure.StructureManagement,
 				nested: [
 					{
 						title: 'Создание уровня структуры',
