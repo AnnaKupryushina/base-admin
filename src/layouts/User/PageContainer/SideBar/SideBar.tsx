@@ -10,6 +10,7 @@ import EventList from 'shared/assets/icons/eventList.svg';
 import Profile from 'shared/assets/icons/profile.svg';
 import Settings from 'shared/assets/icons/settings.svg';
 import BusinessProcess from 'shared/assets/icons/businessProcesses.svg';
+import Permissions from 'shared/assets/icons/permission.svg';
 import { Logo } from 'shared/ui/Logo/Logo';
 
 import cls from './SideBare.module.scss';
@@ -24,6 +25,7 @@ const items = [
 	{ icon: Profile, title: 'Профиль', route: `/${Route.Profile}` },
 	{ icon: Settings, title: 'Настройки', route: `/${Route.Settings}` },
 	{ icon: BusinessProcess, title: 'Бизнес процессы', route: `/${Route.BusinessProcesses}` },
+	{ icon: Permissions, title: 'Права и доступы', route: `/${Route.PermissionsPage}` },
 ];
 
 interface SidebarProps {
