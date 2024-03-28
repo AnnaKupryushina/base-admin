@@ -1,3 +1,5 @@
+@import 'App/styles/mixins';
+
 .container {
     display: flex;
     flex-direction: column;
@@ -6,6 +8,8 @@
 
 .title {
     margin: 0 0 10px 14px;
+
+    @include add-elipsis-string;
 }
 
 .document {
