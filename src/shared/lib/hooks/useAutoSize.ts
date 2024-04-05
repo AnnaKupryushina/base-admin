@@ -1,9 +1,13 @@
 import { useEffect } from 'react';
 
+import { useContainerDimensions } from './useContainerDimensions';
+
 export const useAutosizeTextArea = (
 	textAreaRef: HTMLTextAreaElement | null,
-	value: string
+	value: string,
 ) => {
+	const { width } = useContainerDimensions(textAreaRef);
+
 	useEffect(() => {
 		if (textAreaRef) {
 			textAreaRef.style.height = '0px';
@@ -11,5 +15,5 @@ export const useAutosizeTextArea = (
 
 			textAreaRef.style.height = scrollHeight + 2 + 'px';
 		}
-	}, [textAreaRef, value]);
+	}, [textAreaRef, value,  width]);
 };

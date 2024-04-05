@@ -60,11 +60,4 @@ module.exports = {
 		__IS_DEV__: true,
 		__API__: true,
 	},
-	// 'settings': {
-	// 	'import/resolver': {
-	// 		'alias': [
-	// 			['', './src'],
-	// 		]
-	// 	}
-	// }
 };
