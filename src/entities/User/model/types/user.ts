@@ -1,8 +1,8 @@
 export interface User {
-    id: string;
-    userName: string;
+	id: string;
+	userName: string;
 }
 
 export interface UserSchema {
-    authData?: User;
+	authData?: User;
 }

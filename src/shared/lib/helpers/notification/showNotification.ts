@@ -5,7 +5,11 @@ export type ErrorDescription = {
 	canceled?: boolean;
 };
 
-export const showErrorNotification = (error: any) => { //TODO fix type
+interface ApiError {
+	response: { data: string };
+}
+
+export const showErrorNotification = (error: ApiError) => {
 	notify({
 		type: 'danger',
 		message: error ? error.response.data : 'Упс, что-то пошло не так',

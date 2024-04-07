@@ -9,7 +9,7 @@ import { createDocument } from '../../model/services/createDocument';
 import { fetchDocuments } from 'entities/Template/model/services/fetchDocuments';
 
 interface UseDocumentProps {
-	templateId: string,
+	templateId: number,
 	documentId?: string,
 	afterSubmit?: () => void,
 }

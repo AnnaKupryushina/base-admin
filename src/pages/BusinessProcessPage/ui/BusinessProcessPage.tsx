@@ -79,7 +79,7 @@ export const BusinessProcessPage = () => {
 					setOpenTemplate();
 					setTemplateId(null);
 				}}
-				templateId={templateId}
+				templateId={+templateId}
 			/>
 		</>
 	);
