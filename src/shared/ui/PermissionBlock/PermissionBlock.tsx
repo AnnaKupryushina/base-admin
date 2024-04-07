@@ -10,26 +10,26 @@ interface NestedItem {
 	nested?: NestedItem[];
 }
 
+interface BlockData {
+	title: string;
+	nested?: NestedItem[];
+}
 interface BlockProps {
 	blockIndex: number;
 	blockData: BlockData;
 	parentNumericPrefix?: string;
 }
 
-interface BlockData {
-	title: string;
-	nested?: NestedItem[];
-}
-
-const PermissionBlock = ({ blockIndex, blockData, parentNumericPrefix = '' }: BlockProps) => {
+export const PermissionBlock = ({ blockIndex, blockData, parentNumericPrefix = '' }: BlockProps) => {
 	const [checked, toggleBlock] = useToggle(false);
-
 	const numericPrefix = parentNumericPrefix ? `${parentNumericPrefix}.${blockIndex + 1}` : `${blockIndex + 1}`;
-
-	const renderNestedPermissions = () => {
-		if (!blockData.nested) return null;
-
-		return (
+	return (
+		<div className={cls.permissionBlock}>
+			<div className={cls.permissionHeader}>
+				<h2>{numericPrefix}. {blockData.title}</h2>
+				<Toggle checked={checked} onChange={toggleBlock} />
+			</div>
+			{blockData.nested &&
 			<div className={cls.nestedPermissionBlock}>
 				{blockData.nested.map((nestedItem: NestedItem, index: number) => (
 					<div className={cls.nestedPermissionItem} key={index}>
@@ -42,18 +42,7 @@ const PermissionBlock = ({ blockIndex, blockData, parentNumericPrefix = '' }: Bl
 					</div>
 				))}
 			</div>
-		);
-	};
-
-	return (
-		<div className={cls.permissionBlock}>
-			<div className={cls.permissionHeader}>
-				<h2>{numericPrefix}. {blockData.title}</h2>
-				<Toggle checked={checked} onChange={toggleBlock} />
-			</div>
-			{renderNestedPermissions()}
+			}
 		</div>
 	);
 };
-
-export default PermissionBlock;
