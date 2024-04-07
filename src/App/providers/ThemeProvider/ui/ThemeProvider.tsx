@@ -11,13 +11,13 @@ import {
 } from 'react';
 
 export enum Theme {
-    Light = 'app_light_theme',
-    Dark = 'app_dark_theme'
+	Light = 'app_light_theme',
+	Dark = 'app_dark_theme'
 }
 
 interface ThemeContextProps {
-    theme?: Theme;
-    setTheme?: Dispatch<SetStateAction<Theme>>;
+	theme?: Theme;
+	setTheme?: Dispatch<SetStateAction<Theme>>;
 }
 
 export const ThemeContext = createContext<ThemeContextProps>({});
@@ -37,8 +37,8 @@ export const ThemeProvider = ({ children }: PropsWithChildren) => {
 };
 
 interface useThemeResult {
-    toggleTheme: () => void;
-    theme: Theme;
+	toggleTheme: () => void;
+	theme: Theme;
 }
 
 export const useTheme = (): useThemeResult => {

@@ -1,11 +1,15 @@
+@import 'App/styles/mixins';
+
 .container {
     display: flex;
     flex-direction: column;
-    width: 395px;
+    width: var(--template-block-width);
 }
 
 .title {
     margin: 0 0 10px 14px;
+
+    @include add-elipsis-string;
 }
 
 .document {
@@ -13,7 +17,6 @@
 
     .block {
         position: relative;
-        width: 395px;
         display: flex;
         flex-direction: column;
     }

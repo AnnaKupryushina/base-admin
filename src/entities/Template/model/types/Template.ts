@@ -142,10 +142,13 @@ export type Block =
     LabelBlock |
     FileBlock;
 
-export interface Template {
-	id: string;
-	title: string;
+export interface Template extends TemplateTitle {
 	createdAt?: Dayjs;
 	order: string[];
 	fields: Record<string, Block>;
+}
+
+export interface TemplateTitle {
+	id: number;
+	title: string;
 }

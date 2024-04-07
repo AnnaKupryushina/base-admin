@@ -3,8 +3,10 @@ import { useParams } from 'react-router-dom';
 import cn from 'classnames';
 
 import { Template, useTemplate, getTemplatelsIsLoading } from 'entities/Template';
+import { Route } from 'entities/Route/ui/Route';
 import { LoadingContainer, HeadlessContainer, ContentHeaderTheme } from 'layouts/User';
-import { ButtonVariant, ButtonVsLink } from 'shared/ui/Button';
+import { Button, ButtonVariant, ButtonVsLink } from 'shared/ui/Button';
+import { useToggle } from 'shared/lib/hooks/useToggle';
 import { EditableTextField } from 'features/EditableTextField/EditableTextField';
 import GoBackWithAlert from 'features/goBack/goBackWithAlert';
 
@@ -14,16 +16,17 @@ import templateCls from './Template.module.scss';
 const theme =  ContentHeaderTheme.Default;
 
 export const TemplatePage = () => {
-	const { templateId } = useParams();
+	const templateId = +useParams().templateId;
 	const { methods, saveInfo, initialValues } = useTemplate(templateId);
 	const { formState } = methods;
 
 	const primaryButton = useMemo(() => ({
-		text: 'Сохранить и закрыть',
+		text: 'Сохранить',
 		onClick: saveInfo,
 	}), [saveInfo]);
 
 	const [title, setTitle] = useState('');
+	const [showRoute, setShowRoute] = useToggle(false);
 
 	useEffect(() => {
 		initialValues.title && setTitle(initialValues.title);
@@ -56,10 +59,23 @@ export const TemplatePage = () => {
 			}
 		>
 			<LoadingContainer getElements={getTemplatelsIsLoading}>
-				<Template
-					methods={methods}
-					initialValues={initialValuesWithTitle}
-				/>
+				<div className={templateCls.contentTemplate}>
+					<Template
+						methods={methods}
+						initialValues={initialValuesWithTitle}
+					/>
+					{!!templateId &&
+						<Button
+							variant={ButtonVariant.Outlined}
+							onClick={setShowRoute}
+						>
+							Добавить маршрут
+						</Button>
+					}
+					{showRoute &&
+						<Route setToggle={setShowRoute} />
+					}
+				</div>
 			</LoadingContainer>
 		</HeadlessContainer>
 	);

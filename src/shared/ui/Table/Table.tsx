@@ -1,15 +1,10 @@
 import React from 'react';
-import { useTable, useSortBy } from 'react-table';
+import { useTable, useSortBy, type Column, UseTableHooks } from 'react-table';
 
 import { useDragDrop } from 'shared/lib/hooks/useDragDrop';
 import { Draggable } from 'shared/ui/Draggable/Draggable';
 
 import cls from './Table.module.scss';
-
-interface Column {
-	Header: string;
-	accessor: string;
-}
 
 interface Row extends Record<string, string | number> {
 	id: string;

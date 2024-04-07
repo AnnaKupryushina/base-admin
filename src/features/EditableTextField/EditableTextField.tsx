@@ -29,8 +29,10 @@ export const EditableTextField = ({
 			className={className}
 			value={value}
 			onChange={(value) => {
-				setValue(value);
-				validate(value);
+				if (value.length < 257) {
+					setValue(value);
+					validate(value);
+				}
 			}}
 			onFocus={() => setIsFocused(true)}
 			onBlur={() => {
