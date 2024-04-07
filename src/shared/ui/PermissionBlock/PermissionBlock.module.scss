@@ -1,14 +1,14 @@
 .permissionBlock {
     width: 90%;
     margin-left: 20px;
-    border: 1px solid #000000; 
+    border: 1px solid var(--dark-color);
     border-radius: 10px;
     margin-top: 10px;
     padding: 10px;
 }
 
 .nestedPermissionBlock {
-    background-color: #ffffff;
+    background-color:  var(--light-color);
     border-radius: 10px;
     margin-top: 10px;
     padding: 10px;
@@ -25,20 +25,22 @@ label {
 }
 
 .permissionBlock {
-    border: 1px solid #ccc;
-    background-color: rgba(var(--accent-color-transparent), 0.2);
+    border: 1px solid var(--middle-light-color);
+    // background-color: rgba(var(--accent-color-transparent), 0.2);
 
 .permissionHeader {
     padding: 10px;
 }
 
 .nestedPermissionBlock {
-    border: 1px solid #000000; 
+    border: 1px solid var(--dark-color);
+    background-color: rgba(var(--accent-color-transparent), 0.2);
     margin-top: 10px;
     padding: 10px;
 
     .nestedPermissionItem {
-        border: 1px solid #000000; 
+        background-color: var(--light-color);
+        border: 1px solid var(--dark-color);
         border-radius: 10px;
         margin-bottom: 5px;
     }
