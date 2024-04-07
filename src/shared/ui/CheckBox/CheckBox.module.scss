@@ -7,3 +7,19 @@
     margin-left: 10px;
     display: inline-block;
 }
+
+.nestedWrapper {
+    display: flex;
+    flex-direction: column;
+    margin-left: 10px;
+}
+
+.nestedElement {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    margin-right: 10px;
+    margin-top: 5px;
+}
+
+

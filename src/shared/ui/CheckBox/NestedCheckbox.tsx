@@ -1,7 +1,8 @@
-import React, { useRef } from 'react';
+import { useState, useEffect } from 'react';
 
-import { UncontrolledCheckBox, CheckBoxProps } from './UncontrolledCheckbox';
-import { useToggle } from 'shared/lib/hooks/useToggle';
+import Toggle from 'shared/ui/Toggle/Toggle';
+
+import cls from './CheckBox.module.scss';
 
 interface NestedItem {
 	title?: string;
@@ -9,25 +10,45 @@ interface NestedItem {
 	nested?: NestedItem[];
 }
 
-interface NestedCheckBoxProps extends CheckBoxProps {
+interface NestedCheckBoxProps {
+	label?: string;
 	nested?: NestedItem[];
+	checked?: boolean;
+	onChange?: (checked: boolean) => void;
+	numericPrefix?: string;
 }
 
-export const NestedCheckBox: React.FC<NestedCheckBoxProps> = ({ label, name, nested, ...rest }) => {
+export const NestedCheckBox = ({ label, nested, checked: propChecked = false, onChange, numericPrefix = '' }: NestedCheckBoxProps) => {
+	const [checked, setChecked] = useState(propChecked || false);
 
-	const checkboxRef = useRef<HTMLInputElement>(null);
-	const [isChecked, toggleCheckbox] = useToggle(false);
+	useEffect(() => {
+		setChecked(propChecked);
+	}, [propChecked]);
+
+	const handleToggle = () => {
+		const newChecked = !checked;
+		setChecked(newChecked);
+		onChange?.(newChecked);
+	};
 
 	return (
-		<div style={{ marginLeft: '20px' }}>
-			<UncontrolledCheckBox label={label} name={name} ref={checkboxRef} onChange={toggleCheckbox} {...rest} />
-			{isChecked && nested && (
-				<div>
-					{nested.map((item) => (
-						<NestedCheckBox key={item.name} label={item.title} nested={item.nested}/>
-					))}
-				</div>
-			)}
+		<div className={cls.nestedWrapper}>
+			<div className={cls.nestedElement}>
+				<label>
+					{numericPrefix && <span className={cls.prefix}>{numericPrefix + '.'}</span>}
+					{label}
+				</label>
+				<Toggle checked={checked} onChange={handleToggle} />
+			</div>
+			{nested?.map((item, index) => (
+				<NestedCheckBox
+					key={index}
+					label={item.title}
+					nested={item.nested}
+					checked={checked}
+					numericPrefix={numericPrefix ? `${numericPrefix}.${index + 1}` : `${index + 1}`}
+				/>
+			))}
 		</div>
 	);
 };

@@ -9,6 +9,7 @@ export enum Route {
 	BusinessProcesses = 'business',
 	Profile = 'profile',
 	Settings = 'settings',
+	PermissionsPage = 'permissions'
 }
 
 export interface Module {
@@ -25,6 +26,7 @@ const TemplateComponentsPage = lazy(() => import('pages/TemplateComponentsPage')
 const ProfilePage = lazy(() => import('pages/Profile'));
 const SettingsPage = lazy(() => import('pages/Settings'));
 const BusinessProcessPage = lazy(() => import('pages/BusinessProcessPage'));
+const PermissionsPage = lazy(() => import('pages/PermissionsPage'));
 
 export const routes: Module[] = [
 	{ path: Route.Main, component: Main },
@@ -35,5 +37,6 @@ export const routes: Module[] = [
 	{ path: Route.BusinessProcesses, component: BusinessProcessPage },
 	{ path: Route.Profile, component: ProfilePage },
 	{ path: Route.Settings, component: SettingsPage },
+	{ path: Route.PermissionsPage, component: PermissionsPage },
 	{ path: Route.NotFound, component: NotFound },
 ];
