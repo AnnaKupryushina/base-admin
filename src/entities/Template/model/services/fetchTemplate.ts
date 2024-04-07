@@ -6,7 +6,7 @@ import { Template } from '../types/Template';
 
 export const fetchTemplate = createAsyncThunk<
 Template,
-string,
+number,
 ThunkConfig<string>
 >(
 	'template/fetchTemplate',

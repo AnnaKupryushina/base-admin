@@ -149,6 +149,6 @@ export interface Template extends TemplateTitle {
 }
 
 export interface TemplateTitle {
-	id: string;
+	id: number;
 	title: string;
 }

@@ -2,7 +2,7 @@
 let timeout: ReturnType<typeof setTimeout>;
 
 export const debouncedCallback = <T>(
-	callBack: (options: T) => void,
+	callBack: (options?: T) => void,
 	time = 300,
 ) => {
 	const handleDebounceCallback = (options: T) => {
