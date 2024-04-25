@@ -13,7 +13,13 @@ export const Input = forwardRef(({
 	...otherProps
 }: InputProps, ref: RefObject<HTMLInputElement>) => {
 	const onChangeHandler = (event: ChangeEvent<HTMLInputElement>) => {
-		onChange?.(event.target.value);
+		const value = event.target.value;
+
+		if (otherProps.type === 'number') {
+			onChange?.(typeof value === 'number' ? value : '');
+		} else {
+			onChange?.(value);
+		}
 	};
 
 	return (
@@ -21,6 +27,7 @@ export const Input = forwardRef(({
 			{...otherProps}
 			value={value ?? ''}
 			onChange={onChangeHandler}
+			type={otherProps.type}
 			ref={ref}
 		/>
 	);

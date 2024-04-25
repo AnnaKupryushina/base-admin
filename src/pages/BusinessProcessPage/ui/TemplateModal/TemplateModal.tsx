@@ -6,7 +6,7 @@ import cls from './TemplateModal.module.scss';
 
 interface TemplateModalProps {
 	isOpen: boolean;
-	templateId: number | null; //
+	templateId: number | null;
 	onClose: () => void;
 }
 

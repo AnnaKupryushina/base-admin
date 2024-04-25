@@ -8,7 +8,7 @@ import {
 } from 'react';
 import cn from 'classnames';
 
-import { useCloseByOutsideClick } from 'shared/lib/hooks/useCloseByOutsideClick';
+import { useCallbackByOutsideClick } from 'shared/lib/hooks/useCallbackByOutsideClick';
 
 import { Portal } from '../Portal/Portal';
 
@@ -47,7 +47,7 @@ export const Modal = ({
 		}
 	}, [onClose]);
 
-	useCloseByOutsideClick(ref, onCloseHandler);
+	useCallbackByOutsideClick(ref, onCloseHandler);
 
 	useEffect(() => {
 		const onKeyDown = (event: KeyboardEvent) => {

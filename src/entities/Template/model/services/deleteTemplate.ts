@@ -7,7 +7,7 @@ import { Template } from '../types/Template';
 import { fetchTemplates } from './fetchTemplates';
 
 export interface ParamsTemplate {
-	templateId: string;
+	templateId: number;
 	fully: boolean;
 }
 

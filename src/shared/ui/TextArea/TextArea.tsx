@@ -2,6 +2,7 @@ import { ChangeEvent, RefObject, TextareaHTMLAttributes, forwardRef, useRef } fr
 import cn from 'classnames';
 
 import { useAutosizeTextArea } from 'shared/lib/hooks/useAutoSize';
+import { useCallbackByOutsideClick } from 'shared/lib/hooks/useCallbackByOutsideClick';
 
 import { Error } from '../Error/Error';
 
@@ -13,7 +14,7 @@ export interface TextAreaProps extends Omit<TextareaHTMLAttributes<HTMLTextAreaE
 	error?: string;
 	value?: string;
 	onChange?: (value: string) => void;
-	hideBorder: boolean;
+	hideBorder?: boolean;
 }
 
 export const TextArea = forwardRef(({
@@ -24,7 +25,7 @@ export const TextArea = forwardRef(({
 	hidden,
 	value,
 	onChange,
-	hideBorder,
+	hideBorder = true,
 	...otherProps
 }: TextAreaProps, ref: RefObject<HTMLTextAreaElement>) => {
 	const textAreaRef = useRef<HTMLTextAreaElement>(null);
@@ -32,6 +33,8 @@ export const TextArea = forwardRef(({
 	const customRef = ref ?? textAreaRef;
 
 	useAutosizeTextArea(customRef.current, value);
+
+	useCallbackByOutsideClick(customRef, () => customRef.current.blur());
 
 	const onChangeHandler = (event: ChangeEvent<HTMLTextAreaElement>) => {
 		onChange?.(event.target.value);

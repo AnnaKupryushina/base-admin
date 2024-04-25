@@ -6,6 +6,7 @@ import { templateReducer } from 'entities/Template/model/slice/templateSlice';
 import { templatesReducer } from 'entities/Template/model/slice/templatesSlice';
 import { DocumentsReducer } from 'entities/Template/model/slice/documentsSlice';
 import { paginationReducer } from 'entities/Pagination/model/slice/paginationSlice';
+import { arrowsReducer } from 'entities/Arrow/model/slice/ArrowSlice';
 import { loginReducer } from 'features/AuthByUsername';
 
 import { StateSchema, ThunkExtraArg } from './StateSchema';
@@ -23,6 +24,7 @@ export function createReduxStore(
 		templatesPage: templatesReducer,
 		documents: DocumentsReducer,
 		pagination: paginationReducer,
+		arrows: arrowsReducer,
 	};
 
 	const reducerManager = createReducerManager(rootReducers);

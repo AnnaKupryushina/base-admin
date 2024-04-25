@@ -8,7 +8,7 @@ import { ElPerPage } from 'shared/ui/Pagination/Pagination';
 import { Document } from '../types/Document';
 
 export interface ParamsDocument {
-	templateId: string;
+	templateId: number;
 	page: number;
 	size: ElPerPage;
 }

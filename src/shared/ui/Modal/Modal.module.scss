@@ -19,10 +19,10 @@
     padding: 40px;
     border-radius: 7px;
     background: var(--middle-light-color);
-    max-width: 60%;
+    max-width: 90%;
     transition: .3s transform;
     transform: scale(.5);
-    overflow-y: scroll;
+    overflow-y: auto;
     max-height: 95vh;
 }
 

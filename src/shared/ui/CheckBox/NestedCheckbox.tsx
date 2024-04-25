@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 
 import Toggle from 'shared/ui/Toggle/Toggle';
 
@@ -19,11 +19,7 @@ interface NestedCheckBoxProps {
 }
 
 export const NestedCheckBox = ({ label, nested, checked: propChecked = false, onChange, numericPrefix = '' }: NestedCheckBoxProps) => {
-	const [checked, setChecked] = useState(propChecked || false);
-
-	useEffect(() => {
-		setChecked(propChecked);
-	}, [propChecked]);
+	const [checked, setChecked] = useState(propChecked);
 
 	const handleToggle = () => {
 		const newChecked = !checked;
@@ -42,7 +38,7 @@ export const NestedCheckBox = ({ label, nested, checked: propChecked = false, on
 			</div>
 			{nested?.map((item, index) => (
 				<NestedCheckBox
-					key={index}
+					key={`${index}${checked}`}
 					label={item.title}
 					nested={item.nested}
 					checked={checked}

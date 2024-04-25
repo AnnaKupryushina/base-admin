@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import cn from 'classnames';
 
@@ -35,14 +35,11 @@ interface SidebarProps {
 export const SideBar = ({ className }: SidebarProps) => {
 	const { pathname } = useLocation();
 
+	const activeLink = items.map(element => element.route).indexOf(pathname);
+
 	const [collapsed, setCollapsed] = useState(false);
-	const [activeLink, setActiveLink] = useState(0);
 
 	const onToggle = () => setCollapsed(prev => !prev);
-
-	useEffect(() => {
-		setActiveLink(items.map(element => element.route).indexOf(pathname));
-	}, [pathname]);
 
 	return (
 		<div className={cn(cls.sidebar, className, { [cls.collapsed]: collapsed })}>
