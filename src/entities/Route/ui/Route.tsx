@@ -43,10 +43,6 @@ export const Route  = ({ setToggle, methods, initialValues }: RouteProps) => {
 
 	const updateXarrow = useXarrow();
 
-	console.log(arrows);
-
-	console.log(steps);
-
 	return (
 		<FormProvider {...methods}>
 			<div className={cls.container}>
@@ -105,7 +101,7 @@ function reducer(state: StageType, action: { type: string; payload: string }) {
 }
 
 export const Stage  = ({ id }: { id: string }) => {
-	const [step, dispatch] = useReducer(reducer, { id, title: '', dateTo: '', states: [], stateTransitions: [] });
+	const [step, dispatch] = useReducer(reducer, { id, title: '', dateTo: '', states: [] });
 
 	const changeTitle = (status: string) => dispatch({ type: 'setTitle', payload: status });
 
@@ -115,7 +111,6 @@ export const Stage  = ({ id }: { id: string }) => {
 
 	return (
 		<div className={cls.step}>
-			{/* <div className={cls.stepMove}>MOVE</div> */}
 			<EditableTextField
 				value={step.title}
 				onChange={changeTitle}
@@ -154,7 +149,7 @@ const pointsInitial = {
 };
 
 function statusReducer(state: StateI, action: { type: string; payload: string | { side: Side } }) {
-	if (action.type === 'setTitle') {
+	if (action.type === 'setTitle' && typeof action.payload === 'string') {
 		return {
 			...state,
 			title: action.payload,
@@ -168,10 +163,6 @@ export const Status = ({ id }: { id: string }) => {
 
 	const changeTitle = (title: string) => dispatch({ type: 'setTitle', payload: title });
 
-	//const addPoint = (side: Side) => dispatch({ type: 'addPoint', payload: { side } });
-
-	//console.log(step);
-
 	return (
 		<div
 			className={cls.statusContainer}
@@ -179,9 +170,6 @@ export const Status = ({ id }: { id: string }) => {
 			onMouseOver={setToggle}
 			onMouseOut={setToggle}
 			onMouseDown={stopPropagation}
-			//onClick={() => {
-			//addPoint(Side.Top)
-			//}}
 		>
 			<Points
 				togglePoints={togglePoints}

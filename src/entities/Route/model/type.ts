@@ -17,39 +17,24 @@ interface Coordinates {
 	left: number;
 }
 
-// interface Status {
-// 	id: number;
-// 	points: Record<number, number>;
-// 	title: string;
-// 	coordinates: { top: number, left: number };
-// }
-
-
 export interface StateI {
 	id: string;
-	title: string; //name переименовать в title чтобы одинаково
-	points: string[]; //
+	title: string;
+	points: string[];
 	coord?: Coordinates;
 }
 
 export interface Stage {
 	id: string;
-	title: string; //name переименовать в title
-	//priority: string; //?
-	dateTo: Dayjs;
-	//groupId: number; //?
-	//states: { name: string, stateTransitions: StateTransition[] }[]; //переименовать в статус? перенести стрелки сюда
-	states: StateI[];
-	//stateTransitions?: StateTransition[];
-	//points: string[]; //
+	title: string;
+	dateTo: string;
+	states: string[]; //StateI
 }
 
 export interface Route {
 	title: string;
-	//stages?: Stage[];
-	//stageTransitions: StageTransition[];
-	order: string[]; //
-	values: Record<string, Stage>; //
+	order: string[];
+	values: Record<string, Stage>;
 	templateId: number;
 	stateTransitions: { start: string, end: string }[];
 }
