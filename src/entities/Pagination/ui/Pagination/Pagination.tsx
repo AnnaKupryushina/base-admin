@@ -13,12 +13,16 @@ interface Pagination {
 	page: number;
 }
 
-interface PaginationProps <T extends object>{
+interface HasTemplateId {
+	templateId: number;
+}
+
+interface PaginationProps <T extends HasTemplateId>{
 	request: (params: T | Pagination) => AnyAction;
 	params: T;
 }
 
-export const Pagination = <T extends object,>({ request, params }: PaginationProps<T>) => {
+export const Pagination = <T extends HasTemplateId,>({ request, params }: PaginationProps<T>) => {
 	const dispatch = useAppDispatch();
 
 	const pagination = useSelector(getPagination);

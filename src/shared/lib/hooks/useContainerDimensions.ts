@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+
 import { debouncedCallback } from '../helpers/debouncedCallback';
 
 export const useContainerDimensions = <T extends HTMLElement>(myRef: T) => {

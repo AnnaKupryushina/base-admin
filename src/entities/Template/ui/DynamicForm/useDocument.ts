@@ -23,7 +23,7 @@ export const useDocument = ({
 
 	const { methods, initialValues } = useTemplate(templateId, true);
 
-	const isUpdate = +documentId;
+	const isUpdate = +documentId; //нужно ли редактировать документы? сейчас это не подключено
 
 	const saveInfo = useCallback(() => {
 		const event = isUpdate ? updateDocument : createDocument;

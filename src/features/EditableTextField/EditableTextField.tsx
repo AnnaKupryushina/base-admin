@@ -1,46 +1,47 @@
 import { Dispatch, SetStateAction, useRef, useState } from 'react';
 
 import { useValidate } from 'shared/lib/hooks/useValidate';
-import { TextArea } from 'shared/ui/TextArea/TextArea';
+import { TextArea, TextAreaProps } from 'shared/ui/TextArea/TextArea';
 
-interface EditableTextFieldProps {
+interface EditableTextFieldProps extends TextAreaProps {
 	value: string;
-	setValue: Dispatch<SetStateAction<string>>;
-	className: string;
+	onChange: Dispatch<SetStateAction<string>>;
+	placeholder?: string;
+	hasValidation?: boolean;
 }
 
 export const EditableTextField = ({
 	value,
-	setValue,
-	className,
+	onChange,
+	placeholder,
+	hasValidation = false,
 	...rest
 }: EditableTextFieldProps) => {
 	const titleRef = useRef(null);
 
 	const [isFocused, setIsFocused] = useState(false);
 
-	const { error, validate } = useValidate();
+	const { error, validate } = useValidate(hasValidation);
 
 	return (
 		<TextArea
 			{...rest}
 			ref={titleRef}
-			placeholder='Введите название шаблона'
-			className={className}
+			placeholder={placeholder}
 			value={value}
 			onChange={(value) => {
 				if (value.length < 257) {
-					setValue(value);
-					validate(value);
+					onChange(value);
+					validate?.(value);
 				}
 			}}
 			onFocus={() => setIsFocused(true)}
 			onBlur={() => {
 				setIsFocused(false);
-				validate(value);
+				validate?.(value);
 			}}
 			hideBorder={!!value && !isFocused}
-			error={error}
+			error={error ?? ''}
 		/>
 	);
 };

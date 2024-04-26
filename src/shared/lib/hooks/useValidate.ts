@@ -2,7 +2,7 @@ import { useCallback, useState } from 'react';
 
 import { MAX_LENGTH_255, REQUIRED_FIELD } from 'shared/const/validationErrors';
 
-export const useValidate = () => {
+export const useValidate = (hasValidation: boolean) => {
 	const [error, setError] = useState('');
 
 	const validate = useCallback((value: string) => {
@@ -13,5 +13,5 @@ export const useValidate = () => {
 		setError(error);
 	}, []);
 
-	return { error, validate };
+	return hasValidation ? { error, validate } : {};
 };

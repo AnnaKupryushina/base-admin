@@ -45,9 +45,12 @@ export const TemplatePage = () => {
 						/>
 					</div>
 					<EditableTextField
+						key={initialValues.title}
 						className={templateCls.title}
-						value={initialValuesWithTitle.title}
-						setValue={setTitle}
+						value={title}
+						onChange={setTitle}
+						placeholder='Введите название шаблона'
+						hasValidation={true}
 					/>
 					<div className={cls.buttons}>
 						<ButtonVsLink

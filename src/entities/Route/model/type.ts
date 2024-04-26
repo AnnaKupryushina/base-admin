@@ -12,18 +12,36 @@ export interface StageTransition {
 	nextStage: string;
 }
 
+interface Coordinates {
+	top: number;
+	left: number;
+}
+
+export interface StateI {
+	id: string;
+	title: string;
+	points: string[];
+	coord?: Coordinates;
+}
+
 export interface Stage {
-	name: string;
-	priority: string;
-	dateTo: Dayjs;
-	groupId: number;
-	states: { name: string }[];
-	stateTransitions: StateTransition[];
+	id: string;
+	title: string;
+	dateTo: string;
+	states: string[]; //StateI
 }
 
 export interface Route {
 	title: string;
-	stages: Stage[];
-	stageTransitions: StageTransition[];
+	order: string[];
+	values: Record<string, Stage>;
 	templateId: number;
+	stateTransitions: { start: string, end: string }[];
+}
+
+export enum Side {
+	Top,
+	Right,
+	Bottom,
+	Left
 }
