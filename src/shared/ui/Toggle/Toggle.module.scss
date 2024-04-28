@@ -2,7 +2,7 @@
   margin-right: 20px;
 }
 
-.toggle input[type="checkbox"] {
+.toggle input {
   display: none;
 }
 
@@ -32,9 +32,14 @@ input:checked + .slider {
   background-color: var(--accent-color);
 }
 
+input + .slider.intermediate {
+  background-color: #ccc;
+}
+
 input:checked + .slider:before {
   transform: translateX(20px);
 }
 
-
-
+input + .slider.intermediate:before {
+  transform: translateX(10px);
+}
