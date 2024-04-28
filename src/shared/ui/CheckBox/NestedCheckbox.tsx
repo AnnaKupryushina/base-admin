@@ -9,7 +9,7 @@ import cls from './CheckBox.module.scss';
 interface NestedCheckBoxProps {
 	label?: string;
 	nested?: NestedItem[];
-	checked?: boolean | null;
+	checked?: boolean;
 	onChange?: (checked: boolean) => void;
 	numericPrefix?: string;
 }

@@ -4,7 +4,7 @@ import { NestedItem } from './type';
 
 interface UseNestedProps {
 	nested?: NestedItem[];
-	checked?: boolean | null;
+	checked?: boolean;
 	onChange?: (checked: boolean) => void;
 }
 
