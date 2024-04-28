@@ -4,6 +4,7 @@ import { NestedCheckBox } from 'shared/ui/CheckBox/NestedCheckbox';
 import { Toggle } from 'shared/ui/Toggle/Toggle';
 
 import cls from './PermissionBlock.module.scss';
+import { useNested } from '../CheckBox/useNested';
 
 interface NestedItem {
 	title?: string;
@@ -22,7 +23,12 @@ interface BlockProps {
 }
 
 export const PermissionBlock = ({ blockIndex, blockData, parentNumericPrefix = '' }: BlockProps) => {
-	//const { checked, isIntermediate, handleToggle, toggleBlock } = useNested({ nested: blockData.nested, checked: false });
+	// const {
+	// 	checked,
+	// 	isIntermediate,
+	// 	toggleBlock,
+	// 	onChange1,
+	// } = useNested({ nested: blockData.nested, checked: false });
 	const [nested, setNested] = useState(new Array(blockData.nested.length).fill(false));
 
 	const numericPrefix = parentNumericPrefix ? `${parentNumericPrefix}.${blockIndex + 1}` : `${blockIndex + 1}`;
