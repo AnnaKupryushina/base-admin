@@ -3,8 +3,8 @@ import { ChangeEvent, RefObject, forwardRef } from 'react';
 import { Input as UncontrolledInput, InputProps as UncontrolledInputProps } from './UncontrolledInput';
 
 export interface InputProps extends Omit<UncontrolledInputProps, 'value' | 'onChange'> {
-	value?: string;
-	onChange?: (value: string) => void;
+	value?: string | number;
+	onChange?: (value: string | number) => void;
 }
 
 export const Input = forwardRef(({
@@ -13,13 +13,9 @@ export const Input = forwardRef(({
 	...otherProps
 }: InputProps, ref: RefObject<HTMLInputElement>) => {
 	const onChangeHandler = (event: ChangeEvent<HTMLInputElement>) => {
-		const value = event.target.value;
+		const value = otherProps.type === 'number' ? +event.target.value : event.target.value;
 
-		if (otherProps.type === 'number') {
-			onChange?.(typeof value === 'number' ? value : '');
-		} else {
-			onChange?.(value);
-		}
+		onChange?.(value);
 	};
 
 	return (
