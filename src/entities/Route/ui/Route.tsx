@@ -3,6 +3,7 @@ import { TransformWrapper, TransformComponent } from 'react-zoom-pan-pinch';
 import { FormProvider, UseFormReturn } from 'react-hook-form';
 import { v4 as uuidv4 } from 'uuid';
 import { useSelector } from 'react-redux';
+import { useXarrow } from 'react-xarrows';
 
 import { Button, ButtonVariant } from 'shared/ui/Button';
 import { CloseButtonIcon } from 'shared/ui/Button/IconButton/CloseIconButton';
@@ -16,7 +17,6 @@ import { getArrows } from 'entities/Arrow/model/slice/selectors';
 import { Route as RouteType, Side, Stage as StageType, StateI } from '../model/type';
 
 import cls from './Route.module.scss';
-import { useXarrow } from 'react-xarrows';
 
 const stopPropagation = (event: MouseEvent) => {
 	event.stopPropagation();
