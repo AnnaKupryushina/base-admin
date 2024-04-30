@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from 'react';
+import { useCallback, useMemo, useRef, useState } from 'react';
 
 import { NestedCheckBox } from 'shared/ui/CheckBox/NestedCheckbox';
 import { Toggle } from 'shared/ui/Toggle/Toggle';
@@ -60,13 +60,13 @@ export const PermissionBlock = ({ blockIndex, blockData, parentNumericPrefix = '
 	return (
 		<div className={cls.permissionBlock}>
 			<div className={cls.permissionHeader}>
-				<h2>{numericPrefix}. {blockData.title}</h2>
 				<Toggle checked={checked} onChange={toggleBlock} isIntermediate={isIntermediate} />
+				<h2>{numericPrefix}. {blockData.title}</h2>
 			</div>
 			{blockData.nested &&
 				<div className={cls.nestedPermissionBlock}>
 					{blockData.nested.map((nestedItem: NestedItem, index: number) => {
-						return 					(
+						return (
 							<div className={cls.nestedPermissionItem} key={index}>
 								<NestedCheckBox
 									key={`${index}${checked}`}
@@ -74,7 +74,7 @@ export const PermissionBlock = ({ blockIndex, blockData, parentNumericPrefix = '
 									nested={nestedItem.nested}
 									checked={checked}
 									numericPrefix={`${numericPrefix}.${index + 1}`}
-									onChange={(value) => {
+									onChange={(value: boolean) => {
 										setNested(items => {
 											const newItems = [...items];
 											newItems[index] = value;

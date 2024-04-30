@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useRef, useState } from 'react';
+import { useCallback, useMemo, useRef, useState, memo } from 'react';
 
 import {  Toggle } from 'shared/ui/Toggle/Toggle';
 
@@ -15,7 +15,7 @@ interface NestedCheckBoxProps {
 	numericPrefix?: string;
 }
 
-export const NestedCheckBox = ({
+export const NestedCheckBox = memo(({
 	label,
 	nested,
 	checked: propChecked = false,
@@ -62,11 +62,11 @@ export const NestedCheckBox = ({
 	return (
 		<div className={cls.nestedWrapper}>
 			<div className={cls.nestedElement}>
+				<Toggle checked={checked} onChange={handleToggle} isIntermediate={isIntermediate} />
 				<label>
 					{numericPrefix && <span className={cls.prefix}>{numericPrefix + '.'}</span>}
 					{label}
 				</label>
-				<Toggle checked={checked} onChange={handleToggle} isIntermediate={isIntermediate} />
 			</div>
 			{nested?.map((item, index) => (
 				<NestedCheckBox
@@ -76,11 +76,17 @@ export const NestedCheckBox = ({
 					checked={checked}
 					numericPrefix={numericPrefix ? `${numericPrefix}.${index + 1}` : `${index + 1}`}
 					onChange={(value) => {
-						//onChange1(index, value);
-						onChange(value);
-						setNested(items => {
+						const new1 = [...nestedS];
 
+						new1[index] = value;
+						const states = new Set(new1);
+
+						onChange(!(states.has(false) && states.size === 1));
+
+						setNested(items => {
 							const newItems = [...items];
+
+
 							newItems[index] = value;
 
 							return newItems;
@@ -90,4 +96,4 @@ export const NestedCheckBox = ({
 			))}
 		</div>
 	);
-};
+});
