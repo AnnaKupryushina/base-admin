@@ -3,7 +3,10 @@ import { useNavigate } from 'react-router-dom';
 
 import { Button, ButtonVariant, ButtonSize } from 'shared/ui/Button';
 import { Modal } from 'shared/ui/Modal/Modal';
+import Close from 'shared/assets/icons/close.svg';
 import GoBack from 'shared/assets/icons/goBack.svg';
+
+import cls from './goBackWithAlert.module.scss';
 
 interface GoBackWithAlertProps {
 	hasChanged: boolean;
@@ -33,19 +36,26 @@ const GoBackWithAlert = ({ hasChanged, alertMessage }: GoBackWithAlertProps) => 
 
 	return (
 		<div>
-			<div className="navigation">
+			<div>
 				<Button onClick={handleGoBack} variant={ButtonVariant.Clear} size={ButtonSize.XS}>
 					<GoBack />
 				</Button>
 			</div>
 			<Modal isOpen={showAlert}>
+				<div className={cls.header}>
+					<Button onClick={handleCancelBack} variant={ButtonVariant.Clear} size={ButtonSize.S}>
+						<Close />
+					</Button>
+				</div>
 				<p>{alertMessage}</p>
-				<Button onClick={handleConfirmBack} variant={ButtonVariant.Contained} size={ButtonSize.S}>
+				<div className={cls.container}>
+					<Button onClick={handleConfirmBack} variant={ButtonVariant.Contained} size={ButtonSize.M}>
                         Да
-				</Button>
-				<Button onClick={handleCancelBack} variant={ButtonVariant.Outlined} size={ButtonSize.S}>
+					</Button>
+					<Button onClick={handleCancelBack} variant={ButtonVariant.Outlined} size={ButtonSize.M}>
                         Нет
-				</Button>
+					</Button>
+				</div>
 			</Modal>
 
 		</div>

@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useMemo, useEffect, useState, useCallback } from 'react';
 import { useParams } from 'react-router-dom';
 
 import GoBackWithAlert from 'features/goBack/goBackWithAlert';
@@ -8,8 +8,17 @@ import { MainContainer, LoadingContainer } from 'layouts/User';
 export const TemplatePage = () => {
 	const { templateId } = useParams();
 	const { methods, saveInfo, initialValues } = useTemplate(templateId);
-	const { formState } = methods;
+	const [hasChanged, setHasChanged] = useState(false);
+	const [addedField, setAddedField] = useState(false);
 
+	useEffect(() => {
+		const isFormDirty = methods.formState.isDirty;
+		setHasChanged(isFormDirty || addedField);
+	}, [methods.formState, addedField]);
+
+	const handleAddElement = useCallback(() => {
+		setAddedField(true);
+	}, []);
 
 	const header = useMemo(() => ({
 		title: 'Шаблон',
@@ -19,11 +28,11 @@ export const TemplatePage = () => {
 		},
 		backElement: (
 			<GoBackWithAlert
-				hasChanged={formState.isDirty}
+				hasChanged={hasChanged}
 				alertMessage="У вас есть несохраненные изменения. Вы уверены, что хотите продолжить?"
 			/>
 		),
-	}), [saveInfo, formState.isDirty]);
+	}), [saveInfo, hasChanged]);
 
 	return (
 		<MainContainer header={header}>
@@ -31,6 +40,7 @@ export const TemplatePage = () => {
 				<Template
 					methods={methods}
 					initialValues={initialValues}
+					onAddElement={handleAddElement}
 				/>
 			</LoadingContainer>
 		</MainContainer>

@@ -16,12 +16,18 @@ import { Template } from '../../../../model/types/Template';
 
 import cls from './FieldsGroup.module.scss';
 
-export const FieldsGroup = ({ className, initialValues }: { className: string, initialValues: Template }) => {
+export const FieldsGroup = ({ className, initialValues, onAddElement }: { className: string, initialValues: Template, onAddElement: () => void }) => {
 	const { register, setValue, formState: { errors } } = useFormContext();
 
 	const [order, setOrder] = useState<string[]>(initialValues.order);
 	const [newBlockKey, setNewBlockKey] = useState('');
 	const [index, setIndex] = useState<number>(order.length);
+
+	useEffect(() => {
+		if (order.length > initialValues.order.length) {
+			onAddElement();
+		}
+	}, [order, initialValues.order, onAddElement]);
 
 	const hasItems = order.length;
 
