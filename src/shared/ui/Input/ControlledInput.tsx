@@ -13,7 +13,9 @@ export const Input = forwardRef(({
 	...otherProps
 }: InputProps, ref: RefObject<HTMLInputElement>) => {
 	const onChangeHandler = (event: ChangeEvent<HTMLInputElement>) => {
-		const value = otherProps.type === 'number' ? +event.target.value : event.target.value;
+		const value = otherProps.type === 'number'
+			? !isNaN(+event.target.value) ? +event.target.value : ''
+			: event.target.value;
 
 		onChange?.(value);
 	};
