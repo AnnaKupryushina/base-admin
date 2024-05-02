@@ -9,7 +9,9 @@ interface UseNestedProps {
 }
 
 export const useNested = ({ nested, checked: propChecked, onChange }: UseNestedProps) => {
-	const [nestedS, setNested] = useState(new Array(nested?.length).fill(propChecked ?? false));
+	const nestedLength = nested?.length;
+
+	const [nestedS, setNested] = useState(new Array(nestedLength).fill(propChecked ?? false));
 
 	const prevChecked = useRef(false);
 
@@ -35,12 +37,12 @@ export const useNested = ({ nested, checked: propChecked, onChange }: UseNestedP
 		const newChecked = !checked;
 
 		onChange?.(newChecked);
-		setNested(new Array(nested?.length).fill(newChecked));
-	}, [checked, nested?.length, onChange]);
+		setNested(new Array(nestedLength).fill(newChecked));
+	}, [checked, nestedLength, onChange]);
 
 	const toggleBlock = useCallback(() => {
-		setNested(new Array(nested?.length).fill(!checked));
-	}, [checked, nested?.length]);
+		setNested(new Array(nestedLength).fill(!checked));
+	}, [checked, nestedLength]);
 
 	const onChange1 = useCallback((index: number, value: boolean) => {
 		setNested(items => {
@@ -50,7 +52,6 @@ export const useNested = ({ nested, checked: propChecked, onChange }: UseNestedP
 			return newItems;
 		});
 	}, []);
-
 
 	return { checked, isIntermediate, handleToggle, toggleBlock, onChange1, nested: nestedS };
 };

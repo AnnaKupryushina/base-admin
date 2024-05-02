@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { useParams } from 'react-router-dom';
 import cn from 'classnames';
 
@@ -12,6 +12,7 @@ import GoBackWithAlert from 'features/goBack/goBackWithAlert';
 
 import cls from '../../../layouts/User/Components/MainContainer/ContentHeader/ContentHeader.module.scss';
 import templateCls from './Template.module.scss';
+import { useTitle } from './useTitle';
 
 const theme =  ContentHeaderTheme.Default;
 
@@ -25,14 +26,9 @@ export const TemplatePage = () => {
 		onClick: saveInfo,
 	}), [saveInfo]);
 
-	const [title, setTitle] = useState('');
+	const { initialValuesWithTitle, title, setTitle } = useTitle(initialValues);
+
 	const [showRoute, setShowRoute] = useToggle(false);
-
-	useEffect(() => {
-		initialValues.title && setTitle(initialValues.title);
-	}, [initialValues.title]);
-
-	const initialValuesWithTitle = useMemo(() => ({ ...initialValues, title }), [initialValues, title]);
 
 	return (
 		<HeadlessContainer

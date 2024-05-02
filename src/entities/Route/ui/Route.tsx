@@ -25,8 +25,8 @@ const stopPropagation = (event: MouseEvent) => {
 const DOUBLE_CLICK = { disabled: true };
 
 interface  RouteProps {
-	methods: UseFormReturn<FormData>;
-	initialValues: RouteType;
+	methods?: UseFormReturn<FormData>;
+	initialValues?: RouteType;
 	setToggle: () => void;
 }
 

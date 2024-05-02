@@ -1,9 +1,10 @@
-import { useMemo, useRef, useState } from 'react';
+import { useCallback, useMemo, useRef, useState } from 'react';
 
 import { NestedCheckBox } from 'shared/ui/CheckBox/NestedCheckbox';
 import { Toggle } from 'shared/ui/Toggle/Toggle';
 
 import cls from './PermissionBlock.module.scss';
+import { useNested } from '../CheckBox/useNested';
 
 interface NestedItem {
 	title?: string;
@@ -22,7 +23,12 @@ interface BlockProps {
 }
 
 export const PermissionBlock = ({ blockIndex, blockData, parentNumericPrefix = '' }: BlockProps) => {
-	//const { checked, isIntermediate, handleToggle, toggleBlock } = useNested({ nested: blockData.nested, checked: false });
+	// const {
+	// 	checked,
+	// 	isIntermediate,
+	// 	toggleBlock,
+	// 	onChange1,
+	// } = useNested({ nested: blockData.nested, checked: false });
 	const [nested, setNested] = useState(new Array(blockData.nested.length).fill(false));
 
 	const numericPrefix = parentNumericPrefix ? `${parentNumericPrefix}.${blockIndex + 1}` : `${blockIndex + 1}`;
@@ -54,13 +60,13 @@ export const PermissionBlock = ({ blockIndex, blockData, parentNumericPrefix = '
 	return (
 		<div className={cls.permissionBlock}>
 			<div className={cls.permissionHeader}>
-				<h2>{numericPrefix}. {blockData.title}</h2>
 				<Toggle checked={checked} onChange={toggleBlock} isIntermediate={isIntermediate} />
+				<h2>{numericPrefix}. {blockData.title}</h2>
 			</div>
 			{blockData.nested &&
 				<div className={cls.nestedPermissionBlock}>
 					{blockData.nested.map((nestedItem: NestedItem, index: number) => {
-						return 					(
+						return (
 							<div className={cls.nestedPermissionItem} key={index}>
 								<NestedCheckBox
 									key={`${index}${checked}`}
@@ -68,7 +74,7 @@ export const PermissionBlock = ({ blockIndex, blockData, parentNumericPrefix = '
 									nested={nestedItem.nested}
 									checked={checked}
 									numericPrefix={`${numericPrefix}.${index + 1}`}
-									onChange={(value) => {
+									onChange={(value: boolean) => {
 										setNested(items => {
 											const newItems = [...items];
 											newItems[index] = value;
