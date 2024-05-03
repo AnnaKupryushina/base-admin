@@ -9,16 +9,16 @@ import GoBack from 'shared/assets/icons/goBack.svg';
 import cls from './goBackWithAlert.module.scss';
 
 interface GoBackWithAlertProps {
-	hasChanged: boolean;
+	checkHasChanged: () => boolean;
 	alertMessage: string;
 }
 
-const GoBackWithAlert = ({ hasChanged, alertMessage }: GoBackWithAlertProps) => {
+const GoBackWithAlert = ({ checkHasChanged, alertMessage }: GoBackWithAlertProps) => {
 	const navigate = useNavigate();
 	const [showAlert, setShowAlert] = useState(false);
 
 	const handleGoBack = () => {
-		if (hasChanged) {
+		if (checkHasChanged()) { 
 			setShowAlert(true);
 		} else {
 			navigate(-1);
@@ -36,11 +36,9 @@ const GoBackWithAlert = ({ hasChanged, alertMessage }: GoBackWithAlertProps) => 
 
 	return (
 		<div>
-			<div>
-				<Button onClick={handleGoBack} variant={ButtonVariant.Clear} size={ButtonSize.XS}>
-					<GoBack />
-				</Button>
-			</div>
+			<Button onClick={handleGoBack} variant={ButtonVariant.Clear} size={ButtonSize.XS}>
+				<GoBack />
+			</Button>
 			<Modal isOpen={showAlert}>
 				<div className={cls.header}>
 					<Button onClick={handleCancelBack} variant={ButtonVariant.Clear} size={ButtonSize.S}>

@@ -13,7 +13,7 @@ interface TemplateProps {
 	initialValues: TemplateI
 }
 
-export const Template = ({ methods, initialValues, onAddElement }: TemplateProps & { onAddElement: () => void }) => {
+export const Template = ({ methods, initialValues }: TemplateProps ) => {
 	return (
 		<FormProvider {...methods}>
 			<div className={cls.container}>
@@ -25,7 +25,6 @@ export const Template = ({ methods, initialValues, onAddElement }: TemplateProps
 				<FieldsGroup
 					className={cls.fieldsGroup}
 					initialValues={initialValues}
-					onAddElement={onAddElement}
 				/>
 			</div>
 		</FormProvider>
