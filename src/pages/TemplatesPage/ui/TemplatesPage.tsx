@@ -38,12 +38,12 @@ export const TemplatesPage = () => {
 									className={cls.item}
 									to={`/${Route.Templates}/${element.id}`}
 								>
-									{element.title}
+									<div className={cls.itemTitle}>{element.title}</div>
 									<DeleteButtonIcon
 										className={cls.delete}
 										onClick={(event: MouseEvent) => {
 											event.preventDefault();
-											dispatch(deleteTemplate(element.id));
+											dispatch(deleteTemplate({ templateId: element.id, fully: false }));
 										}}
 									/>
 								</Link>

@@ -5,7 +5,7 @@ import { showErrorNotification, showSuccessNotification } from 'shared/lib/helpe
 
 import { Block } from '../types/Template';
 
-type Data = Record<string, Record<string, Block> | string>;
+type Data = Record<string, Record<string, Block> | string | number>;
 
 export const updateDocument = createAsyncThunk<
 Data,

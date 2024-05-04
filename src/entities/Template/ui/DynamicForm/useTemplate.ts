@@ -24,15 +24,13 @@ export const FORM_CONFIG: {
 };
 
 export const useTemplate = (
-	templateId: string,
+	templateId: number,
 	isDocument = false,
 ) => {
 	const dispatch = useAppDispatch();
 	const navigate = useNavigate();
 
 	const initialValues = useSelector(getTemplate);
-
-	const isUpdate = +templateId;
 
 	const validationSchema = useMemo(() => {
 		const documentSchema = getDocumentSchema(initialValues.fields);
@@ -48,26 +46,31 @@ export const useTemplate = (
 	});
 
 	useEffect(() => {
-		isUpdate && dispatch(fetchTemplate(templateId));
-	}, [dispatch, isUpdate, templateId]);
+		templateId && dispatch(fetchTemplate(templateId));
+	}, [dispatch, templateId]);
 
 	useEffect(() => {
 		return () => {
-			!isDocument && dispatch(templateSlice.actions.reset());
+			dispatch(templateSlice.actions.reset());
 		};
 	}, [isDocument, dispatch]);
 
 	const saveInfo = useCallback(() => {
-		const event = isUpdate ? updateTemplate : createTemplate;
+		const event = templateId ? updateTemplate : createTemplate;
 
 		methods.handleSubmit(async (data: Template) => {
-			const dataWithId = isUpdate ? { ...data, id: templateId } : data;
+			const dataWithId = templateId ? { ...data, id: templateId } : data;
 
-			dispatch(event(dataWithId));
-			navigate(`/${Route.Templates}`);
+			const result = await dispatch(event(dataWithId));
+
+			const { error, payload: { id } } = result;
+
+			if (!error && id) {
+				navigate(`/${Route.Templates}/${id}`);
+			}
 		})();
 	// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [isUpdate, methods.handleSubmit, templateId, dispatch, navigate]);
+	}, [methods.handleSubmit, templateId, dispatch, navigate]);
 
 	return {
 		methods,

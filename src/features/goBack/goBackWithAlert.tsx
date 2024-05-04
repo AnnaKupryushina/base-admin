@@ -55,7 +55,6 @@ const GoBackWithAlert = ({ checkHasChanged, alertMessage }: GoBackWithAlertProps
 					</Button>
 				</div>
 			</Modal>
-
 		</div>
 	);
 };

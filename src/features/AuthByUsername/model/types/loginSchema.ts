@@ -1,6 +1,6 @@
 export interface LoginScheme {
-    userName: string;
-    password: string;
-    isLoading: boolean;
-    error?: string;
+	userName: string;
+	password: string;
+	isLoading: boolean;
+	error?: string;
 }

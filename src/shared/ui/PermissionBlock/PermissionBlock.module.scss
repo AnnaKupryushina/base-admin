@@ -17,7 +17,6 @@
 .permissionHeader {
     display: flex;
     align-items: center;
-    justify-content: space-between;
 }
 
 label {
@@ -28,21 +27,21 @@ label {
     border: 1px solid var(--middle-light-color);
     // background-color: rgba(var(--accent-color-transparent), 0.2);
 
-.permissionHeader {
-    padding: 10px;
-}
-
-.nestedPermissionBlock {
-    border: 1px solid var(--dark-color);
-    background-color: rgba(var(--accent-color-transparent), 0.2);
-    margin-top: 10px;
-    padding: 10px;
-
-    .nestedPermissionItem {
-        background-color: var(--light-color);
-        border: 1px solid var(--dark-color);
-        border-radius: 10px;
-        margin-bottom: 5px;
+    .permissionHeader {
+        padding: 10px;
     }
-}
+
+    .nestedPermissionBlock {
+        border: 1px solid var(--dark-color);
+        background-color: rgba(var(--accent-color-transparent), 0.2);
+        margin-top: 10px;
+        padding: 10px;
+
+        .nestedPermissionItem {
+            background-color: var(--light-color);
+            border: 1px solid var(--dark-color);
+            border-radius: 10px;
+            margin-bottom: 5px;
+        }
+    }
 }

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import cn from 'classnames';
 
@@ -7,7 +7,6 @@ import { AppLink } from 'shared/ui/Link/Link';
 import { Route } from 'shared/configs/routes';
 import Home from 'shared/assets/icons/home.svg';
 import EventList from 'shared/assets/icons/eventList.svg';
-//import TemplateAdd from 'shared/assets/icons/templateAdd.svg'; //remove if ununsed
 import Profile from 'shared/assets/icons/profile.svg';
 import Settings from 'shared/assets/icons/settings.svg';
 import BusinessProcess from 'shared/assets/icons/businessProcesses.svg';
@@ -19,7 +18,6 @@ import cls from './SideBare.module.scss';
 const items = [
 	{ icon: Home, title: 'Рабочий стол', route: `/${Route.Main}` },
 	{ icon: EventList, title: 'Шаблоны', route: `/${Route.Templates}` },
-	// { icon: TemplateAdd, title: 'Создать шаблон', route: `${Route.Templates}/0` },
 	// { icon: Home, title: 'Финансовое планирование', route: '' },
 	// { icon: Home, title: 'Документы', route: '' },
 	// { icon: Home, title: 'Организационная структура', route: '' },
@@ -37,14 +35,11 @@ interface SidebarProps {
 export const SideBar = ({ className }: SidebarProps) => {
 	const { pathname } = useLocation();
 
+	const activeLink = items.map(element => element.route).indexOf(pathname);
+
 	const [collapsed, setCollapsed] = useState(false);
-	const [activeLink, setActiveLink] = useState(0);
 
 	const onToggle = () => setCollapsed(prev => !prev);
-
-	useEffect(() => {
-		setActiveLink(items.map(element => element.route).indexOf(pathname));
-	}, [pathname]);
 
 	return (
 		<div className={cn(cls.sidebar, className, { [cls.collapsed]: collapsed })}>

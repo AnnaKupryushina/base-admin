@@ -1,6 +1,6 @@
 import { useContext } from 'react';
 
-import { FormCheckBox, FormInput, BlockPath } from 'shared/ui/Form';
+import { FormInput, BlockPath, FormMultiSelect, FormCheckBoxGroup } from 'shared/ui/Form';
 
 import { ChangeBlockTypeSelect } from '../../ChangeBlockTypeSelect/ChangeBlockTypeSelect';
 import { EditingContext } from '../../../context';
@@ -21,7 +21,7 @@ export const CheckBox = ({
 
 	return (
 		<>
-			<FormCheckBox
+			<FormCheckBoxGroup
 				{ ...restProps }
 				name={`${BlockPath.Values}.${name}`}
 				formPath={name}
@@ -38,6 +38,14 @@ export const CheckBox = ({
 			<FormInput
 				label={Labels.Label}
 				name={`${name}.${BlockPath.Label}`}
+				hidden={status !== Status.Editing}
+				isRegister={type === TemplateView.Template}
+			/>
+			<FormMultiSelect
+				label={Labels.Options}
+				name={`${name}.${BlockPath.Options}`}
+				initialOptions={[]}
+				isMulti={true}
 				hidden={status !== Status.Editing}
 				isRegister={type === TemplateView.Template}
 			/>

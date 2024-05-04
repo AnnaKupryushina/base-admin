@@ -1,5 +1,5 @@
 .container {
-    min-height: 100%;
+    height: calc(100vh - 85px);
     display: flex;
     flex-direction: column;
     background-color: rgba(var(--middle-light-color-transparent), 0.3);

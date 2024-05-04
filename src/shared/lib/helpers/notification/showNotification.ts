@@ -5,10 +5,14 @@ export type ErrorDescription = {
 	canceled?: boolean;
 };
 
-export const showErrorNotification = (error?: ErrorDescription) => {
+interface ApiError {
+	response: { data: string };
+}
+
+export const showErrorNotification = (error: ApiError) => {
 	notify({
 		type: 'danger',
-		message: error ? error.message : 'Упс, что-то пошло не так',
+		message: error ? error.response.data : 'Упс, что-то пошло не так',
 	});
 };
 

@@ -1,4 +1,5 @@
 export { FormCheckBox } from './CheckBox/FormCheckBox';
+export { FormCheckBoxGroup } from './CheckBox/FormCheckBoxGroup';
 export { FormInput } from './Input/FormInput';
 export { FormMultiInput } from './MultiInput/FormMultiInput';
 export { FormMultiSelect } from './CreatableSelect/FormCreatableSelect';

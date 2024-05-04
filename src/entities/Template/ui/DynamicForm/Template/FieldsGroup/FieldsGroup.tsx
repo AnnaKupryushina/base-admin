@@ -25,7 +25,7 @@ export const FieldsGroup = ({ className, initialValues }: { className: string, i
 
 	const hasItems = order.length;
 
-	const [isOpen, toggleIsOpen] = useToggle(false);
+	const [isOpen, toggleIsOpen, setToggle] = useToggle(false);
 
 	const onAddButtonClick = useCallback((index: number) => {
 		const keyOfBlock = getKey();
@@ -39,8 +39,13 @@ export const FieldsGroup = ({ className, initialValues }: { className: string, i
 
 	useEffect(() => {
 		register(BlockPath.Order);
-		setValue(BlockPath.Order, [...draggable.items]);
-	}, [draggable.items, register, setValue]);
+		setValue(BlockPath.Order, order);
+	}, [order, register, setValue]);
+
+	useEffect(() => {
+		register(BlockPath.Title);
+		setValue(BlockPath.Title, initialValues.title);
+	}, [initialValues.title, register, setValue]);
 
 	return (
 		<>
@@ -71,7 +76,7 @@ export const FieldsGroup = ({ className, initialValues }: { className: string, i
 					keyOfBlock={newBlockKey}
 					setOrder={setOrder}
 					isOpen={isOpen}
-					setToggle={toggleIsOpen}
+					setToggle={setToggle}
 					key={String(isOpen)}
 				/>
 			</div>

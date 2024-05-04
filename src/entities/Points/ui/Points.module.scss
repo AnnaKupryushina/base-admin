@@ -1,0 +1,17 @@
+.point {
+    position: absolute;
+    border: 1px solid var(--dark-color);
+    border-radius: 50%;
+    width: 12px;
+    height: 12px;
+    background-color: var(--light-color);
+
+    &:hover {
+        background-color: var(--dark-color);
+    }
+}
+
+.notVisible {
+    border: none; 
+    background-color: transparent;
+}

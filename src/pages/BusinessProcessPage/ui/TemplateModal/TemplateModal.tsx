@@ -6,7 +6,7 @@ import cls from './TemplateModal.module.scss';
 
 interface TemplateModalProps {
 	isOpen: boolean;
-	templateId: string | null; //
+	templateId: number | null;
 	onClose: () => void;
 }
 
@@ -18,7 +18,7 @@ export const TemplateModal = ({
 	const { methods, saveInfo, initialValues } = useDocument({ templateId, afterSubmit: onClose });
 
 	return (
-		<Modal isOpen={isOpen}>
+		<Modal isOpen={isOpen} onClose={onClose}>
 			<Implementation
 				methods={methods}
 				initialValues={initialValues}

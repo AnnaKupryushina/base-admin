@@ -25,7 +25,7 @@ const mapData = (columns: { id: string }[], headerToObj: Record<string, string>,
 	return data;
 };
 
-export const DocumentsTable = ({ templateId }: { templateId: string }) => {
+export const DocumentsTable = ({ templateId }: { templateId: number }) => {
 	const dispatch = useAppDispatch();
 
 	const documents = useSelector(getDocuments.selectAll);
@@ -78,7 +78,7 @@ export const DocumentsTable = ({ templateId }: { templateId: string }) => {
 					/>
 				}
 				{templateId &&
-					<Pagination<{ templateId: string }>
+					<Pagination<{ templateId: number }>
 						request={fetchDocuments}
 						params={params}
 					/>
