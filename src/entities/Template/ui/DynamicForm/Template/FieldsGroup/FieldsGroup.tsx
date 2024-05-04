@@ -40,7 +40,7 @@ export const FieldsGroup = ({ className, initialValues }: { className: string, i
 	useEffect(() => {
 		register(BlockPath.Order);
 		setValue(BlockPath.Order, [...draggable.items]);
-	}, [draggable, register, setValue]);
+	}, [draggable.items, register, setValue]);
 
 	return (
 		<>
