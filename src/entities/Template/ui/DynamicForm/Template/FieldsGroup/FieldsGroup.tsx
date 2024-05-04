@@ -16,7 +16,7 @@ import { Template } from '../../../../model/types/Template';
 
 import cls from './FieldsGroup.module.scss';
 
-export const FieldsGroup = ({ className, initialValues }: { className: string, initialValues: Template }) => {
+export const FieldsGroup = ({ className, initialValues }: { className: string, initialValues: Template}) => {
 	const { register, setValue, formState: { errors } } = useFormContext();
 
 	const [order, setOrder] = useState<string[]>(initialValues.order);

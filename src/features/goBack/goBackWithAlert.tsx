@@ -3,19 +3,22 @@ import { useNavigate } from 'react-router-dom';
 
 import { Button, ButtonVariant, ButtonSize } from 'shared/ui/Button';
 import { Modal } from 'shared/ui/Modal/Modal';
+import Close from 'shared/assets/icons/close.svg';
 import GoBack from 'shared/assets/icons/goBack.svg';
 
+import cls from './goBackWithAlert.module.scss';
+
 interface GoBackWithAlertProps {
-	hasChanged: boolean;
+	checkHasChanged: () => boolean;
 	alertMessage: string;
 }
 
-const GoBackWithAlert = ({ hasChanged, alertMessage }: GoBackWithAlertProps) => {
+const GoBackWithAlert = ({ checkHasChanged, alertMessage }: GoBackWithAlertProps) => {
 	const navigate = useNavigate();
 	const [showAlert, setShowAlert] = useState(false);
 
 	const handleGoBack = () => {
-		if (hasChanged) {
+		if (checkHasChanged()) { 
 			setShowAlert(true);
 		} else {
 			navigate(-1);
@@ -33,21 +36,25 @@ const GoBackWithAlert = ({ hasChanged, alertMessage }: GoBackWithAlertProps) => 
 
 	return (
 		<div>
-			<div className="navigation">
-				<Button onClick={handleGoBack} variant={ButtonVariant.Clear} size={ButtonSize.XS}>
-					<GoBack />
-				</Button>
-			</div>
-			<Modal isOpen={showAlert} onClose={() => setShowAlert(false)}>
+			<Button onClick={handleGoBack} variant={ButtonVariant.Clear} size={ButtonSize.XS}>
+				<GoBack />
+			</Button>
+			<Modal isOpen={showAlert}>
+				<div className={cls.header}>
+					<Button onClick={handleCancelBack} variant={ButtonVariant.Clear} size={ButtonSize.S}>
+						<Close />
+					</Button>
+				</div>
 				<p>{alertMessage}</p>
-				<Button onClick={handleConfirmBack} variant={ButtonVariant.Contained} size={ButtonSize.S}>
-                    Да
-				</Button>
-				<Button onClick={handleCancelBack} variant={ButtonVariant.Outlined} size={ButtonSize.S}>
-                    Нет
-				</Button>
+				<div className={cls.container}>
+					<Button onClick={handleConfirmBack} variant={ButtonVariant.Contained} size={ButtonSize.M}>
+                        Да
+					</Button>
+					<Button onClick={handleCancelBack} variant={ButtonVariant.Outlined} size={ButtonSize.M}>
+                        Нет
+					</Button>
+				</div>
 			</Modal>
-
 		</div>
 	);
 };

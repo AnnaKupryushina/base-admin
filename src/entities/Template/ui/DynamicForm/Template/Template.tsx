@@ -11,7 +11,7 @@ interface TemplateProps {
 	initialValues: TemplateI;
 }
 
-export const Template = ({ methods, initialValues }: TemplateProps) => {
+export const Template = ({ methods, initialValues }: TemplateProps ) => {
 	return (
 		<FormProvider {...methods}>
 			<div className={cls.container}>

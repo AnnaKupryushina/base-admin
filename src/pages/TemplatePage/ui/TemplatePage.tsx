@@ -1,8 +1,10 @@
-import { useMemo } from 'react';
+import { useCallback, useMemo } from 'react';
 import { useParams } from 'react-router-dom';
 import cn from 'classnames';
 
 import { Template, useTemplate, getTemplatelsIsLoading } from 'entities/Template';
+import { MainContainer, LoadingContainer } from 'layouts/User';
+import { arrayCompare } from 'shared/lib/helpers/array/arrayCompare';
 import { Route } from 'entities/Route/ui/Route';
 import { LoadingContainer, HeadlessContainer, ContentHeaderTheme } from 'layouts/User';
 import { Button, ButtonVariant, ButtonVsLink } from 'shared/ui/Button';
@@ -19,7 +21,13 @@ const theme =  ContentHeaderTheme.Default;
 export const TemplatePage = () => {
 	const templateId = +useParams().templateId;
 	const { methods, saveInfo, initialValues } = useTemplate(templateId);
-	const { formState } = methods;
+	const { formState: { isDirty }, watch } = methods;
+
+	const checkHasChanged = useCallback(() => {
+		const formState = watch();
+		const orderChanged = arrayCompare(formState.order, initialValues.order);
+		return isDirty || orderChanged;
+	}, [watch, isDirty, initialValues]);
 
 	const primaryButton = useMemo(() => ({
 		text: 'Сохранить',
@@ -28,6 +36,19 @@ export const TemplatePage = () => {
 
 	const { initialValuesWithTitle, title, setTitle } = useTitle(initialValues);
 
+	const header = useMemo(() => ({
+		title: 'Шаблон',
+		primaryButton: {
+			text: 'Сохранить и закрыть',
+			onClick: saveInfo,
+		},
+		backElement: (
+			<GoBackWithAlert
+				checkHasChanged={checkHasChanged} 
+				alertMessage="У вас есть несохраненные изменения. Вы уверены, что хотите продолжить?"
+			/>
+		),
+	}), [saveInfo, checkHasChanged]);
 	const [showRoute, setShowRoute] = useToggle(false);
 
 	return (
