@@ -3,7 +3,6 @@ import { useParams } from 'react-router-dom';
 import cn from 'classnames';
 
 import { Template, useTemplate, getTemplatelsIsLoading } from 'entities/Template';
-import { MainContainer, LoadingContainer } from 'layouts/User';
 import { arrayCompare } from 'shared/lib/helpers/array/arrayCompare';
 import { Route } from 'entities/Route/ui/Route';
 import { LoadingContainer, HeadlessContainer, ContentHeaderTheme } from 'layouts/User';
@@ -36,19 +35,6 @@ export const TemplatePage = () => {
 
 	const { initialValuesWithTitle, title, setTitle } = useTitle(initialValues);
 
-	const header = useMemo(() => ({
-		title: 'Шаблон',
-		primaryButton: {
-			text: 'Сохранить и закрыть',
-			onClick: saveInfo,
-		},
-		backElement: (
-			<GoBackWithAlert
-				checkHasChanged={checkHasChanged} 
-				alertMessage="У вас есть несохраненные изменения. Вы уверены, что хотите продолжить?"
-			/>
-		),
-	}), [saveInfo, checkHasChanged]);
 	const [showRoute, setShowRoute] = useToggle(false);
 
 	return (
@@ -57,7 +43,7 @@ export const TemplatePage = () => {
 				<div className={cn(cls.contentHeader, templateCls.contentHeader, cls[theme])}>
 					<div className={cls.backElement}>
 						<GoBackWithAlert
-							hasChanged={formState.isDirty}
+							checkHasChanged={checkHasChanged}
 							alertMessage="У вас есть несохраненные изменения. Вы уверены, что хотите продолжить?"
 						/>
 					</div>

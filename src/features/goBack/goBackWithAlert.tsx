@@ -18,7 +18,7 @@ const GoBackWithAlert = ({ checkHasChanged, alertMessage }: GoBackWithAlertProps
 	const [showAlert, setShowAlert] = useState(false);
 
 	const handleGoBack = () => {
-		if (checkHasChanged()) { 
+		if (checkHasChanged()) {
 			setShowAlert(true);
 		} else {
 			navigate(-1);
