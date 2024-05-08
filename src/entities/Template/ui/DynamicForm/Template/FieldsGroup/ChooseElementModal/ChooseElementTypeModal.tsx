@@ -60,7 +60,7 @@ export const ChooseElementTypeModal = ({
                     Cancel
 				</Button>
 				<Button
-					disabled={!blockType}
+					disabled={!String(blockType)}
 					onClick={addBlock}
 					variant={ButtonVariant.Contained}
 				>
