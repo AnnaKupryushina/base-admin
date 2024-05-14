@@ -167,6 +167,7 @@ export const CreatableSelect = forwardRef(({
 					__isNew__: true
 				})}
 				isClearable
+				menuPortalTarget={document.body}
 			/>
 			<Error error={error} />
 		</div>

@@ -14,6 +14,7 @@ export const Container = () => {
 
 	return (
 		<div className={cn(cls.baseAdmin, theme)}>
+			<div id='portal-target' className={cls.portalTarget} />
 			<SideBar/>
 			<div className={cls.contentPage}>
 				<Header />

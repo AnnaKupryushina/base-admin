@@ -2,7 +2,7 @@ import { useState, useCallback, Dispatch, SetStateAction } from 'react';
 import { useFormContext } from 'react-hook-form';
 
 import { Modal } from 'shared/ui/Modal/Modal';
-import { Select } from 'shared/ui/Select/ControllesSelect';
+import { Select } from 'shared/ui/Select/ControlledSelect';
 import { Button, ButtonVariant } from 'shared/ui/Button';
 import { insertElement } from 'shared/lib/helpers/array/insertElement';
 import { BlockPath } from 'shared/ui/Form';
