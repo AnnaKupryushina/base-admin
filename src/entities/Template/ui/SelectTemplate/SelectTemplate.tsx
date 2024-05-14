@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { useSelector } from 'react-redux';
 
 import { useAppDispatch } from 'shared/lib/hooks/useAppDispatch';
-import { Select } from 'shared/ui/Select/ControllesSelect';
+import { Select } from 'shared/ui/Select/ControlledSelect';
 
 import { TemplateType } from '../../model/types/Type';
 import { getTemplatesSelect } from '../../model/slice/templatesSlice';

@@ -5,7 +5,7 @@ import { generateSequence } from 'shared/lib/helpers/array/generateSequence';
 
 import { Button } from '../Button/Button';
 import { Input } from '../Input/ControlledInput';
-import { Select } from '../Select/ControllesSelect';
+import { Select } from '../Select/ControlledSelect';
 
 import cls from './Pagination.module.scss';
 

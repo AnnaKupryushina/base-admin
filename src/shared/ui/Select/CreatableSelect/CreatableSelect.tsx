@@ -94,7 +94,7 @@ export interface CreatableSelectProps extends Omit<CreatableProps<Option, true, 
 	error?: string;
 }
 
-export const CreatableSelect = forwardRef(({
+export const CreatableSelect = forwardRef(({ //extend reusable select component
 	initialOptions = [],
 	label,
 	className,
@@ -167,6 +167,7 @@ export const CreatableSelect = forwardRef(({
 					__isNew__: true
 				})}
 				isClearable
+				menuPortalTarget={document.getElementById('portal-target')}
 			/>
 			<Error error={error} />
 		</div>

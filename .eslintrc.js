@@ -14,7 +14,7 @@ module.exports = {
 				'node': true
 			},
 			'files': [
-				'.eslintrc.{js,cjs}'
+				'.eslintrc.{js,cjs,ts,tsx}'
 			],
 			'parserOptions': {
 				'sourceType': 'script'
@@ -56,6 +56,9 @@ module.exports = {
 		'@typescript-eslint/indent': ['error', 'tab'],
 		'@typescript-eslint/no-unused-vars': 'warn',
 	},
+	excludes: [
+		'tsconfig.json'
+	],
 	globals: {
 		__IS_DEV__: true,
 		__API__: true,

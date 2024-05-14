@@ -1,6 +1,4 @@
-export type OptionValue = string | number;
-
-export type SelectItem<T extends OptionValue> = {
+export type SelectItem<T> = {
 	value: T;
 	label: string;
 	description?: string;

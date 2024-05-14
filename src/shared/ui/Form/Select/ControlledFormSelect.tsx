@@ -4,7 +4,7 @@ import cn from 'classnames';
 import { getSubstrBeforeLastDot } from 'shared/lib/helpers/string/getSubstrBeforeDot';
 import { OptionValue, SelectItem } from 'shared/ui/Select/type';
 
-import { Select, SelectProps } from '../../Select/ControllesSelect';
+import { Select, SelectProps } from '../../Select/ControlledSelect';
 import { BlockPath } from '../types';
 import { getLabel } from '../utils';
 

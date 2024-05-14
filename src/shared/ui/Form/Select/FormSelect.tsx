@@ -4,7 +4,7 @@ import cn from 'classnames';
 import { OptionValue, SelectItem } from 'shared/ui/Select/type';
 
 import { Select, SelectProps } from '../../Select/UncontrolledSelect';
-import { Select as SelectC } from '../../Select/ControllesSelect';
+import { Select as SelectC } from '../../Select/ControlledSelect';
 import { getLabel, getOptions } from '../utils';
 
 import cls from '../Form.module.scss';
