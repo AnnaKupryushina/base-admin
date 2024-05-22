@@ -40,6 +40,10 @@ export const Input = ({
 }: InputProps) => {
 	const { status, type: templateType } = useContext(EditingContext);
 
+	const handleNumberInput = (event: React.ChangeEvent<HTMLInputElement>) => {
+		event.target.value = event.target.value.replace(/[^0-9]/g, '');
+	};
+
 	return (
 		<>
 			<FormInput
@@ -51,6 +55,7 @@ export const Input = ({
 				readOnly={status === Status.Preview}
 				isRegister={templateType === TemplateView.Implementation}
 				placeholder={getPlaceholderText[type]}
+				onInput={type === BlockType.Number ? handleNumberInput : undefined}
 			/>
 			<ChangeBlockTypeSelect
 				name={name}
