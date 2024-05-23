@@ -5,7 +5,7 @@ import { v4 as uuidv4 } from 'uuid';
 import { useSelector } from 'react-redux';
 import { useXarrow } from 'react-xarrows';
 
-import { Button, ButtonVariant } from 'shared/ui/Button';
+import { Button, ButtonVariant, DeleteButtonIcon } from 'shared/ui/Button';
 import { CloseButtonIcon } from 'shared/ui/Button/IconButton/CloseIconButton';
 import { EditableTextField } from 'features/EditableTextField/EditableTextField'; //
 import { useToggle } from 'shared/lib/hooks/useToggle';
@@ -41,6 +41,10 @@ export const Route  = ({ setToggle, methods, initialValues }: RouteProps) => {
 		setSteps(steps => ([...steps, uuidv4()]));
 	};
 
+	const removeStep = (id: string) => {
+		setSteps(steps => ([...steps.filter(step => step !== id)]));
+	};
+
 	const updateXarrow = useXarrow();
 
 	return (
@@ -69,7 +73,7 @@ export const Route  = ({ setToggle, methods, initialValues }: RouteProps) => {
 					>
 						<TransformComponent wrapperClass={cls.panContainer}>
 							<div className={cls.pan}>
-								{steps.map((step) => <Stage key={step} id={step} />)}
+								{steps.map((step) => <Stage key={step} id={step} removeStep={removeStep} />)}
 							</div>
 						</TransformComponent>
 					</TransformWrapper>
@@ -92,6 +96,11 @@ function reducer(state: StageType, action: { type: string; payload: string }) {
 			...state,
 			states: [...state.states, action.payload],
 		};
+	} else if (action.type === 'removeStatus') {
+		return {
+			...state,
+			states: state.states.filter(state => state !== action.payload),
+		};
 	} else if (action.type === 'setDate') {
 		return {
 			...state,
@@ -100,7 +109,7 @@ function reducer(state: StageType, action: { type: string; payload: string }) {
 	}
 }
 
-export const Stage  = ({ id }: { id: string }) => {
+export const Stage  = ({ id, removeStep }: { id: string, removeStep: (id: string) => void }) => {
 	const [step, dispatch] = useReducer(reducer, { id, title: '', dateTo: '', states: [] });
 
 	const changeTitle = (status: string) => dispatch({ type: 'setTitle', payload: status });
@@ -109,8 +118,11 @@ export const Stage  = ({ id }: { id: string }) => {
 
 	const setDate = (date: string) => dispatch({ type: 'setDate', payload: date });
 
+	const removeStatus = (id: string) => dispatch({ type: 'removeStatus', payload: id });
+
 	return (
 		<div className={cls.step}>
+			<DeleteButtonIcon className={cls.deleteButton} onClick={() => removeStep(id)} />
 			<EditableTextField
 				value={step.title}
 				onChange={changeTitle}
@@ -131,7 +143,7 @@ export const Stage  = ({ id }: { id: string }) => {
 				Добавить статус
 			</Button>
 			<div className={cls.stepContainer}>
-				{step.states.map(status => <Status key={status} id={status} />)}
+				{step.states.map(status => <Status key={status} id={status} removeStatus={removeStatus} />)}
 			</div>
 		</div>
 	);
@@ -157,7 +169,7 @@ function statusReducer(state: StateI, action: { type: string; payload: string | 
 	}
 }
 
-export const Status = ({ id }: { id: string }) => {
+export const Status = ({ id, removeStatus }: { id: string, removeStatus: (id: string) => void }) => {
 	const [step, dispatch] = useReducer(statusReducer, { id, title: '', points: [], coord: { top: 0, left: 0 } });
 	const [togglePoints, setToggle] = useToggle(false);
 
@@ -171,6 +183,7 @@ export const Status = ({ id }: { id: string }) => {
 			onMouseOut={setToggle}
 			onMouseDown={stopPropagation}
 		>
+			<DeleteButtonIcon className={cls.deleteButton} onClick={() => removeStatus(id)} />
 			<Points
 				togglePoints={togglePoints}
 				parentId={id}

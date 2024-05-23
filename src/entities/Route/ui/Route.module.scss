@@ -51,6 +51,7 @@
 }
 
 .step {
+    position: relative;
     margin: 30px;
     padding: 30px;
     border: 1px solid var(--dark-color);
@@ -60,6 +61,18 @@
     display: flex;
     flex-direction: column;
     gap: 20px;
+    
+    .deleteButton {
+        position: absolute;
+        top: -5px;
+        right: -5px;
+        background-color: var(--light-color);
+        
+        &:hover {
+            background-color: rgba(var(--light-color-transparent), 0.2);
+            color: rgba(var(--accent-color-transparent), 0.8);
+        }
+    }
 }
 
 .stepMove {
