@@ -1,22 +1,26 @@
-import { useState, MouseEvent, useReducer } from 'react';
+import { useState, MouseEvent, useReducer, useInsertionEffect, useEffect } from 'react';
 import { TransformWrapper, TransformComponent } from 'react-zoom-pan-pinch';
 import { FormProvider, UseFormReturn } from 'react-hook-form';
 import { v4 as uuidv4 } from 'uuid';
 import { useSelector } from 'react-redux';
 import { useXarrow } from 'react-xarrows';
 
+import { useAppDispatch } from 'shared/lib/hooks/useAppDispatch';
 import { Button, ButtonVariant, DeleteButtonIcon } from 'shared/ui/Button';
 import { CloseButtonIcon } from 'shared/ui/Button/IconButton/CloseIconButton';
+import { Select } from 'shared/ui/Select/ControlledSelect';
 import { EditableTextField } from 'features/EditableTextField/EditableTextField'; //
 import { useToggle } from 'shared/lib/hooks/useToggle';
 import { Input } from 'shared/ui/Input/ControlledInput';
 import { Points } from 'entities/Points/ui/Points'; //
 import { Arrows } from 'entities/Arrow/ui/Arrows'; //
+import { arrowsSlice } from 'entities/Arrow/model/slice/ArrowSlice';
 import { getArrows } from 'entities/Arrow/model/slice/selectors';
 
 import { Route as RouteType, Side, Stage as StageType, StateI } from '../model/type';
 
 import cls from './Route.module.scss';
+
 
 const stopPropagation = (event: MouseEvent) => {
 	event.stopPropagation();
@@ -31,10 +35,12 @@ interface  RouteProps {
 }
 
 export const Route  = ({ setToggle, methods, initialValues }: RouteProps) => {
+	const dispatch = useAppDispatch();
+	const updateXarrow = useXarrow();
+
 	const arrows = useSelector(getArrows);
 
 	const [title, setTitle] = useState('');
-
 	const [steps, setSteps] = useState([]);
 
 	const addStep = () => {
@@ -43,22 +49,25 @@ export const Route  = ({ setToggle, methods, initialValues }: RouteProps) => {
 
 	const removeStep = (id: string) => {
 		setSteps(steps => ([...steps.filter(step => step !== id)]));
+		dispatch(arrowsSlice.actions.removeArrow({ id }));
 	};
 
-	const updateXarrow = useXarrow();
+	useEffect(() => {
+		updateXarrow();
+	}, [arrows]);
 
 	return (
 		<FormProvider {...methods}>
 			<div className={cls.container}>
 				<div className={cls.buttonsContainer}>
 					<Button onClick={addStep} variant={ButtonVariant.Contained}>
-						Добавить стадию
+						Добавить этап
 					</Button>
 					<EditableTextField
 						className={cls.routeTitle}
 						value={title}
 						onChange={setTitle}
-						placeholder='Название роута'
+						placeholder='Название этапа'
 						onMouseDown={stopPropagation}
 					/>
 				</div>
@@ -120,9 +129,24 @@ export const Stage  = ({ id, removeStep }: { id: string, removeStep: (id: string
 
 	const removeStatus = (id: string) => dispatch({ type: 'removeStatus', payload: id });
 
+	const appDispatch = useAppDispatch();
+
+	const onRemove = (id: string) => {
+		removeStatus(id);
+		appDispatch(arrowsSlice.actions.removeArrow({ id }));
+	}
+
+	const remove = () => {
+		removeStep(id);
+
+		step.states.forEach(id => {
+			appDispatch(arrowsSlice.actions.removeArrow({ id }));
+		});
+	}
+
 	return (
 		<div className={cls.step}>
-			<DeleteButtonIcon className={cls.deleteButton} onClick={() => removeStep(id)} />
+			<DeleteButtonIcon className={cls.deleteButton} onClick={remove} />
 			<EditableTextField
 				value={step.title}
 				onChange={changeTitle}
@@ -135,6 +159,10 @@ export const Stage  = ({ id, removeStep }: { id: string, removeStep: (id: string
 				type='date'
 				placeholder='Дата до'
 			/>
+			<Select //нужен эндпоинт для получения отделов
+				options={[]}
+				label='Добавить отдел'
+			/>
 			<Button
 				className={cls.addStatusButton}
 				onClick={addStatus}
@@ -143,7 +171,7 @@ export const Stage  = ({ id, removeStep }: { id: string, removeStep: (id: string
 				Добавить статус
 			</Button>
 			<div className={cls.stepContainer}>
-				{step.states.map(status => <Status key={status} id={status} removeStatus={removeStatus} />)}
+				{step.states.map(status => <Status key={status} id={status} removeStatus={onRemove} />)}
 			</div>
 		</div>
 	);
@@ -194,9 +222,6 @@ export const Status = ({ id, removeStatus }: { id: string, removeStatus: (id: st
 				onChange={changeTitle}
 				placeholder='Название статуса'
 			/>
-			<div className={cls.status}>
-				что должно быть здесь ?
-			</div>
 		</div>
 	);
 };
