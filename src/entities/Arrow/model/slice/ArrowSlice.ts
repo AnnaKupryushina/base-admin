@@ -28,6 +28,17 @@ export const arrowsSlice = createSlice({
 				state.startElement = fullId;
 			}
 		},
+		removeArrow(state, action: PayloadAction<{ id: string }>) {
+			const newArrows = [...state.arrows];
+
+			console.log(action.payload.id);
+
+			const arrows = newArrows.filter(arrow => {
+				return !arrow.start.includes(action.payload.id) && !arrow.end.includes(action.payload.id);
+			});
+
+			state.arrows = arrows;
+		},
 	},
 });
 
