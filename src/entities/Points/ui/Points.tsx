@@ -40,7 +40,6 @@ export const Points = ({ togglePoints, parentId }: PointsProps) => {
 				className={classNames(cls.point, { [cls.notVisible]: !togglePoints }) }
 				style={coord}
 				onClick={() => {
-					console.log(parentId, number);
 					dispatch(arrowsSlice.actions.addArrow({ parentId, number }));
 				}}
 			/>
