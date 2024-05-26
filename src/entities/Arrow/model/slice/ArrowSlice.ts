@@ -30,11 +30,10 @@ export const arrowsSlice = createSlice({
 		},
 		removeArrow(state, action: PayloadAction<{ id: string }>) {
 			const newArrows = [...state.arrows];
-
-			console.log(action.payload.id);
+			const id = action.payload.id;
 
 			const arrows = newArrows.filter(arrow => {
-				return !arrow.start.includes(action.payload.id) && !arrow.end.includes(action.payload.id);
+				return !arrow.start.includes(id) && !arrow.end.includes(id);
 			});
 
 			state.arrows = arrows;

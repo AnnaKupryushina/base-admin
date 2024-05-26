@@ -1,10 +1,11 @@
-import { useCallback, useMemo, useRef, useState } from 'react';
+import { Dispatch, memo, useCallback, useMemo, useRef, useState } from 'react';
 
 import { NestedCheckBox } from 'shared/ui/CheckBox/NestedCheckbox';
 import { Toggle } from 'shared/ui/Toggle/Toggle';
 
-import cls from './PermissionBlock.module.scss';
 import { useNested } from '../CheckBox/useNested';
+
+import cls from './PermissionBlock.module.scss';
 
 interface NestedItem {
 	title?: string;
@@ -53,9 +54,9 @@ export const PermissionBlock = ({ blockIndex, blockData, parentNumericPrefix = '
 
 	const isIntermediate = useMemo(() => new Set(nested).size > 1, [nested]);
 
-	const toggleBlock = () => {
+	const toggleBlock = useCallback(() => {
 		setNested(new Array(nested?.length).fill(!checked));
-	};
+	}, [nested, checked]);
 
 	return (
 		<div className={cls.permissionBlock}>
@@ -68,20 +69,12 @@ export const PermissionBlock = ({ blockIndex, blockData, parentNumericPrefix = '
 					{blockData.nested.map((nestedItem: NestedItem, index: number) => {
 						return (
 							<div className={cls.nestedPermissionItem} key={index}>
-								<NestedCheckBox
-									key={`${index}${checked}`}
-									label={nestedItem.title}
-									nested={nestedItem.nested}
+								<NestedCheckBoxMemo
+									index={index}
+									setNested={setNested}
+									nestedItem={nestedItem}
 									checked={checked}
 									numericPrefix={`${numericPrefix}.${index + 1}`}
-									onChange={(value: boolean) => {
-										setNested(items => {
-											const newItems = [...items];
-											newItems[index] = value;
-
-											return newItems;
-										});
-									}}
 								/>
 							</div>
 						);
@@ -91,3 +84,32 @@ export const PermissionBlock = ({ blockIndex, blockData, parentNumericPrefix = '
 		</div>
 	);
 };
+
+interface NestedCheckBoxMemoProps {
+	index: number;
+	checked: boolean;
+	setNested: Dispatch<React.SetStateAction<boolean[]>>;
+	nestedItem: NestedItem;
+	numericPrefix: string;
+}
+
+const NestedCheckBoxMemo = memo(({ index, checked, setNested, nestedItem, numericPrefix }: NestedCheckBoxMemoProps) => {
+	const onChnage = useCallback((value: boolean) => {
+		setNested(items => {
+			const newItems = [...items];
+			newItems[index] = value;
+
+			return newItems;
+		});
+	}, [])
+
+	return (
+		<NestedCheckBox
+			label={nestedItem.title}
+			nested={nestedItem.nested}
+			checked={checked}
+			numericPrefix={`${numericPrefix}.${index + 1}`}
+			onChange={onChnage}
+		/>
+	);
+})
