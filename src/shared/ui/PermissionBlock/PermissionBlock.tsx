@@ -52,7 +52,7 @@ export const PermissionBlock = ({ blockIndex, blockData, parentNumericPrefix = '
 		}
 	}, [nested]);
 
-	const isIntermediate = useMemo(() => new Set(nested).size > 1, [nested]);
+	const isIntermediate = new Set(nested).size > 1;
 
 	const toggleBlock = useCallback(() => {
 		setNested(new Array(nested?.length).fill(!checked));
@@ -68,7 +68,7 @@ export const PermissionBlock = ({ blockIndex, blockData, parentNumericPrefix = '
 				<div className={cls.nestedPermissionBlock}>
 					{blockData.nested.map((nestedItem: NestedItem, index: number) => {
 						return (
-							<div className={cls.nestedPermissionItem} key={index}>
+							<div className={cls.nestedPermissionItem} key={`${index}${checked}`}>
 								<NestedCheckBoxMemo
 									index={index}
 									setNested={setNested}
