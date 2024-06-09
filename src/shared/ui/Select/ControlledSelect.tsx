@@ -1,5 +1,5 @@
 import { forwardRef, RefObject, useEffect, useState, useRef, useMemo } from 'react';
-import SelectComponent, { GroupBase } from 'react-select';
+import SelectComponent, { CSSObjectWithLabel, GroupBase } from 'react-select';
 import Props from 'react-select/dist/declarations/src/Select';
 import cn from 'classnames';
 
@@ -7,6 +7,18 @@ import { SelectItem } from './type';
 import { SelectSize, SelectTheme } from './UncontrolledSelect';
 
 import cls from './Select.module.scss';
+
+const elipsesBreakStyles = {
+	option: (provided: CSSObjectWithLabel) => ({
+	  ...provided,
+	  overflow: 'hidden',
+	  display: '-webkit-box',
+	  ['-webkit-line-clamp']: '2',
+	  ['-webkit-box-orient']: 'vertical',  
+	  ['word-wrap']: 'break-word',
+	  ['max-height']: '60px',
+	}),
+};
 
 export interface SelectProps<T> {
 	value?: T;
@@ -78,6 +90,7 @@ const ClickableSelect = <T,>({
 				options={_options}
 				ref={ref}
 				menuPortalTarget={document.getElementById('portal-target')}
+				styles={elipsesBreakStyles}
 			/>
 		</div>
 	);

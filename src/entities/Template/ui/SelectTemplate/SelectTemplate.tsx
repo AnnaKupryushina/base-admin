@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { useSelector } from 'react-redux';
+import { StylesConfig } from 'react-select';
 
 import { useAppDispatch } from 'shared/lib/hooks/useAppDispatch';
 import { Select } from 'shared/ui/Select/ControlledSelect';
