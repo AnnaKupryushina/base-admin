@@ -11,7 +11,6 @@ import { BusinessProcessModal } from './BusinessProcessModal/BusinessProcessModa
 import { TemplateModal } from './TemplateModal/TemplateModal';
 
 import cls from './BusinessProcess.module.scss';
-import { ref } from 'yup';
 
 const TABS = [
 	{
