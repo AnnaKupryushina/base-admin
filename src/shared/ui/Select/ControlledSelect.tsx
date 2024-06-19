@@ -3,7 +3,7 @@ import SelectComponent, { CSSObjectWithLabel, GroupBase } from 'react-select';
 import Props from 'react-select/dist/declarations/src/Select';
 import cn from 'classnames';
 
-import { SelectItem } from './type';
+import { OptionValue, SelectItem } from './type';
 import { SelectSize, SelectTheme } from './UncontrolledSelect';
 
 import cls from './Select.module.scss';
@@ -20,7 +20,7 @@ const elipsesBreakStyles = {
 	}),
 };
 
-export interface SelectProps<T> {
+export interface SelectProps<T extends OptionValue> {
 	value?: T;
 	onChange?: (value: T) => void;
 	options: (SelectItem<T> | string)[];
@@ -35,7 +35,7 @@ export interface SelectProps<T> {
 	className?: string;
 }
 
-const ClickableSelect = <T,>({
+const ClickableSelect = <T extends OptionValue,>({
 	value,
 	onChange,
 	defaultValue,
@@ -96,6 +96,6 @@ const ClickableSelect = <T,>({
 	);
 };
 
-export const Select = forwardRef(ClickableSelect) as <T>(
-	props: SelectProps<T> & { ref?: React.ForwardedRef<Props<T, false, GroupBase<T>>> }
+export const Select = forwardRef(ClickableSelect) as <T extends OptionValue>(
+	props: SelectProps<T> & { ref?: React.ForwardedRef<Props<T, false, GroupBase<T >>> }
 ) => ReturnType<typeof ClickableSelect>;

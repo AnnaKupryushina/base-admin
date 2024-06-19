@@ -7,11 +7,13 @@ import { Loader } from 'shared/ui/Loader';
 import { Pagination } from 'entities/Pagination/ui/Pagination/Pagination';
 
 import { fetchTemplate } from '../../model/services/fetchTemplate';
-import { fetchDocuments } from '../../model/services/fetchDocuments';
+import { ParamsDocument, fetchDocuments } from '../../model/services/fetchDocuments';
 import { getDocuments } from '../../model/slice/documentsSlice';
 import { getDocumentslsIsLoading, getTemplate } from '../../model/selectors';
 
 import cls from './DocumentsTable.module.scss';
+import { PageAble } from 'shared/models/Pageable';
+import { ElPerPage } from 'shared/ui/Pagination/Pagination';
 
 const mapData = (columns: { id: string }[], headerToObj: Record<string, string>, title: string) => {
 	const data = columns.map(elem => {
@@ -78,8 +80,8 @@ export const DocumentsTable = ({ templateId }: { templateId: number }) => {
 					/>
 				}
 				{templateId &&
-					<Pagination<{ templateId: number }>
-						request={fetchDocuments}
+					<Pagination<{templateId: number}, ParamsDocument>
+						request={(params) => void fetchDocuments(params)}
 						params={params}
 					/>
 				}

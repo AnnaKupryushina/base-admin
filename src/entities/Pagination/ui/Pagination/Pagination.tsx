@@ -8,7 +8,7 @@ import { getPagination } from 'entities/Pagination/model/selectors';
 
 import cls from './Pagination.module.scss';
 
-interface Pagination {
+export interface Pagination {
 	size: ElPerPage;
 	page: number;
 }
@@ -17,12 +17,12 @@ interface HasTemplateId {
 	templateId: number;
 }
 
-interface PaginationProps <T extends HasTemplateId>{
-	request: (params: T | Pagination) => AnyAction;
+interface PaginationProps <T extends HasTemplateId, P extends Pagination>{
+	request: (params: P) => AnyAction;
 	params: T;
 }
 
-export const Pagination = <T extends HasTemplateId,>({ request, params }: PaginationProps<T>) => {
+export const Pagination = <T extends HasTemplateId, P extends Pagination>({ request, params }: PaginationProps<T, P>) => {
 	const dispatch = useAppDispatch();
 
 	const pagination = useSelector(getPagination);
@@ -31,7 +31,7 @@ export const Pagination = <T extends HasTemplateId,>({ request, params }: Pagina
 	const [page, setPage] = useState(1);
 
 	useEffect(() => {
-		params.templateId && dispatch(request({ ...params, size, page }));
+		params.templateId && dispatch(request({ ...params, size, page } as T & P));
 	}, [request, params, dispatch, size, page]);
 
 	return (pagination && (
