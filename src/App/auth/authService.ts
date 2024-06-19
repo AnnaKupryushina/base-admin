@@ -35,12 +35,13 @@ export const getAuthorizationUrl = async () => {
 export const fetchToken = async (code: string) => {
     const codeVerifier = localStorage.getItem('code_verifier');
 
-    const params = new URLSearchParams();
-    params.append('grant_type', 'authorization_code');
-    params.append('client_id', clientId);
-    params.append('code', code);
-    params.append('redirect_uri', redirectUri);
-    params.append('code_verifier', codeVerifier);
+    const params = {
+        grant_type: 'authorization_code',
+        client_id: clientId,
+        code: code,
+        redirect_uri: redirectUri,
+        code_verifier: codeVerifier
+    };
 
     const response = await axios.post(`${authServerUrl}/token`, params);
     return response.data;
