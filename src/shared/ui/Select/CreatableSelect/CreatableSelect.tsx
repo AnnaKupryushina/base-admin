@@ -8,6 +8,7 @@ import { Colors } from 'shared/const/colors';
 import { Error } from 'shared/ui/Error/Error';
 
 import { SelectItem } from '../type';
+import { elipsesBreakStyles } from '../ControlledSelect';
 
 import cls from '../Select.module.scss';
 
@@ -18,6 +19,7 @@ const colourStyles: StylesConfig<SelectItem<string>, true> = {
 		return {
 			...styles,
 			border: `1px solid ${Colors.Accent}`,
+			...elipsesBreakStyles,
 			// color: '#ccc',
 			// 	? '#ccc'
 			// 	: isSelected

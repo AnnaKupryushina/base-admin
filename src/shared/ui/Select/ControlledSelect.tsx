@@ -8,15 +8,19 @@ import { SelectSize, SelectTheme } from './UncontrolledSelect';
 
 import cls from './Select.module.scss';
 
-const elipsesBreakStyles = {
+export const elipsesBreakStyles = {
+	overflow: 'hidden',
+	display: '-webkit-box',
+	['-webkitLineClamp']: '2',
+	['-webkitBoxOrient']: 'vertical',  
+	wordWrap: 'break-word',
+	maxHeight: '60px',
+};
+
+export const styles = {
 	option: (provided: CSSObjectWithLabel) => ({
-	  ...provided,
-	  overflow: 'hidden',
-	  display: '-webkit-box',
-	  ['-webkit-line-clamp']: '2',
-	  ['-webkit-box-orient']: 'vertical',  
-	  ['word-wrap']: 'break-word',
-	  ['max-height']: '60px',
+		...provided,
+		...elipsesBreakStyles,
 	}),
 };
 
@@ -90,7 +94,7 @@ const ClickableSelect = <T extends OptionValue,>({
 				options={_options}
 				ref={ref}
 				menuPortalTarget={document.getElementById('portal-target')}
-				styles={elipsesBreakStyles}
+				styles={styles}
 			/>
 		</div>
 	);
