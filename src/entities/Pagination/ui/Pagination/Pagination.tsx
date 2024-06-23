@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useSelector } from 'react-redux';
-import { AnyAction } from '@reduxjs/toolkit';
+import { ActionCreator, AnyAction, AsyncThunkAction } from '@reduxjs/toolkit';
 
 import { useAppDispatch } from 'shared/lib/hooks/useAppDispatch';
 import PaginationShared, { ElPerPage } from 'shared/ui/Pagination/Pagination';
@@ -17,12 +17,12 @@ interface HasTemplateId {
 	templateId: number;
 }
 
-interface PaginationProps <T extends HasTemplateId, P extends Pagination>{
-	request: (params: P) => AnyAction;
+interface PaginationProps <T extends HasTemplateId, P extends Function>{
+	request: ReturnType<ActionCreator<P>>;
 	params: T;
 }
 
-export const Pagination = <T extends HasTemplateId, P extends Pagination>({ request, params }: PaginationProps<T, P>) => {
+export const Pagination = <T extends HasTemplateId, P extends Function>({ request, params }: PaginationProps<T, P>) => {
 	const dispatch = useAppDispatch();
 
 	const pagination = useSelector(getPagination);
@@ -31,17 +31,23 @@ export const Pagination = <T extends HasTemplateId, P extends Pagination>({ requ
 	const [page, setPage] = useState(1);
 
 	useEffect(() => {
-		params.templateId && dispatch(request({ ...params, size, page } as T & P));
+		params.templateId && dispatch(request({ ...params, size, page }));
 	}, [request, params, dispatch, size, page]);
 
-	return (pagination && (
-		<PaginationShared
-			className={cls.pagination}
-			totalPages={pagination.totalPages}
-			currentPage={page}
-			setElPerPage={setSize}
-			elPerPage={size}
-			onPageChange={setPage}
-		/>
-	));
+	return (
+		<>
+		{
+					pagination && (
+						<PaginationShared
+							className={cls.pagination}
+							totalPages={pagination.totalPages}
+							currentPage={page}
+							setElPerPage={setSize}
+							elPerPage={size}
+							onPageChange={setPage}
+						/>
+					)			
+		}
+		</>
+	);
 };
