@@ -2,14 +2,19 @@ import { createSelector } from '@reduxjs/toolkit';
 
 import { StateSchema } from 'app/providers/StoreProvider/config/StateSchema';
 
-import { Template } from './types/Template';
+import { Template, TemplateTitle } from './types/Template';
 
-const initial: Template = {
-	id: null,
+export const initial: Template = {
+	id: 0,
 	title: '',
 	order: [] as string[],
 	fields: {},
 };
+
+// export const initialTitle: TemplateTitle = {
+// 	id: 0,
+// 	title: '',
+// };
 
 export const getTemplate = createSelector(
 	(state: StateSchema) => state.template?.data,

@@ -11,7 +11,8 @@ export interface TemplateSchema {
 }
 
 export interface TemplatesSchema extends EntityState<Template> {
-	pageable: PageAble;
+	data: Template[];
+	//pageable: PageAble;
 	isLoading: boolean;
 	error?: string;
 }

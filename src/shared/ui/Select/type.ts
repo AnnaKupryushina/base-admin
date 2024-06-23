@@ -4,4 +4,4 @@ export type SelectItem<T extends OptionValue> = {
 	description?: string;
 };
 
-export type OptionValue = string | number;
+export type OptionValue = string | number | null;

@@ -6,12 +6,12 @@ import { useAppDispatch } from 'shared/lib/hooks/useAppDispatch';
 import { Select } from 'shared/ui/Select/ControlledSelect';
 
 import { TemplateType } from '../../model/types/Type';
-import { getTemplatesSelect } from '../../model/slice/templatesSlice';
 import { fetchTemplates } from '../../model/services/fetchTemplates';
+import { getTemplatesSelect } from '../../model/slice/templatesTitleSlice';
 
 interface SelectTemplateProps {
 	className: string;
-	value: number;
+	value: number | null; // Allow null values for the 'value' prop
 	setValue: React.Dispatch<React.SetStateAction<number>>;
 	type: TemplateType;
 }
@@ -26,7 +26,7 @@ export const SelectTemplate = ({ className, value, setValue, type }: SelectTempl
 	}, [dispatch, type]);
 
 	return (
-		<Select<number>
+		<Select<number | null>
 			className={className}
 			label='Выберите шаблон'
 			options={[

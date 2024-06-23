@@ -3,11 +3,12 @@ import { PayloadAction, createSlice } from '@reduxjs/toolkit';
 import { TemplateSchema } from '../types/TemplateSchema';
 import { Template } from '../types/Template';
 import { fetchTemplate } from '../services/fetchTemplate';
+import { initial } from '../selectors';
 
 const initialState: TemplateSchema = {
 	isLoading: false,
 	error: undefined,
-	data: undefined,
+	data: initial
 };
 
 export const templateSlice = createSlice({
@@ -15,7 +16,7 @@ export const templateSlice = createSlice({
 	initialState,
 	reducers: {
 		reset(state) {
-			state.data = undefined;
+			state.data = initial;
 		},
 	},
 	extraReducers: (builder) => {

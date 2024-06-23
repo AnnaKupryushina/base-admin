@@ -2,11 +2,12 @@ import { createEntityAdapter, createSelector, createSlice, PayloadAction } from 
 
 import { StateSchema } from 'app/providers/StoreProvider/config/StateSchema';
 
-import { fetchTemplates, fetchTemplatesTitle } from '../services/fetchTemplates';
-import { TemplateTitle } from '../types/Template';
-import { TemplatesTitleSchema } from '../types/TemplateSchema';
+import { fetchTemplates } from '../services/fetchTemplates';
+import { TemplatesSchema } from '../types/TemplateSchema';
+import { Template } from '../types/Template';
+import { Templates } from '../services/fetchTemplateTitles';
 
-const initial: TemplatesTitleSchema = {
+const initial: TemplatesSchema = {
 	data: [],
 	isLoading: false,
 	error: '',
@@ -14,19 +15,14 @@ const initial: TemplatesTitleSchema = {
 	entities: {},
 };
 
-const templatesAdapter = createEntityAdapter<TemplateTitle>({
+const templatesAdapter = createEntityAdapter<Template>({
 	selectId: template => template.id,
 });
 
-const initialState = templatesAdapter.getInitialState<TemplatesTitleSchema>(initial);
+const initialState = templatesAdapter.getInitialState<TemplatesSchema>(initial);
 
 export const getTemplates = templatesAdapter.getSelectors<StateSchema>(
 	(state: StateSchema) => state.templatesPage || templatesAdapter.getInitialState()
-);
-
-export const getTemplatesSelect = createSelector(
-	getTemplates.selectAll,
-	(state) => state.map((template: TemplateTitle) => ({ value: template.id, label: template.title })),
 );
 
 const templatesSlice = createSlice({
@@ -35,18 +31,18 @@ const templatesSlice = createSlice({
 	reducers: {},
 	extraReducers: (builder) => {
 		builder
-			.addCase(fetchTemplatesTitle.pending, (state) => {
+			.addCase(fetchTemplates.pending, (state) => {
 				state.error = '';
 				state.isLoading = true;
 			})
-			.addCase(fetchTemplatesTitle.fulfilled, (
+			.addCase(fetchTemplates.fulfilled, (
 				state,
-				action: PayloadAction<TemplateTitle[], string>, // Update the type of the 'action' parameter
+				action: PayloadAction<Templates, string>, // Update the type of the 'action' parameter
 			) => {
 				state.isLoading = false;
-				templatesAdapter.setAll(state, action.payload);
+				templatesAdapter.setAll(state, action.payload.content);
 			})
-			.addCase(fetchTemplatesTitle.rejected, (state, action) => {
+			.addCase(fetchTemplates.rejected, (state, action) => {
 				state.isLoading = false;
 				state.error = action.payload ?? 'Error';
 				templatesAdapter.setAll(state, []);

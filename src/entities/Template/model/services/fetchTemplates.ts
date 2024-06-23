@@ -16,7 +16,7 @@ TemplateTitle[],
 TemplateType | void,
 ThunkConfig<string>
 >(
-	'template/fetchTemplates',
+	'template/fetchTemplatesTitles',
 	async (type, thunkApi) => {
 		const { extra, rejectWithValue } = thunkApi;
 
