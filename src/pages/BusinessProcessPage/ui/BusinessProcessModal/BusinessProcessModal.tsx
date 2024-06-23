@@ -10,7 +10,7 @@ interface BusinessProcessModalProps {
 	isOpen: boolean;
 	onClose: () => void;
 	setOpenTemplate: () => void;
-	setTemplateId: React.Dispatch<React.SetStateAction<string>>;
+	setTemplateId: React.Dispatch<React.SetStateAction<number>>;
 	type: number;
 }
 
@@ -21,10 +21,10 @@ export const BusinessProcessModal = ({
 	setTemplateId,
 	type,
 }: BusinessProcessModalProps) => {
-	const [id, setId] = useState('');
+	const [id, setId] = useState<number>(null);
 
 	const onCancel = () => {
-		setId('');
+		setId(null);
 		onClose();
 	};
 
@@ -37,8 +37,8 @@ export const BusinessProcessModal = ({
 		<Modal isOpen={isOpen} onClose={onClose}>
 			<SelectTemplate
 				className={cls.select}
-				value={id}
-				setValue={(value: string) => {
+				value={+id}
+				setValue={(value: number) => {
 					setId(value);
 					setTemplateId(value);
 				}}

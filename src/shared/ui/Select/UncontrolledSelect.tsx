@@ -68,7 +68,7 @@ const ClickableSelect = <T extends OptionValue>({
 
 					return (
 						<option
-							key={element.value}
+							key={String(element.value)}
 							value={element.value}
 							onMouseEnter={() => setShowDescription(true)}
 							onMouseLeave={() => setShowDescription(false)}

@@ -29,7 +29,7 @@ const TABS = [
 
 export const BusinessProcessPage = () => {
 	const [activeTab, setActive] = useState(TABS[0]);
-	const [templateId, setTemplateId] = useState<string | null>(null);
+	const [templateId, setTemplateId] = useState<number | null>(null);
 	const [templateIdForList, setTemplateIdForList] = useState<number | null>(null);
 
 	const [isChooseElTypeModalOpen, toggleChooseElTypeModal, setToggle] = useToggle(false);

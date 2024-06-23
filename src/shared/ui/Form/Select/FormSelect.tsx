@@ -36,7 +36,7 @@ export const FormSelect = <T extends OptionValue>({
 				control={control}
 				render={({ field, fieldState: { error } }) => {
 					return (
-						<SelectC //TODO fix naming
+						<SelectC
 							{...rest}
 							{...register(name)}
 							{...field}
@@ -44,10 +44,11 @@ export const FormSelect = <T extends OptionValue>({
 							options={options ?? ['', ...getOptions(getValues, path)]}
 							error={error?.message}
 							className={cn({ [cls.indents]: !rest.hidden })}
-							onChange={(value: string) => {
+							onChange={(value: unknown) => {
 								field.onChange(value);
 								trigger();
 							}}
+							defaultValue={String(field.value)} //?
 						/>
 					);
 				}}

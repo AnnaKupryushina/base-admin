@@ -2,10 +2,12 @@
   "compilerOptions": {
     "outDir": "./build/",
     "noImplicitAny": true,
-    "module": "esnext",
-    "target": "es5",
+    "module": "es2020",
+    "target": "es2020",
     "jsx": "react-jsx",
-    "allowJs": true,
+    "importHelpers": true,
+    //"strict": true,
+    "strictNullChecks": true,
     "baseUrl": ".",
     "paths": {
       "*": ["./src/*"]

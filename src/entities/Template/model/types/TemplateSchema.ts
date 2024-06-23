@@ -2,7 +2,7 @@ import { EntityState } from '@reduxjs/toolkit';
 
 import { PageAble } from 'shared/models/Pageable';
 
-import { Template } from './Template';
+import { Template, TemplateTitle } from './Template';
 
 export interface TemplateSchema {
 	isLoading: boolean;
@@ -11,7 +11,15 @@ export interface TemplateSchema {
 }
 
 export interface TemplatesSchema extends EntityState<Template> {
-	pageable: PageAble;
+	data: Template[];
+	//pageable: PageAble;
 	isLoading: boolean;
 	error?: string;
 }
+
+export interface TemplatesTitleSchema extends EntityState<TemplateTitle> {
+	data: TemplateTitle[];
+	isLoading: boolean;
+	error?: string;
+}
+

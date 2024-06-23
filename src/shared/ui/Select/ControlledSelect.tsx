@@ -3,24 +3,28 @@ import SelectComponent, { CSSObjectWithLabel, GroupBase } from 'react-select';
 import Props from 'react-select/dist/declarations/src/Select';
 import cn from 'classnames';
 
-import { SelectItem } from './type';
+import { OptionValue, SelectItem } from './type';
 import { SelectSize, SelectTheme } from './UncontrolledSelect';
 
 import cls from './Select.module.scss';
 
-const elipsesBreakStyles = {
+export const elipsesBreakStyles = {
+	overflow: 'hidden',
+	display: '-webkit-box',
+	['-webkitLineClamp']: '2',
+	['-webkitBoxOrient']: 'vertical',  
+	wordWrap: 'break-word',
+	maxHeight: '60px',
+};
+
+export const styles = {
 	option: (provided: CSSObjectWithLabel) => ({
-	  ...provided,
-	  overflow: 'hidden',
-	  display: '-webkit-box',
-	  ['-webkit-line-clamp']: '2',
-	  ['-webkit-box-orient']: 'vertical',  
-	  ['word-wrap']: 'break-word',
-	  ['max-height']: '60px',
+		...provided,
+		...elipsesBreakStyles,
 	}),
 };
 
-export interface SelectProps<T> {
+export interface SelectProps<T extends OptionValue> {
 	value?: T;
 	onChange?: (value: T) => void;
 	options: (SelectItem<T> | string)[];
@@ -35,13 +39,13 @@ export interface SelectProps<T> {
 	className?: string;
 }
 
-const ClickableSelect = <T,>({
+const ClickableSelect = <T extends OptionValue,>({
 	value,
 	onChange,
 	defaultValue,
 	removeEmpty = false,
-	theme,
-	size,
+	theme = SelectTheme.Outlined,
+	size = SelectSize.S,
 	disabled,
 	className,
 	hidden,
@@ -90,12 +94,12 @@ const ClickableSelect = <T,>({
 				options={_options}
 				ref={ref}
 				menuPortalTarget={document.getElementById('portal-target')}
-				styles={elipsesBreakStyles}
+				styles={styles}
 			/>
 		</div>
 	);
 };
 
-export const Select = forwardRef(ClickableSelect) as <T>(
-	props: SelectProps<T> & { ref?: React.ForwardedRef<Props<T, false, GroupBase<T>>> }
+export const Select = forwardRef(ClickableSelect) as <T extends OptionValue>(
+	props: SelectProps<T> & { ref?: React.ForwardedRef<Props<T, false, GroupBase<T >>> }
 ) => ReturnType<typeof ClickableSelect>;
