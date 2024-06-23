@@ -8,7 +8,7 @@ import { StateSchema } from 'app/providers/StoreProvider/config/StateSchema';
 const initial: TemplatesTitleSchema = {
 	data: [],
 	isLoading: false,
-	error: '',
+	error: undefined,
 	ids: [],
 	entities: {},
 };

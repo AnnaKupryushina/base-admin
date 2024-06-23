@@ -10,7 +10,7 @@ import { Templates } from '../services/fetchTemplateTitles';
 const initial: TemplatesSchema = {
 	data: [],
 	isLoading: false,
-	error: '',
+	error: undefined,
 	ids: [],
 	entities: {},
 };

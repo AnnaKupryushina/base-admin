@@ -17,12 +17,12 @@ interface HasTemplateId {
 	templateId: number;
 }
 
-interface PaginationProps <T extends HasTemplateId, P extends Function>{
-	request: ReturnType<ActionCreator<P>>;
+interface PaginationProps <T extends HasTemplateId>{
+	request: ReturnType<ActionCreator<Function>>;
 	params: T;
 }
 
-export const Pagination = <T extends HasTemplateId, P extends Function>({ request, params }: PaginationProps<T, P>) => {
+export const Pagination = <T extends HasTemplateId>({ request, params }: PaginationProps<T>) => {
 	const dispatch = useAppDispatch();
 
 	const pagination = useSelector(getPagination);
@@ -36,18 +36,16 @@ export const Pagination = <T extends HasTemplateId, P extends Function>({ reques
 
 	return (
 		<>
-		{
-					pagination && (
-						<PaginationShared
-							className={cls.pagination}
-							totalPages={pagination.totalPages}
-							currentPage={page}
-							setElPerPage={setSize}
-							elPerPage={size}
-							onPageChange={setPage}
-						/>
-					)			
-		}
+			{pagination && (
+				<PaginationShared
+					className={cls.pagination}
+					totalPages={pagination.totalPages}
+					currentPage={page}
+					setElPerPage={setSize}
+					elPerPage={size}
+					onPageChange={setPage}
+				/>
+			)}
 		</>
 	);
 };

@@ -78,7 +78,7 @@ export const DocumentsTable = ({ templateId }: { templateId: number }) => {
 					/>
 				}
 				{templateId &&
-					<Pagination<{templateId: number}, Function>
+					<Pagination<{templateId: number}>
 						request={fetchDocuments}
 						params={params}
 					/>

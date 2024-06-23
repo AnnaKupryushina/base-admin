@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { useSelector } from 'react-redux';
-import { StylesConfig } from 'react-select';
+//import { StylesConfig } from 'react-select';
 
 import { useAppDispatch } from 'shared/lib/hooks/useAppDispatch';
 import { Select } from 'shared/ui/Select/ControlledSelect';
@@ -11,7 +11,7 @@ import { getTemplatesSelect } from '../../model/slice/templatesTitleSlice';
 
 interface SelectTemplateProps {
 	className: string;
-	value: number | null; // Allow null values for the 'value' prop
+	value: number | null;
 	setValue: React.Dispatch<React.SetStateAction<number>>;
 	type: TemplateType;
 }
