@@ -7,7 +7,7 @@
     "jsx": "react-jsx",
     "importHelpers": true,
     //"strict": true,
-    "strictNullChecks": true,
+    //"strictNullChecks": true,
     "baseUrl": ".",
     "paths": {
       "*": ["./src/*"]

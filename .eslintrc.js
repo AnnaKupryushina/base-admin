@@ -55,6 +55,9 @@ module.exports = {
 
 		'@typescript-eslint/indent': ['error', 'tab'],
 		'@typescript-eslint/no-unused-vars': 'warn',
+
+		"react-hooks/rules-of-hooks": "error",
+    	"react-hooks/exhaustive-deps": "warn"
 	},
 	excludes: [
 		'tsconfig.json'
