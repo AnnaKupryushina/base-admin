@@ -1,4 +1,10 @@
 .container {
     overflow: auto;
     height: 100%;
+    margin: 25px;
+}
+
+.permissionHeader {
+    margin-top: 20px;
+    display: flex;
 }

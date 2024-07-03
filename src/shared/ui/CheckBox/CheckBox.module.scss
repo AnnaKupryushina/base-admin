@@ -1,22 +1,39 @@
-.hidden {
-    opacity: 0;
-    height: 0;
-}
+.nestedPermissionBlock {
+    border: 1px solid var(--dark-color);
+    border-radius: 10px;
+    background-color: rgba(var(--accent-color-transparent), 0.2);
+    margin-top: 10px;
+    padding: 10px;
 
-.label {
-    margin-left: 10px;
-    display: inline-block;
+    .nestedPermissionBlock {
+        background-color:  unset;
+        border: unset;
+        padding: unset;
+    }
+
+    .nestedWrapper {
+        background-color:  var(--light-color);
+        border: 1px solid var(--dark-color);
+        border-radius: 10px;
+        margin-top: 10px;   
+        padding: 10px;
+
+        .label {
+            font-size: var(--font-size-ml);
+        }
+
+        .nestedWrapper {
+            border: unset;
+            padding: unset;
+            margin-top: 5px; 
+        }
+    }
 }
 
 .nestedWrapper {
-    display: flex;
-    flex-direction: column;
     margin-left: 15px;
 }
 
-.nestedElement {
-    width: 100%;
-    display: flex;
-    margin-right: 10px;
-    margin-top: 5px;
+.label {
+    font-size: var(--font-size-l);
 }
