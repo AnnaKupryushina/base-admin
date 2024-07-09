@@ -11,7 +11,6 @@ export const AppRouter = () => {
 	useData<User>(userActions.initAuthData());
 
 	return (
-		<BrowserRouter>
 			<Suspense fallback={<Loader />}>
 				<Routes>
 					<Route element={<Container />}>
@@ -37,7 +36,7 @@ export const AppRouter = () => {
 					</Route>
 				</Routes>
 			</Suspense>
-		</BrowserRouter>
+	
 	);
 };
 

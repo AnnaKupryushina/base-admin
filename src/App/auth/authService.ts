@@ -13,8 +13,10 @@ export const getAuthorizationUrl = async () => {
                 reject(error);
                 return;
             }
+            console.log('1')
 
             localStorage.setItem('code_verifier', verifier);
+            console.log('2')
 
             const params = queryString.stringify({
                 client_id: clientId,
@@ -24,6 +26,7 @@ export const getAuthorizationUrl = async () => {
                 code_challenge: challenge,
                 code_challenge_method: 'S256'
             });
+            console.log('3', params)
 
             const authUrl = `${authServerUrl}/authorize?${params}`;
             resolve(authUrl);

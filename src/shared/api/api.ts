@@ -5,9 +5,14 @@ export const $api = axios.create({
 	baseURL: __API__,
 });
 
+$api.defaults.withCredentials = true;
+
 $api.interceptors.request.use((config) => {
-	if (config.headers) {
-		config.headers.Authorization = localStorage.getItem(USER_LOCAL_STORAGE_KEY) || '';
-	}
-	return config;
+    const token = localStorage.getItem('access_token');
+    if (token) {
+        config.headers['Authorization'] = `Bearer ${token}`;
+    }
+    return config;
+}, (error) => {
+    return Promise.reject(error);
 });
