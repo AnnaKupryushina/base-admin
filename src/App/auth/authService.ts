@@ -1,6 +1,6 @@
-import axios from 'axios';
 import getPkce from 'oauth-pkce';
 import queryString from 'query-string';
+import { $api } from '../../shared/api/api'
 
 const clientId = 'public-client-react-app';
 const redirectUri = 'http://127.0.0.1:3000/login';
@@ -46,7 +46,12 @@ export const fetchToken = async (code: string) => {
         code_verifier: codeVerifier
     };
 
-    const response = await axios.post(`${authServerUrl}/token`, params);
+    const response = await $api.post(`${authServerUrl}/token`, params);
+    const { access_token } = response.data;
+
+    if (access_token) {
+        localStorage.setItem('access_token', access_token);
+    }
     return response.data;
 };
 
