@@ -1,4 +1,4 @@
-import { Dispatch, RefObject, memo, useCallback, useMemo, useRef, useState } from 'react';
+import { Dispatch, RefObject, memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 import { Toggle } from 'shared/ui/Toggle/Toggle';
 
@@ -11,35 +11,49 @@ interface NestedItem {
 }
 
 interface NestedCheckBoxProps {
-	label: string;
-	items?: NestedItem[];
-	topChecked?: { parent: boolean, value: boolean };
-	parentElNumber: string;
-	index: number;
-	setTopNested?: Dispatch<React.SetStateAction<(boolean | undefined)[]>>;
-	topNested?: (boolean | undefined)[];
 	containerClassName?: string;
 	className?: string;
+	label: string;
+	index: number;
+	parentElNumber: string;
+	items?: NestedItem[];
+	topChecked?: { parent: boolean, value: boolean };
+	topNested?: (boolean | null)[];
+	setTopNested?: Dispatch<React.SetStateAction<(boolean | null)[]>>;
 	topPrevTopChecked?: RefObject<boolean>;
-	setTopTopNested?: Dispatch<React.SetStateAction<(boolean | undefined)[]>>;
+	setTopTopNested?: Dispatch<React.SetStateAction<(boolean | null)[]>>;
 	topIndex?: number;
 }
 
 export const NestedCheckBox = memo(({
-	index,
-	parentElNumber = '',
-	label,
-	items,
-	topChecked: topPropChecked = { parent: false, value: false },
-	setTopNested,
-	topNested,
 	containerClassName,
 	className,
+	label,
+	index,
+	parentElNumber = '',
+	items,
+	topChecked: topPropChecked = { parent: false, value: false },
+	topNested,
+	setTopNested,
 	topPrevTopChecked,
 	setTopTopNested,
 	topIndex,
 }: NestedCheckBoxProps) => {
 	const [nested, setNested] = useState(new Array(items?.length).fill(topPropChecked.parent));
+
+
+
+	// if (label === 'Управление пользователями') {
+	// 	console.log(2, topPropChecked);
+
+	// 	console.log(2, nested);
+	// }
+
+	useEffect(() => {
+		if (topPropChecked.parent === true && topPropChecked.value === true) {
+			setNested(nested => nested.map(() => true));
+		} 
+	}, [topPropChecked]);
 
 	const prevTopChecked = useRef(false);
 
@@ -51,14 +65,26 @@ export const NestedCheckBox = memo(({
 		return { value, parent };
 	}, [nested]);
 
-	const isIntermediate = checked.value === undefined;
+	if (label === 'Организационная структура') {
+		console.log(1, topPropChecked);
+
+		console.log(1, nested, checked);
+	}
+
+	if (label === 'Управление пользователями') {
+		console.log(4, checked);
+	}
+
+
+	const isIntermediate = checked.value === null;
 
 	const onChange = useCallback(() => {
 		setNested(items => items.map(() => !checked.value));
 
 		if (topNested) {
+			label === 'Управление пользователями' && console.log(3, topNested);
 			const newTopNested = [...topNested];
-			const value = isIntermediate ? undefined : !checked.parent;
+			const value = isIntermediate ? null : !checked.parent;
 	
 			newTopNested[index] = value;
 	
@@ -74,7 +100,7 @@ export const NestedCheckBox = memo(({
 				return newNested;
 			});
 		}
-	}, [checked, setTopNested, topNested, topPrevTopChecked?.current]);
+	}, [checked, setTopNested, topNested, topIndex, setTopTopNested]);
 
 	return (
 		<div className={containerClassName}>
@@ -85,7 +111,7 @@ export const NestedCheckBox = memo(({
 					isIntermediate={isIntermediate}
 				/>
 				<label className={cls.label}>
-					{parentElNumber && <span >{`${parentElNumber} `}</span>}
+					{parentElNumber && <span>{`${parentElNumber} `}</span>}
 					{label}
 				</label>
 			</div>
@@ -103,10 +129,10 @@ export const NestedCheckBox = memo(({
 									label={nestedItem.title}
 									parentElNumber={`${parentElNumber}.${indexEl + 1}`}
 									items={nestedItem.nested}
-									topChecked={checked}
 									index={indexEl}
-									setTopNested={setNested}
+									topChecked={checked}
 									topNested={nested}
+									setTopNested={setNested}
 									topPrevTopChecked={prevTopChecked}
 									topIndex={index}
 									setTopTopNested={setTopNested}
@@ -123,9 +149,9 @@ export const NestedCheckBox = memo(({
 const getChecked = (nested: boolean[], parent: boolean) => {
 	const states = new Set(nested);
 
-	if (states.has(undefined) || states.size > 1) {
+	if (states.has(null) || states.size > 1) {
 
-		return { value: undefined, parent };
+		return { value: null, parent };
 	} else {
 		if (states.has(true)) {
 

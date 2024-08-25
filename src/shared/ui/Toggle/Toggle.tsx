@@ -14,12 +14,15 @@ export const Toggle = ({
 	isIntermediate = false,
 }: ToggleProps) => {
 	const handleChange = () => {
+		// if (isIntermediate) {
+
+		// }
 		onChange(!checked);
 	};
 
 	return (
 		<label className={cls.toggle}>
-			<input type= 'checkbox' checked={checked} onChange={handleChange} />
+			<input type='checkbox' checked={checked} onChange={handleChange} />
 			<span className={cn(cls.slider, { [cls.intermediate]: isIntermediate } )}></span>
 		</label>
 	);
