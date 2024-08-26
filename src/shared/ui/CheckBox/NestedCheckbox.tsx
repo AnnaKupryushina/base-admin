@@ -1,4 +1,4 @@
-import { Dispatch, RefObject, memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Dispatch, memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 import { Toggle } from 'shared/ui/Toggle/Toggle';
 
@@ -17,10 +17,9 @@ interface NestedCheckBoxProps {
 	index: number;
 	parentElNumber: string;
 	items?: NestedItem[];
-	topChecked?: { parent: boolean, value: boolean };
+	topChecked?: boolean | null;
 	topNested?: (boolean | null)[];
 	setTopNested?: Dispatch<React.SetStateAction<(boolean | null)[]>>;
-	topPrevTopChecked?: RefObject<boolean>;
 	setTopTopNested?: Dispatch<React.SetStateAction<(boolean | null)[]>>;
 	topIndex?: number;
 }
@@ -32,81 +31,59 @@ export const NestedCheckBox = memo(({
 	index,
 	parentElNumber = '',
 	items,
-	topChecked: topPropChecked = { parent: false, value: false },
+	topChecked,
 	topNested,
 	setTopNested,
-	topPrevTopChecked,
 	setTopTopNested,
 	topIndex,
 }: NestedCheckBoxProps) => {
-	const [nested, setNested] = useState(new Array(items?.length).fill(topPropChecked.parent));
+	const [nested, setNested] = useState(new Array(items?.length).fill(topChecked ?? false));
 
-
-
-	// if (label === 'Управление пользователями') {
-	// 	console.log(2, topPropChecked);
-
-	// 	console.log(2, nested);
-	// }
+	const prevChecked = useRef(false);
 
 	useEffect(() => {
-		if (topPropChecked.parent === true && topPropChecked.value === true) {
+		if (topChecked === true) {
 			setNested(nested => nested.map(() => true));
 		} 
-	}, [topPropChecked]);
+	}, [topChecked]);
 
-	const prevTopChecked = useRef(false);
+	const checked = useMemo(() => getChecked(nested), [nested]);
 
-	const checked = useMemo(() => {
-		const { value, parent } = getChecked(nested, prevTopChecked.current);
+	const isIntermediate = checked === null;
 
-		prevTopChecked.current = typeof value === 'boolean' ? value : prevTopChecked.current;
+	const resetNestedElements = useMemo(() => {
+		const reset = checked === null ? prevChecked.current : checked;
 
-		return { value, parent };
-	}, [nested]);
+		prevChecked.current = reset;
 
-	if (label === 'Организационная структура') {
-		console.log(1, topPropChecked);
-
-		console.log(1, nested, checked);
-	}
-
-	if (label === 'Управление пользователями') {
-		console.log(4, checked);
-	}
-
-
-	const isIntermediate = checked.value === null;
+		return reset;
+	}, [checked]);
 
 	const onChange = useCallback(() => {
-		setNested(items => items.map(() => !checked.value));
+		setNested(items => items.map(() => !checked));
 
 		if (topNested) {
-			label === 'Управление пользователями' && console.log(3, topNested);
 			const newTopNested = [...topNested];
-			const value = isIntermediate ? null : !checked.parent;
-	
+			const value = isIntermediate && checked ? null : !checked;
 			newTopNested[index] = value;
-	
+
 			setTopNested?.(newTopNested);
 	
 			setTopTopNested?.(items => {
 				const newNested = [...items];
-	
-				const { value } = getChecked(newTopNested, topPrevTopChecked?.current);
-	
+				const value = getChecked(newTopNested);
 				newNested[topIndex] = value;
 	
 				return newNested;
 			});
 		}
-	}, [checked, setTopNested, topNested, topIndex, setTopTopNested]);
+	}, [checked, setTopNested, topNested, topIndex, setTopTopNested, isIntermediate, index]);
 
 	return (
 		<div className={containerClassName}>
 			<div className={className}>
 				<Toggle
-					checked={checked.parent}
+					checked={checked}
 					onChange={onChange}
 					isIntermediate={isIntermediate}
 				/>
@@ -121,7 +98,7 @@ export const NestedCheckBox = memo(({
 						return (
 							<div
 								className={cls.nestedPermissionItem}
-								key={`${indexEl}${checked.parent}`}
+								key={`${nestedItem.title}${resetNestedElements}`}
 							>
 								<NestedCheckBox
 									containerClassName={cls.nestedWrapper}
@@ -133,7 +110,6 @@ export const NestedCheckBox = memo(({
 									topChecked={checked}
 									topNested={nested}
 									setTopNested={setNested}
-									topPrevTopChecked={prevTopChecked}
 									topIndex={index}
 									setTopTopNested={setTopNested}
 								/>
@@ -146,19 +122,19 @@ export const NestedCheckBox = memo(({
 	);
 });
 
-const getChecked = (nested: boolean[], parent: boolean) => {
+const getChecked = (nested: (boolean | null)[]) => {
 	const states = new Set(nested);
 
 	if (states.has(null) || states.size > 1) {
 
-		return { value: null, parent };
+		return null;
 	} else {
 		if (states.has(true)) {
 
-			return { value: true, parent: true };
+			return true;
 		} else if (states.has(false)) {
 
-			return { value: false, parent: false };
+			return false;
 		}
 	}
 }
