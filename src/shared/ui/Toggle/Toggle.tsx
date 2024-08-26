@@ -14,9 +14,6 @@ export const Toggle = ({
 	isIntermediate = false,
 }: ToggleProps) => {
 	const handleChange = () => {
-		// if (isIntermediate) {
-
-		// }
 		onChange(!checked);
 	};
 
