@@ -1,5 +1,6 @@
 import { NestedCheckBox } from 'shared/ui/CheckBox/NestedCheckbox';
 import { permissionsData } from 'entities/User/model/permStructure';
+import { useEffect, useRef, useState } from 'react';
 
 import cls from './Permission.module.scss';
 
