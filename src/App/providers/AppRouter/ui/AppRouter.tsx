@@ -34,11 +34,25 @@ export const AppRouter = () => {
 							{/* {route.nestedRoutes && <NestedRoutes nestedRoutes={route.nestedRoutes} route={route}/>} */}
 							{route.nestedRoutes && route.nestedRoutes.map((nestedRoute, i) => (
 								<Fragment key={i}>
-									{i === 0 && <Route key={`${route.path}_${nestedRoute.path}`} index element={<route.component />} />}
+									{i === 0 &&
+										<Route
+											key={`${route.path}_${nestedRoute.path}`}
+											index
+											element={
+												<Suspense fallback={<Loader />}>
+													<route.component />
+												</Suspense>
+											}
+										/>
+									}
 									<Route
 										key={nestedRoute.path}
 										path={nestedRoute.path}
-										element={<nestedRoute.component />}
+										element={
+											<Suspense fallback={<Loader />}>
+												<nestedRoute.component />
+											</Suspense>
+										}
 									/>
 								</Fragment>
 							))}
