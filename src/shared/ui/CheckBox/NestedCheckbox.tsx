@@ -2,7 +2,7 @@ import { Dispatch, memo, useCallback, useEffect, useMemo, useRef, useState } fro
 
 import { Toggle } from 'shared/ui/Toggle/Toggle';
 
-import cls from './CheckBox.module.scss';
+import cls from './NestedCheckbox.module.scss';
 
 interface NestedItem {
 	title?: string;
