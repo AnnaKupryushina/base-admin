@@ -1,4 +1,4 @@
-import { NestedCheckBox } from 'shared/ui/CheckBox/NestedCheckbox';
+import { NestedCheckBox } from 'shared/ui/CheckBox/Nested/NestedCheckbox';
 import { permissionsData } from 'entities/User/model/permStructure';
 
 import cls from './Permission.module.scss';
