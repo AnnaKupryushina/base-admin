@@ -1,6 +1,7 @@
 import { CombinedState, configureStore, Reducer, ReducersMapObject } from '@reduxjs/toolkit';
 
 import { $api } from 'shared/api/api';
+import { authReducer } from 'App/auth/model/slice/authSlice'
 import { userReducer } from 'entities/User';
 import { templateReducer } from 'entities/Template/model/slice/templateSlice';
 import { templatesReducer } from 'entities/Template/model/slice/templatesSlice';
@@ -25,6 +26,7 @@ export function createReduxStore(
 		documents: DocumentsReducer,
 		pagination: paginationReducer,
 		arrows: arrowsReducer,
+		auth: authReducer,
 	};
 
 	const reducerManager = createReducerManager(rootReducers);

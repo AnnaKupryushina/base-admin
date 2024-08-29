@@ -6,20 +6,22 @@ import { Loader } from 'shared/ui/Loader';
 import { useData } from 'shared/api/useData';
 import { User, userActions } from 'entities/User';
 import { Container } from 'layouts/User';
+import RequireAuth from 'App/auth/requireAuth';
 
 export const AppRouter = () => {
 	useData<User>(userActions.initAuthData());
 
 	return (
+		<BrowserRouter>
 			<Suspense fallback={<Loader />}>
 				<Routes>
 					<Route element={<Container />}>
 						{routes.map(route => (
-							<Route
-								key={route.path}
-								path={route.path}
-								element={!route.nestedRoutes && <route.component />}
-							>
+					     <Route
+						 key={route.path}
+						 path={route.path}
+						 element={<RequireAuth children={<route.component />} />}
+					 >
 								{/* {route.nestedRoutes && <NestedRoutes nestedRoutes={route.nestedRoutes} route={route}/>} */}
 								{route.nestedRoutes && route.nestedRoutes.map((nestedRoute, i) => (
 									<Fragment key={i}>
@@ -36,6 +38,7 @@ export const AppRouter = () => {
 					</Route>
 				</Routes>
 			</Suspense>
+			</BrowserRouter>
 	
 	);
 };

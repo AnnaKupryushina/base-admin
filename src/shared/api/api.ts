@@ -1,4 +1,5 @@
 import axios from 'axios';
+import { TokenService } from './tokenService';  
 import { USER_LOCAL_STORAGE_KEY } from 'shared/const/localstorage';
 
 export const $api = axios.create({
@@ -8,9 +9,9 @@ export const $api = axios.create({
 $api.defaults.withCredentials = true;
 
 $api.interceptors.request.use((config) => {
-    const token = localStorage.getItem('access_token');
-    if (token) {
-        config.headers['Authorization'] = `Bearer ${token}`;
+    const token = TokenService.getToken();
+    if (token && config.headers) {
+        config.headers.Authorization = `Bearer ${token}`;
     }
     return config;
 }, (error) => {
