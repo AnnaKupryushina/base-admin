@@ -1,4 +1,4 @@
-import { PropsWithChildren } from 'react';
+import { PropsWithChildren, memo } from 'react';
 import { Link, LinkProps } from 'react-router-dom';
 import cn from 'classnames';
 
@@ -15,7 +15,7 @@ interface AppLinkProps extends LinkProps {
 	isActive?: boolean;
 }
 
-export const AppLink = ({
+export const AppLink = memo(({
 	className,
 	theme = AppLinkTheme.Primary,
 	isActive = false,
@@ -30,4 +30,4 @@ export const AppLink = ({
 			{children}
 		</Link>
 	);
-};
+});

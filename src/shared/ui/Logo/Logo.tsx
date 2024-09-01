@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import { Link } from 'react-router-dom';
 import cn from 'classnames';
 
@@ -10,7 +11,7 @@ interface LogoProps {
 	className?: string;
 }
 
-export const Logo = ({ collapsed, className }: LogoProps) => {
+export const Logo = memo(({ collapsed, className }: LogoProps) => {
 	return (
 		<div className={cn(cls.logo, className)} onClick={() => {  }}>
 			<Link to={Route.Main} className={cls.link}>
@@ -19,4 +20,4 @@ export const Logo = ({ collapsed, className }: LogoProps) => {
 			</Link>
 		</div>
 	);
-};
+});
