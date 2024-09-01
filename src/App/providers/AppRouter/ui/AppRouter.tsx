@@ -13,13 +13,7 @@ export const AppRouter = () => {
 	return (
 		<BrowserRouter>
 			<Routes>
-				<Route 
-					element={
-						<Suspense fallback={<Loader />}>
-							<Container />
-						</Suspense>
-					}
-				>
+				<Route element={<Container />}>
 					{routes.map(route => (
 						<Route
 							key={route.path}
@@ -32,7 +26,7 @@ export const AppRouter = () => {
 							}
 						>
 							{/* {route.nestedRoutes && <NestedRoutes nestedRoutes={route.nestedRoutes} route={route}/>} */}
-							{route.nestedRoutes && route.nestedRoutes.map((nestedRoute, i) => (
+							{route.nestedRoutes?.map((nestedRoute, i) => (
 								<Fragment key={i}>
 									{i === 0 &&
 										<Route
