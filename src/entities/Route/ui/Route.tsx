@@ -68,7 +68,6 @@ export const Route  = ({ setToggle, methods, initialValues }: RouteProps) => {
 						value={title}
 						onChange={setTitle}
 						placeholder='Название этапа'
-						hasValidation
 						onMouseDown={stopPropagation}
 					/>
 				</div>

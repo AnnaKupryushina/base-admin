@@ -55,6 +55,7 @@ export const TemplatePage = () => {
 						value={title}
 						onChange={setTitle}
 						placeholder='Введите название шаблона'
+						hasValidation
 						error={errors?.title?.message}
 					/>
 					<div className={cls.buttons}>
