@@ -70,7 +70,6 @@ export const useTemplate = (
 				navigate(`/${Route.Templates}/${payload.id}`);
 			}
 		})();
-	// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [methods.handleSubmit, templateId, dispatch, navigate]);
 
 	return {

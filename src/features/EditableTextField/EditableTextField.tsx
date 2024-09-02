@@ -7,21 +7,21 @@ interface EditableTextFieldProps extends TextAreaProps {
 	value: string;
 	onChange: Dispatch<SetStateAction<string>>;
 	placeholder?: string;
-	hasValidation?: boolean;
+	error?: string;
 }
 
 export const EditableTextField = ({
 	value,
 	onChange,
 	placeholder,
-	hasValidation = false,
+	error,
 	...rest
 }: EditableTextFieldProps) => {
 	const titleRef = useRef(null);
 
 	const [isFocused, setIsFocused] = useState(false);
 
-	const { error, validate } = useValidate(hasValidation);
+	const { error: onBlurError, validate } = useValidate();
 
 	return (
 		<TextArea
@@ -41,7 +41,7 @@ export const EditableTextField = ({
 				validate?.(value);
 			}}
 			hideBorder={!!value && !isFocused}
-			error={error ?? ''}
+			error={error ?? onBlurError ?? ''}
 		/>
 	);
 };

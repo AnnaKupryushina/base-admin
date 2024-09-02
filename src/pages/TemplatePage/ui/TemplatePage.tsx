@@ -12,19 +12,21 @@ import { EditableTextField } from 'features/EditableTextField/EditableTextField'
 import GoBackWithAlert from 'features/goBack/goBackWithAlert';
 
 import cls from '../../../layouts/User/Components/MainContainer/ContentHeader/ContentHeader.module.scss';
-import templateCls from './Template.module.scss';
 import { useTitle } from './useTitle';
+
+import templateCls from './Template.module.scss';
 
 const theme =  ContentHeaderTheme.Default;
 
 export const TemplatePage = () => {
 	const templateId = +useParams().templateId;
 	const { methods, saveInfo, initialValues } = useTemplate(templateId);
-	const { formState: { isDirty }, watch } = methods;
+	const { formState: { isDirty, errors }, watch } = methods;
 
 	const checkHasChanged = useCallback(() => {
 		const formState = watch();
 		const orderChanged = arrayCompare(formState.order, initialValues.order);
+
 		return isDirty || orderChanged;
 	}, [watch, isDirty, initialValues]);
 
@@ -53,7 +55,7 @@ export const TemplatePage = () => {
 						value={title}
 						onChange={setTitle}
 						placeholder='Введите название шаблона'
-						hasValidation={true}
+						error={errors?.title?.message}
 					/>
 					<div className={cls.buttons}>
 						<ButtonVsLink
