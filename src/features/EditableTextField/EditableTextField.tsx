@@ -1,4 +1,4 @@
-import { Dispatch, SetStateAction, useRef, useState } from 'react';
+import { Dispatch, SetStateAction, useState } from 'react';
 
 import { useValidate } from 'shared/lib/hooks/useValidate';
 import { TextArea, TextAreaProps } from 'shared/ui/TextArea/TextArea';
@@ -8,6 +8,7 @@ interface EditableTextFieldProps extends TextAreaProps {
 	onChange: Dispatch<SetStateAction<string>>;
 	placeholder?: string;
 	hasValidation?: boolean;
+	error?: string;
 }
 
 export const EditableTextField = ({
@@ -15,18 +16,16 @@ export const EditableTextField = ({
 	onChange,
 	placeholder,
 	hasValidation = false,
+	error: submitError,
 	...rest
 }: EditableTextFieldProps) => {
-	const titleRef = useRef(null);
-
 	const [isFocused, setIsFocused] = useState(false);
 
-	const { error, validate } = useValidate(hasValidation);
+	const { error, validate } = useValidate(hasValidation, submitError);
 
 	return (
 		<TextArea
 			{...rest}
-			ref={titleRef}
 			placeholder={placeholder}
 			value={value}
 			onChange={(value) => {
@@ -41,7 +40,7 @@ export const EditableTextField = ({
 				validate?.(value);
 			}}
 			hideBorder={!!value && !isFocused}
-			error={error ?? ''}
+			error={error}
 		/>
 	);
 };
