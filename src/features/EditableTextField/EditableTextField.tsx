@@ -40,7 +40,7 @@ export const EditableTextField = ({
 				validate?.(value);
 			}}
 			hideBorder={!!value && !isFocused}
-			error={error ?? ''}
+			error={error}
 		/>
 	);
 };
