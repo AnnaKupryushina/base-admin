@@ -2,13 +2,11 @@ import React, { useEffect } from 'react';
 import { useSelector } from 'react-redux';
 import { StateSchema } from 'app/providers/StoreProvider/config/StateSchema';
 import { Loader } from 'shared/ui/Loader/Loader/Loader';
-import { useAuthProvider } from './provider/useAuthProvider';
+import { AuthProvider } from './provider/authProvider';
 
 const RequireAuth: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-    const authProvider = useAuthProvider();
 
-    const isAuthorized = useSelector((state: StateSchema) => state.auth.isAuthorized);
-    const isAuthChecked = useSelector((state: StateSchema) => state.auth.isAuthChecked);
+    const { isAuthorized, isAuthChecked } = useSelector((state: StateSchema) => state.auth);
 
     useEffect(() => {
         const authenticateUser = async () => {
@@ -16,7 +14,7 @@ const RequireAuth: React.FC<{ children: React.ReactNode }> = ({ children }) => {
             if (!isAuthChecked) {
                 console.log('isAuthChecked is false, onLogin');
                 try {
-                    await authProvider.onLogin();
+                    await AuthProvider.onLogin(); 
                 } catch (error) {
                     console.error('Error during login:', error);
                 }
@@ -24,13 +22,9 @@ const RequireAuth: React.FC<{ children: React.ReactNode }> = ({ children }) => {
         };
     
         authenticateUser();
-    }, [isAuthChecked, authProvider]);
+    }, [isAuthChecked]);
     
-    if (!isAuthChecked) {
-        return <Loader />;
-    }
-    
-    if (!isAuthorized) {
+    if (!isAuthChecked || !isAuthorized) {
         return <Loader />;
     }
     

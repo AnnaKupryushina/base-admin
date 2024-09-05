@@ -7,6 +7,7 @@ import { useData } from 'shared/api/useData';
 import { User, userActions } from 'entities/User';
 import { Container } from 'layouts/User';
 import RequireAuth from 'App/auth/requireAuth';
+import { AuthRoute } from 'App/auth/authRoute';
 
 export const AppRouter = () => {
 	useData<User>(userActions.initAuthData());
@@ -15,12 +16,12 @@ export const AppRouter = () => {
 		<BrowserRouter>
 			<Suspense fallback={<Loader />}>
 				<Routes>
-					<Route element={<Container />}>
+				<Route element={<RequireAuth children={<Container />} />}>
 						{routes.map(route => (
 					     <Route
 						 key={route.path}
 						 path={route.path}
-						 element={<RequireAuth children={<route.component />} />}
+						 element={!route.nestedRoutes && <route.component />}
 					 >
 								{/* {route.nestedRoutes && <NestedRoutes nestedRoutes={route.nestedRoutes} route={route}/>} */}
 								{route.nestedRoutes && route.nestedRoutes.map((nestedRoute, i) => (

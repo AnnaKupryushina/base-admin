@@ -1,18 +1,17 @@
 import getPkce from 'oauth-pkce';
 import queryString from 'query-string';
-import { Dispatch } from 'react';
 import { authActions } from 'App/auth/model/slice/authSlice';
-import { $api } from 'shared/api/api';
 import { clientId, redirectUri, authServerUrl } from '../authConfig';
+import { fetchToken } from '../authService';
+import { TokenService } from 'shared/api/tokenService';
+import { createReduxStore } from 'app/providers/StoreProvider/config/store';
+
+const store = createReduxStore();
 
 export class AuthProvider {
-    private dispatch: Dispatch<any>;
+    constructor() {}
 
-    constructor(dispatch: Dispatch<any>) {
-        this.dispatch = dispatch;
-    }
-
-    private async getAuthorizationUrl(): Promise<string> {
+    static async getAuthorizationUrl(): Promise<string> {
         return new Promise((resolve, reject) => {
             getPkce(43, (error, { verifier, challenge }) => {
                 if (error) {
@@ -36,7 +35,7 @@ export class AuthProvider {
         });
     }
 
-    async onLogin() {
+    static async onLogin() {
         try {
             const authUrl = await this.getAuthorizationUrl();
             window.location.href = authUrl;
@@ -45,12 +44,12 @@ export class AuthProvider {
         }
     }
 
-    async onLogout() {
-        localStorage.removeItem('access_token');
-        this.dispatch(authActions.setAuthState({ isAuthorized: false, isAuthChecked: true }));
+    static async onLogout() {
+        TokenService.removeToken();
+        store.dispatch(authActions.setAuthState({ isAuthorized: false, isAuthChecked: true }));
     }
 
-    async handleAuthCode(code: string) {
+    static async handleAuthCode(code: string) {
         const codeVerifier = localStorage.getItem('code_verifier');
         if (!codeVerifier) {
             throw new Error('Code verifier not found in local storage');
@@ -64,19 +63,10 @@ export class AuthProvider {
             code_verifier: codeVerifier
         });
 
-        try {
-            const response = await $api.post(`${authServerUrl}/token`, params);
-            const { access_token } = response.data;
-
-            if (!access_token) {
-                throw new Error('Access token not found in response');
-            }
-
-            localStorage.setItem('access_token', access_token);
-            this.dispatch(authActions.setAuthState({ isAuthorized: true, isAuthChecked: true }));
-        } catch (error) {
-            console.error('Error fetching token:', error);
-            this.dispatch(authActions.setAuthState({ isAuthorized: false, isAuthChecked: true }));
+        const result = await store.dispatch(fetchToken());
+      
+        if (result.result?.access_token) { 
+            TokenService.setToken(result.payload?.access_token);
         }
     }
 }
