@@ -63,10 +63,17 @@ export class AuthProvider {
             code_verifier: codeVerifier
         });
 
-        const result = await store.dispatch(fetchToken());
-      
-        if (result.result?.access_token) { 
-            TokenService.setToken(result.payload?.access_token);
+        const result = await store.dispatch(fetchToken(params));
+
+        if (fetchToken.fulfilled.match(result)) {
+            const accessToken = result.payload.access_token;
+            if (accessToken) {
+                TokenService.setToken(accessToken);
+            } else {
+                throw new Error('Access token not found in the response');
+            }
+        } else {
+            console.error('Error fetching token:', result.error?.message);
         }
     }
 }
