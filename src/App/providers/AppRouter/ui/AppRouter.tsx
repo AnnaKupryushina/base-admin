@@ -8,6 +8,7 @@ import { User, userActions } from 'entities/User';
 import { Container } from 'layouts/User';
 import RequireAuth from 'App/auth/requireAuth';
 import { AuthRoute } from 'App/auth/authRoute';
+import { redirectUri } from 'App/auth/authConfig';
 
 export const AppRouter = () => {
 	useData<User>(userActions.initAuthData());
@@ -37,6 +38,7 @@ export const AppRouter = () => {
 							</Route>
 						))}
 					</Route>
+					<Route path={redirectUri} element={<AuthRoute />} />
 				</Routes>
 			</Suspense>
 			</BrowserRouter>
