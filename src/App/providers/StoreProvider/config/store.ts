@@ -14,7 +14,7 @@ import { StateSchema, ThunkExtraArg } from './StateSchema';
 import { createReducerManager } from './reducerManager';
 
 export function createReduxStore(
-	initialState?: StateSchema,
+	//initialState?: StateSchema,
 	asyncReducers?: ReducersMapObject<StateSchema>,
 ) {
 	const rootReducers: ReducersMapObject<StateSchema> = {
@@ -38,7 +38,7 @@ export function createReduxStore(
 	const store = configureStore({
 		reducer: reducerManager.reduce as Reducer<CombinedState<StateSchema>>,
 		devTools: __IS_DEV__,
-		preloadedState: initialState,
+		//preloadedState: initialState,
 		middleware: (getDefaultMiddleware) => getDefaultMiddleware({
 			thunk: {
 				extraArgument,

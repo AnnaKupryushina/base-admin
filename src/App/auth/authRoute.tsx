@@ -1,9 +1,12 @@
 import { useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
+
 import { useAppDispatch } from 'shared/lib/hooks/useAppDispatch';
-import { authActions } from 'App/auth/model/slice/authSlice';
 import { Loader } from 'shared/ui/Loader';
+
 import { AuthProvider } from './provider/authProvider';
+import { authActions } from './model/slice/authSlice';
+import { authConfig } from './authConfig';
 
 export const AuthRoute = () => {
     const location = useLocation();
@@ -18,7 +21,7 @@ export const AuthRoute = () => {
             if (code) {
                 try {
                     await AuthProvider.handleAuthCode(code);
-                    navigate(location.pathname, { replace: true });
+                    navigate(authConfig.REDIRECT_URI_HOST, { replace: true });
                 } catch (error) {
                     console.error('Error fetching token:', error);
                     dispatch(authActions.setAuthState({ isAuthorized: false, isAuthChecked: true }));

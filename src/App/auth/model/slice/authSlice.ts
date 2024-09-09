@@ -1,6 +1,7 @@
 import { PayloadAction, createSlice } from '@reduxjs/toolkit';
+
 import { AuthSchema } from '../types/authSchema';
-import { fetchToken } from 'App/auth/authService';
+import { fetchToken } from '../services/authService';
 
 const initialState: AuthSchema = {
     isAuthorized: false,

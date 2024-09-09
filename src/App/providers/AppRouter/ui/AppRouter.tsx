@@ -8,7 +8,7 @@ import { User, userActions } from 'entities/User';
 import { Container } from 'layouts/User';
 import RequireAuth from 'App/auth/requireAuth';
 import { AuthRoute } from 'App/auth/authRoute';
-import { redirectUri } from 'App/auth/authConfig';
+import { authConfig } from 'App/auth/authConfig';
 
 export const AppRouter = () => {
 	useData<User>(userActions.initAuthData());
@@ -17,13 +17,13 @@ export const AppRouter = () => {
 		<BrowserRouter>
 			<Suspense fallback={<Loader />}>
 				<Routes>
-				<Route element={<RequireAuth children={<Container />} />}>
+					<Route element={<RequireAuth children={<Container />} />}>
 						{routes.map(route => (
-					     <Route
-						 key={route.path}
-						 path={route.path}
-						 element={!route.nestedRoutes && <route.component />}
-					 >
+					     	<Route
+						 		key={route.path}
+						 		path={route.path}
+						 		element={!route.nestedRoutes && <route.component />}
+					 		>
 								{/* {route.nestedRoutes && <NestedRoutes nestedRoutes={route.nestedRoutes} route={route}/>} */}
 								{route.nestedRoutes && route.nestedRoutes.map((nestedRoute, i) => (
 									<Fragment key={i}>
@@ -38,11 +38,13 @@ export const AppRouter = () => {
 							</Route>
 						))}
 					</Route>
-					<Route path={redirectUri} element={<AuthRoute />} />
+					<Route
+						path={authConfig.REDIRECT_URI_RELATIVE}
+						element={<AuthRoute />}
+					/>
 				</Routes>
 			</Suspense>
-			</BrowserRouter>
-	
+		</BrowserRouter>
 	);
 };
 

@@ -1,3 +1,6 @@
-export const clientId = 'public-client-react-app';
-export const redirectUri = 'http://127.0.0.1:3000';
-export const authServerUrl = 'http://localhost:8080/oauth2';
+export const authConfig = {
+    CLIENT_ID: 'public-client-react-app',
+    AUTH_SERVER_URL: 'http://localhost:8080/oauth2',
+    REDIRECT_URI_HOST: 'http://127.0.0.1:3000',
+    REDIRECT_URI_RELATIVE: 'auth',
+};

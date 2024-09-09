@@ -1,12 +1,14 @@
 import getPkce from 'oauth-pkce';
 import queryString from 'query-string';
-import { authActions } from 'App/auth/model/slice/authSlice';
-import { clientId, redirectUri, authServerUrl } from '../authConfig';
-import { fetchToken } from '../authService';
-import { TokenService } from 'shared/api/tokenService';
-import { createReduxStore } from 'app/providers/StoreProvider/config/store';
 
-const store = createReduxStore();
+import { TokenService } from 'shared/api/tokenService';
+import { store } from 'app/providers/StoreProvider/ui/StoreProvider';
+
+import { authActions } from '../model/slice/authSlice';
+import { authConfig } from '../authConfig';
+import { fetchToken } from '../model/services/authService';
+
+const FULL_REDIRECT_URI = `${authConfig.REDIRECT_URI_HOST}/${authConfig.REDIRECT_URI_RELATIVE}`;
 
 export class AuthProvider {
     constructor() {}
@@ -21,15 +23,15 @@ export class AuthProvider {
                 localStorage.setItem('code_verifier', verifier);
 
                 const params = queryString.stringify({
-                    client_id: clientId,
+                    client_id: authConfig.CLIENT_ID,
                     response_type: 'code',
                     scope: 'openid',
-                    redirect_uri: redirectUri,
+                    redirect_uri: FULL_REDIRECT_URI,
                     code_challenge: challenge,
                     code_challenge_method: 'S256'
                 });
 
-                const authUrl = `${authServerUrl}/authorize?${params}`;
+                const authUrl = `${authConfig.AUTH_SERVER_URL}/authorize?${params}`;
                 resolve(authUrl);
             });
         });
@@ -51,15 +53,16 @@ export class AuthProvider {
 
     static async handleAuthCode(code: string) {
         const codeVerifier = localStorage.getItem('code_verifier');
+
         if (!codeVerifier) {
             throw new Error('Code verifier not found in local storage');
         }
 
         const params = queryString.stringify({
             grant_type: 'authorization_code',
-            client_id: clientId,
+            client_id: authConfig.CLIENT_ID,
             code: code,
-            redirect_uri: redirectUri,
+            redirect_uri: FULL_REDIRECT_URI,
             code_verifier: codeVerifier
         });
 
@@ -67,6 +70,7 @@ export class AuthProvider {
 
         if (fetchToken.fulfilled.match(result)) {
             const accessToken = result.payload.access_token;
+
             if (accessToken) {
                 TokenService.setToken(accessToken);
             } else {

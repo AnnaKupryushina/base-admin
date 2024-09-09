@@ -10,15 +10,15 @@ import 'react-notifications-component/dist/theme.css';
 
 export const App = () => {
 	return (
-		 <>
+		<>
 			<ReactNotifications />
 			<StoreProvider>
 				<ErrorBoundary>
 					<ThemeProvider>
-					<AppRouter />
+						<AppRouter />
 					</ThemeProvider>
 				</ErrorBoundary>
 			</StoreProvider>
-			</>
+		</>
 	);
 };

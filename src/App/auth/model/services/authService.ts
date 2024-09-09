@@ -1,6 +1,8 @@
-import { authServerUrl } from './authConfig';
 import { createAsyncThunk } from '@reduxjs/toolkit';
+
 import { $api } from 'shared/api/api';
+
+import { authConfig } from '../../authConfig';
 
 interface TokenResponse {
     access_token: string;
@@ -11,7 +13,7 @@ export const fetchToken = createAsyncThunk<TokenResponse, string>(
     async (params, { rejectWithValue }) => {
         try {
             console.log('Fetching token with params:', params);
-            const response = await $api.post(`${authServerUrl}/token?${params}`);
+            const response = await $api.post(`${authConfig.AUTH_SERVER_URL}/token?${params}`);
             const data: TokenResponse = response.data;
 
             if (!data.access_token) {
