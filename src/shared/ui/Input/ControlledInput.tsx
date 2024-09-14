@@ -20,8 +20,10 @@ export const Input = forwardRef(({
 
 			const validPattern = /^[-]?[0-9]+([.]?[0-9]+)?(\/[0-9]+([.]?[0-9]+)?)?$/;
 
-			if (validPattern.test(value) || value === '') {
+			if (validPattern.test(value)) {
 				onChange?.(value);
+			} else if (value === '') {
+				onChange?.(undefined);
 			}
 		} else {
 			onChange?.(value);
