@@ -10,6 +10,8 @@ import { fetchToken } from '../model/services/authService';
 
 const FULL_REDIRECT_URI = `${authConfig.REDIRECT_URI_HOST}/${authConfig.REDIRECT_URI_RELATIVE}`;
 
+const CODE_VERIFIER = 'code_verifier';
+
 export class AuthProvider {
     constructor() {}
 
@@ -20,7 +22,8 @@ export class AuthProvider {
                     reject(error);
                     return;
                 }
-                localStorage.setItem('code_verifier', verifier);
+
+                localStorage.setItem(CODE_VERIFIER, verifier);
 
                 const params = queryString.stringify({
                     client_id: authConfig.CLIENT_ID,
@@ -52,7 +55,7 @@ export class AuthProvider {
     }
 
     static async handleAuthCode(code: string) {
-        const codeVerifier = localStorage.getItem('code_verifier');
+        const codeVerifier = localStorage.getItem(CODE_VERIFIER);
 
         if (!codeVerifier) {
             throw new Error('Code verifier not found in local storage');

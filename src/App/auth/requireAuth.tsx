@@ -13,6 +13,7 @@ const RequireAuth: React.FC<{ children: React.ReactNode }> = ({ children }) => {
     useEffect(() => {
         const authenticateUser = async () => {
             console.log('Checking authentication...');
+
             if (!isAuthChecked) {
                 console.log('isAuthChecked is false, onLogin');
                 try {

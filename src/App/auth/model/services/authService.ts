@@ -1,6 +1,7 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
 
 import { $api } from 'shared/api/api';
+import { showErrorNotification } from 'shared/lib/helpers/notification';
 
 import { authConfig } from '../../authConfig';
 
@@ -23,6 +24,8 @@ export const fetchToken = createAsyncThunk<TokenResponse, string>(
 
             return data;
         } catch (error) {
+            showErrorNotification(error);
+
             console.error('Error in fetchToken:', error);
             return rejectWithValue(error instanceof Error ? error.message : 'An error occurred');
         }

@@ -21,7 +21,7 @@ export const AuthRoute = () => {
             if (code) {
                 try {
                     await AuthProvider.handleAuthCode(code);
-                    navigate(authConfig.REDIRECT_URI_HOST, { replace: true });
+                    navigate('/', { replace: true });
                 } catch (error) {
                     console.error('Error fetching token:', error);
                     dispatch(authActions.setAuthState({ isAuthorized: false, isAuthChecked: true }));
