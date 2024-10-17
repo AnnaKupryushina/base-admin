@@ -1,7 +1,7 @@
 import { CombinedState, configureStore, Reducer, ReducersMapObject } from '@reduxjs/toolkit';
 
 import { $api } from 'shared/api/api';
-import { authReducer } from 'App/providers/auth/model/slice/authSlice'
+import { authReducer } from 'features/Authorization/model/slice/authSlice'
 import { userReducer } from 'entities/User';
 import { templateReducer } from 'entities/Template/model/slice/templateSlice';
 import { templatesReducer } from 'entities/Template/model/slice/templatesSlice';

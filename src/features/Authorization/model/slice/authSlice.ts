@@ -1,7 +1,6 @@
 import { PayloadAction, createSlice } from '@reduxjs/toolkit';
 
-import { TokenService } from 'shared/api/tokenService';
-
+import { TokenService } from '../services/tokenService';
 import { AuthSchema } from '../types/authSchema';
 import { fetchToken, logout } from '../services/authService';
 
@@ -26,12 +25,10 @@ export const authorizationSlice = createSlice({
 
                 if (accessToken) {
                     TokenService.set(accessToken);
-                } else {
-                    throw new Error('Access token not found in the response');
-                }
 
-                state.isAuthorized = true;
-                state.isAuthChecked = true;
+                    state.isAuthorized = true;
+                    state.isAuthChecked = true;
+                }
             })
             .addCase(fetchToken.rejected, (state) => {
                 state.isAuthorized = false;
@@ -41,13 +38,13 @@ export const authorizationSlice = createSlice({
                 state.isAuthorized = false;
                 state.isAuthChecked = false;
 
-                TokenService.remove()
+                TokenService.remove();
             })
             .addCase(logout.rejected, (state) => {
                 state.isAuthorized = false;
                 state.isAuthChecked = false;
 
-                TokenService.remove()
+                TokenService.remove();
             });
 
     }

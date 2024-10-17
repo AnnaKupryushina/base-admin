@@ -1,7 +1,7 @@
 import { AnyAction, CombinedState, EnhancedStore, Reducer, ReducersMapObject } from '@reduxjs/toolkit';
 import { AxiosInstance } from 'axios';
 
-import { AuthSchema } from 'App/providers/auth/model/types/authSchema';
+import { AuthSchema } from 'features/Authorization/model/types/authSchema';
 import { Arrows } from 'entities/Arrow/model/slice/ArrowSlice';
 import { PageAbleSchema } from 'entities/Pagination/model/slice/paginationSlice';
 import { TemplateSchema } from 'entities/Template';

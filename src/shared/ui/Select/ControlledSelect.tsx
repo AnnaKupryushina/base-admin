@@ -13,10 +13,10 @@ const elipsesBreakStyles = {
 	  ...provided,
 	  overflow: 'hidden',
 	  display: '-webkit-box',
-	  ['-webkit-line-clamp']: '2',
-	  ['-webkit-box-orient']: 'vertical',  
-	  ['word-wrap']: 'break-word',
-	  ['max-height']: '60px',
+	  WebkitLineClamp: '2',
+	  WebkitBoxOrient: 'vertical' as 'vertical',
+	  wordWrap: 'break-word' as 'break-word',
+	  maxHeight: '60px',
 	}),
 };
 
@@ -31,7 +31,7 @@ export interface SelectProps<T> {
 	size?: SelectSize;
 	disabled?: boolean;
 	hidden?: boolean;
-	defaultValue?: string;
+	defaultValue?: SelectItem<T>;
 	className?: string;
 }
 
@@ -83,7 +83,7 @@ const ClickableSelect = <T,>({
 				aria-labelledby={label}
 				inputId={`${label}-input`}
 				classNames={{ control: () => cn(cls.creatsbleSelect) }}
-				defaultValue={_options.find(option => option.value === value ?? defaultValue)}
+				defaultValue={_options.find(option => option.value === value) ?? defaultValue}
 				onChange={onChangeHandler}
 				getOptionLabel={option => option.label}
 				getOptionValue={option => option.value as string}

@@ -1,32 +1,32 @@
 import axios from 'axios';
 import { createAsyncThunk } from '@reduxjs/toolkit';
 import queryString from 'query-string';
+import getPkce from 'oauth-pkce';
 
 import { showErrorNotification } from 'shared/lib/helpers/notification';
 import { ThunkConfig } from 'app/providers/StoreProvider';
 
-import { authConfig } from '../../authConfig';
-import getPkce from 'oauth-pkce';
+import { authConfig } from '../authConfig';
 
 const FULL_REDIRECT_URI = `${authConfig.REDIRECT_URI_HOST}/${authConfig.REDIRECT_URI_RELATIVE}`;
 
 const getFetchParams = async (code: string) => {
     const codeVerifier = localStorage.getItem(authConfig.CODE_VERIFIER);
 
-    if (!codeVerifier) {
-        throw new Error('Code verifier not found in local storage');
+    if (codeVerifier) {
+        const params = queryString.stringify({
+            grant_type: 'authorization_code',
+            client_id: authConfig.CLIENT_ID,
+            code: code,
+            redirect_uri: FULL_REDIRECT_URI,
+            code_verifier: codeVerifier
+        });
+    
+        return params;
     }
 
-    const params = queryString.stringify({
-        grant_type: 'authorization_code',
-        client_id: authConfig.CLIENT_ID,
-        code: code,
-        redirect_uri: FULL_REDIRECT_URI,
-        code_verifier: codeVerifier
-    });
-
-    return params;
-}
+    return '';
+};
 
 const getAuthorizationUrl = async (): Promise<string> => {
     return new Promise((resolve, reject) => {
@@ -53,7 +53,6 @@ const getAuthorizationUrl = async (): Promise<string> => {
     });
 };
 
-
 interface TokenResponse {
     access_token: string;
 }
@@ -68,14 +67,14 @@ export const fetchToken = createAsyncThunk<TokenResponse, string>(
             const data: TokenResponse = response.data;
 
             if (!data.access_token) {
-                return rejectWithValue('Access token not found in response');
+                return rejectWithValue('Not authorized');
             }
 
             return data;
         } catch (error) {
             showErrorNotification(error);
 
-            return rejectWithValue(error instanceof Error ? error.message : 'An error occurred');
+            return rejectWithValue(error instanceof Error ? error.message : 'Not authorized');
         }
     }
 );
@@ -87,7 +86,7 @@ export const login = createAsyncThunk<void, null, ThunkConfig<string>>(
             const authUrl = await getAuthorizationUrl();
             window.location.href = authUrl;
         } catch (error) {
-            return rejectWithValue(error instanceof Error ? error.message : 'An error occurred');
+            return rejectWithValue(error instanceof Error ? error.message : 'Not authorized');
         }
     }
 );
@@ -100,8 +99,7 @@ export const logout = createAsyncThunk<boolean, null, ThunkConfig<string>>(
 
             return true;
         } catch (error) {
-            return rejectWithValue(error instanceof Error ? error.message : 'An error occurred');
+            return rejectWithValue(error instanceof Error ? error.message : 'Logout unsuccessful');
         }
     }
 );
-

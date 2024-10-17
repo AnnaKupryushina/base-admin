@@ -19,7 +19,6 @@ export interface Module {
 }
 
 const Main = lazy(() => import('pages/Main'));
-const NotFound = lazy(() => import('pages/NotFound'));
 const TemplatesPage = lazy(() => import('pages/TemplatesPage'));
 const TemplatePage = lazy(() => import('pages/TemplatePage'));
 const TemplateComponentsPage = lazy(() => import('pages/TemplateComponentsPage'));
@@ -38,5 +37,4 @@ export const routes: Module[] = [
 	{ path: Route.Profile, component: ProfilePage },
 	{ path: Route.Settings, component: SettingsPage },
 	{ path: Route.PermissionsPage, component: PermissionsPage },
-	{ path: Route.NotFound, component: NotFound },
 ];
