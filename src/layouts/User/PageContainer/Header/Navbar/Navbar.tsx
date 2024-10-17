@@ -1,11 +1,10 @@
-import { useState } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
+import { useSelector } from 'react-redux';
 import cn from 'classnames';
 
+import { getAuthorized } from 'App/providers/auth/model/slice/selectors';
+import { login, logout } from 'App/providers/auth/model/services/authService';
 import { Button, ButtonVariant } from 'shared/ui/Button';
-import { getUserAuthData } from 'entities/User/model/selectors/getUserAuthData';
-import { userActions } from 'entities/User';
-import { LoginModal } from 'features/AuthByUsername';
+import { useAppDispatch } from 'shared/lib/hooks/useAppDispatch';
 
 import cls from './Navbar.module.scss';
 
@@ -14,42 +13,36 @@ interface NavBarProps {
 }
 
 export const Navbar = ({ className }: NavBarProps) => {
-	const [isAuthModal, setIsAuthModal] = useState(false);
+	const isAuthorized = useSelector(getAuthorized);
 
-	const authData = useSelector(getUserAuthData);
-	const dispatch = useDispatch();
+	const dispatch = useAppDispatch();
 
-	const onShowModal = () => {
-		setIsAuthModal(true);
+	const onLogin = async () => {
+		dispatch(login());
 	};
 
-	const onLogOut = () => {
-		dispatch(userActions.logout());
+	const onLogOut = async () => {
+		dispatch(logout());
 	};
 
 	return (
 		<div className={cn(cls.navbar, className)}>
-			{authData
+			{isAuthorized
 				?  <Button
 					className={cls.links}
 					variant={ButtonVariant.Outlined}
 					onClick={onLogOut}
 				>
-					Logout
+					Выйти
 				</Button>
-				: <>
-					<Button
-						className={cls.links}
-						variant={ButtonVariant.Outlined}
-						onClick={onShowModal}
-					>
-						Войти
-					</Button>
-					<LoginModal
-						isOpen={isAuthModal}
-						setIsAuthModal={setIsAuthModal}
-					/>
-				</>
+				:  <Button
+					className={cls.links}
+					variant={ButtonVariant.Outlined}
+					onClick={onLogin}
+				>
+					Войти
+				</Button>
+				
 			}
 		</div>
 	);

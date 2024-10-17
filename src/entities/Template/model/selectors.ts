@@ -5,7 +5,7 @@ import { StateSchema } from 'app/providers/StoreProvider/config/StateSchema';
 import { Template } from './types/Template';
 
 const initial: Template = {
-	id: '0',
+	id: 0,
 	title: '',
 	order: [] as string[],
 	fields: {},

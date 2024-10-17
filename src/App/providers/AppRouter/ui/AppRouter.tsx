@@ -3,15 +3,15 @@ import { Routes, Route, BrowserRouter } from 'react-router-dom';
 
 import { routes } from 'shared/configs/routes';
 import { Loader } from 'shared/ui/Loader';
-import { useData } from 'shared/api/useData';
-import { User, userActions } from 'entities/User';
+// import { useData } from 'shared/api/useData';
+// import { User, userActions } from 'entities/User';
 import { Container } from 'layouts/User';
-import RequireAuth from 'App/auth/requireAuth';
-import { AuthRoute } from 'App/auth/authRoute';
-import { authConfig } from 'App/auth/authConfig';
+import { RequireAuth } from 'App/providers/auth/requireAuth';
+import { AuthRoute } from 'App/providers/auth/authRoute';
+import { authConfig } from 'App/providers/auth/authConfig';
 
 export const AppRouter = () => {
-	useData<User>(userActions.initAuthData());
+	//useData<User>(userActions.initAuthData());
 
 	return (
 		<BrowserRouter>

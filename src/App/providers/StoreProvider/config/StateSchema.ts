@@ -1,18 +1,16 @@
 import { AnyAction, CombinedState, EnhancedStore, Reducer, ReducersMapObject } from '@reduxjs/toolkit';
-import { AuthSchema } from 'App/auth/model/types/authSchema';
 import { AxiosInstance } from 'axios';
-import { Arrows } from 'entities/Arrow/model/slice/ArrowSlice';
 
+import { AuthSchema } from 'App/providers/auth/model/types/authSchema';
+import { Arrows } from 'entities/Arrow/model/slice/ArrowSlice';
 import { PageAbleSchema } from 'entities/Pagination/model/slice/paginationSlice';
 import { TemplateSchema } from 'entities/Template';
 import { DocumentsSchema } from 'entities/Template/model/types/DocumentsSchema';
 import { TemplatesSchema } from 'entities/Template/model/types/TemplateSchema';
 import { UserSchema } from 'entities/User';
-import { LoginScheme } from 'features/AuthByUsername';
 
 export interface StateSchema {
 	user: UserSchema;
-	loginForm?: LoginScheme;
 	template?: TemplateSchema;
 	templatesPage: TemplatesSchema;
 	documents: DocumentsSchema;
