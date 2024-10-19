@@ -11,9 +11,9 @@ import cls from './Select.module.scss';
 export const elipsesBreakStyles = {
 	overflow: 'hidden',
 	display: '-webkit-box',
-	['-webkitLineClamp']: '2',
-	['-webkitBoxOrient']: 'vertical',  
-	wordWrap: 'break-word',
+	WebkitLineClamp: '2',
+	WebkitBoxOrient: 'vertical' as 'vertical',  
+	wordWrap: 'break-word' as 'break-word',
 	maxHeight: '60px',
 };
 
@@ -35,7 +35,7 @@ export interface SelectProps<T extends OptionValue> {
 	size?: SelectSize;
 	disabled?: boolean;
 	hidden?: boolean;
-	defaultValue?: string;
+	defaultValue?: SelectItem<T>;
 	className?: string;
 }
 
@@ -87,7 +87,7 @@ const ClickableSelect = <T extends OptionValue,>({
 				aria-labelledby={label}
 				inputId={`${label}-input`}
 				classNames={{ control: () => cn(cls.creatsbleSelect) }}
-				defaultValue={_options.find(option => option.value === value ?? defaultValue)}
+				defaultValue={_options.find(option => option.value === value) ?? defaultValue}
 				onChange={onChangeHandler}
 				getOptionLabel={option => option.label}
 				getOptionValue={option => option.value as string}

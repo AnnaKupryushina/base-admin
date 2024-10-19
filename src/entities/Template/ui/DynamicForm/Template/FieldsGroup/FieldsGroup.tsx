@@ -50,7 +50,6 @@ export const FieldsGroup = ({ className, initialValues }: { className: string, i
 	return (
 		<>
 			<div className={className}>
-				{/* <ScrollToError /> */}
 				{!hasItems &&
 					<div className={cls.buttonContainer}>
 						<AddButtonIcon

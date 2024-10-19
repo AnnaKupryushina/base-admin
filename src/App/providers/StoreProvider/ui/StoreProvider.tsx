@@ -9,11 +9,13 @@ interface StoreProviderProps {
 	initialState?: StateSchema;
 }
 
+export const store = createReduxStore();
+
 export const StoreProvider = ({
 	children,
-	initialState,
+	//initialState,
 }: StoreProviderProps) => {
-	const store = createReduxStore(initialState);
+	// const store = createReduxStore(initialState);
 
 	return (
 		<Provider store={store}>

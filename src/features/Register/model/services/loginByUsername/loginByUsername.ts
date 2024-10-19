@@ -12,6 +12,8 @@ interface LoginByUsernameProps {
 export const loginByUsername = createAsyncThunk<User, LoginByUsernameProps, { rejectValue: string }>(
 	'login/loginByUsername',
 	async (authData, thunkAPI) => {
+		const { dispatch, rejectWithValue} = thunkAPI;
+
 		try {
 			const responce = await axios.post('/login', authData);
 
@@ -20,12 +22,11 @@ export const loginByUsername = createAsyncThunk<User, LoginByUsernameProps, { re
 			}
 
 			localStorage.setItem(USER_LOCAL_STORAGE_KEY, JSON.stringify(responce.data));
-			thunkAPI.dispatch(userActions.setAuthData(responce.data));
+			dispatch(userActions.setAuthData(responce.data));
 
 			return responce.data;
 		} catch (e) {
-			console.log(e);
-			return thunkAPI.rejectWithValue(e.message ?? 'error');
+			return rejectWithValue(e.message ?? 'error');
 		}
 	}
 );

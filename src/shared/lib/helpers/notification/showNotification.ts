@@ -6,13 +6,22 @@ export type ErrorDescription = {
 };
 
 interface ApiError {
-	response: { data: { error: string } };
+	response?: { data: string };
+	//response: { data: { error: string } };
+	message?: string;
 }
 
 export const showErrorNotification = (error: ApiError) => {
+	const message = error
+		? error.response?.data
+		: error.message
+			? error.message
+			: 'Упс, что-то пошло не так';
+
 	notify({
 		type: 'danger',
-		message: error ? error.response.data.error : 'Упс, что-то пошло не так',
+		message,
+		//message: error ? error.response.data.error : 'Упс, что-то пошло не так',
 	});
 };
 
