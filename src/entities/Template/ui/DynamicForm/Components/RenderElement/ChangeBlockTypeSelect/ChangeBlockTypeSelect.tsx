@@ -30,7 +30,7 @@ export const ChangeBlockTypeSelect = ({ name, defaultValue, hidden, isRegister }
 		<ControlledFormSelect<BlockType>
 			name={path}
 			label='Тип блока'
-			defaultValue={defaultValue}
+			defaultValue={defaultValue as unknown as string}
 			options={blockTypesOptions}
 			hidden={hidden}
 			removeEmpty

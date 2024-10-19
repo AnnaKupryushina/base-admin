@@ -14,6 +14,7 @@ import { templateSlice } from '../../model/slice/templateSlice';
 import { updateTemplate } from '../../model/services/updateTemplate';
 import { createTemplate } from '../../model/services/createTemplate';
 import { Template } from '../../model/types/Template';
+import { AxiosResponse } from 'axios';
 
 export const FORM_CONFIG: {
 	mode: UseFormProps['mode'];
@@ -63,13 +64,12 @@ export const useTemplate = (
 
 			const result = await dispatch(event(dataWithId));
 
-			const { error, payload: { id } } = result;
+			const { payload } = result;
 
-			if (!error && id) {
-				navigate(`/${Route.Templates}/${id}`);
+			if (result && typeof payload !== 'string') {
+				navigate(`/${Route.Templates}/${payload.id}`);
 			}
 		})();
-	// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [methods.handleSubmit, templateId, dispatch, navigate]);
 
 	return {

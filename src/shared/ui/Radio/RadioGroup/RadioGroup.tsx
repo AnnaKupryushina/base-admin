@@ -40,7 +40,7 @@ const ClickableRadioGroup = <T extends OptionValue>({
 					return (
 						<Radio
 							{...otherProps}
-							key={element.value}
+							key={String(element.value)}
 							value={element.value}
 							label={`${element.value}`}
 							checked={value === element.value}

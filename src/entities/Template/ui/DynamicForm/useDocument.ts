@@ -34,7 +34,7 @@ export const useDocument = ({
 
 			const result = await dispatch(event(implementationValuesWithId));
 
-			!result?.error && afterSubmit();
+			!(typeof result.payload !== 'string') && afterSubmit();
 			//dispatch(fetchDocuments(templateId));
 		})();
 	// eslint-disable-next-line react-hooks/exhaustive-deps

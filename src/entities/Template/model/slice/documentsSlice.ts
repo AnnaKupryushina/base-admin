@@ -70,7 +70,7 @@ const DocumentsSlice = createSlice({
 			})
 			.addCase(fetchDocuments.rejected, (state, action) => {
 				state.isLoading = false;
-				state.error = action.payload;
+				state.error = action.payload ?? 'Ошибка загрузки документов';
 				DocumentsAdapter.setAll(state, []);
 			});
 	},

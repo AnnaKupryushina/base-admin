@@ -7,6 +7,7 @@ export type ErrorDescription = {
 
 interface ApiError {
 	response?: { data: string };
+	//response: { data: { error: string } };
 	message?: string;
 }
 
@@ -20,6 +21,7 @@ export const showErrorNotification = (error: ApiError) => {
 	notify({
 		type: 'danger',
 		message,
+		//message: error ? error.response.data.error : 'Упс, что-то пошло не так',
 	});
 };
 

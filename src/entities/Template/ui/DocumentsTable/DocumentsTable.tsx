@@ -7,7 +7,7 @@ import { Loader } from 'shared/ui/Loader';
 import { Pagination } from 'entities/Pagination/ui/Pagination/Pagination';
 
 import { fetchTemplate } from '../../model/services/fetchTemplate';
-import { fetchDocuments } from '../../model/services/fetchDocuments';
+import { Documents, fetchDocuments} from '../../model/services/fetchDocuments';
 import { getDocuments } from '../../model/slice/documentsSlice';
 import { getDocumentslsIsLoading, getTemplate } from '../../model/selectors';
 
@@ -78,7 +78,7 @@ export const DocumentsTable = ({ templateId }: { templateId: number }) => {
 					/>
 				}
 				{templateId &&
-					<Pagination<{ templateId: number }>
+					<Pagination<{templateId: number}>
 						request={fetchDocuments}
 						params={params}
 					/>

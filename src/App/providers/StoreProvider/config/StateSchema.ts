@@ -6,13 +6,14 @@ import { Arrows } from 'entities/Arrow/model/slice/ArrowSlice';
 import { PageAbleSchema } from 'entities/Pagination/model/slice/paginationSlice';
 import { TemplateSchema } from 'entities/Template';
 import { DocumentsSchema } from 'entities/Template/model/types/DocumentsSchema';
-import { TemplatesSchema } from 'entities/Template/model/types/TemplateSchema';
+import { TemplatesSchema, TemplatesTitleSchema } from 'entities/Template/model/types/TemplateSchema';
 import { UserSchema } from 'entities/User';
 
 export interface StateSchema {
 	user: UserSchema;
 	template?: TemplateSchema;
 	templatesPage: TemplatesSchema;
+	templatesSelect: TemplatesTitleSchema;
 	documents: DocumentsSchema;
 	pagination: PageAbleSchema;
 	arrows: Arrows;

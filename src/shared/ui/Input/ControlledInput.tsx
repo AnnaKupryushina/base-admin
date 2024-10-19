@@ -13,11 +13,21 @@ export const Input = forwardRef(({
 	...otherProps
 }: InputProps, ref: RefObject<HTMLInputElement>) => {
 	const onChangeHandler = (event: ChangeEvent<HTMLInputElement>) => {
-		const value = otherProps.type === 'number'
-			? !isNaN(+event.target.value) ? +event.target.value : ''
-			: event.target.value;
+		let value = event.target.value;
 
-		onChange?.(value);
+		if (otherProps.type === 'number') {
+			value = value.replace(/,/g, '.');
+
+			const validPattern = /^[-]?[0-9]+([.]?[0-9]+)?(\/[0-9]+([.]?[0-9]+)?)?$/;
+
+			if (validPattern.test(value)) {
+				onChange?.(value);
+			} else if (value === '') {
+				onChange?.(undefined);
+			}
+		} else {
+			onChange?.(value);
+		}
 	};
 
 	return (

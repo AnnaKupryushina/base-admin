@@ -1,4 +1,4 @@
-import { ChangeEvent } from 'react';
+import { ChangeEvent, RefObject, forwardRef } from 'react';
 import cn from 'classnames';
 
 import { UncontrolledCheckBox } from './UncontrolledCheckbox';
@@ -17,7 +17,7 @@ export interface CheckBoxProps {
 	value?: string[];
 }
 
-export const CheckBoxGroup = ({
+export const CheckBoxGroup = forwardRef(({
 	hidden,
 	label,
 	options,
@@ -26,7 +26,7 @@ export const CheckBoxGroup = ({
 	value = [],
 	onChange,
 	...restProps
-}: CheckBoxProps) => {
+}: CheckBoxProps, ref: RefObject<HTMLInputElement>) => {
 	const onChangeHandler = (event: ChangeEvent<HTMLInputElement>, element: string) => {
 		let valueNew = [...value];
 
@@ -45,6 +45,7 @@ export const CheckBoxGroup = ({
 			{options.map(element => (
 				<UncontrolledCheckBox
 					{ ...restProps }
+					ref={ref}
 					key={element}
 					onChange={(e) => onChangeHandler(e, element)}
 					checked={value.includes(element)}
@@ -54,4 +55,4 @@ export const CheckBoxGroup = ({
 			{!hidden && <Error error={error} />}
 		</div>
 	);
-};
+});

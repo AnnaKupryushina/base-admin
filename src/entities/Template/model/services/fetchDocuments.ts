@@ -3,14 +3,13 @@ import { createAsyncThunk } from '@reduxjs/toolkit';
 import { ThunkConfig } from 'app/providers/StoreProvider';
 import { PageAble } from 'shared/models/Pageable';
 import { showErrorNotification } from 'shared/lib/helpers/notification';
-import { ElPerPage } from 'shared/ui/Pagination/Pagination';
+import { Pagination } from 'entities/Pagination/ui/Pagination/Pagination';
 
 import { Document } from '../types/Document';
 
-export interface ParamsDocument {
+
+export interface ParamsDocument extends Pagination {
 	templateId: number;
-	page: number;
-	size: ElPerPage;
 }
 
 export interface Documents extends PageAble { //TODO
@@ -19,8 +18,8 @@ export interface Documents extends PageAble { //TODO
 
 export const fetchDocuments = createAsyncThunk<
 Documents,
-ParamsDocument,
-ThunkConfig<ParamsDocument>
+ParamsDocument | void,
+ThunkConfig<string>
 >(
 	'document/fetchDocuments',
 	async (params, thunkApi) => {
@@ -28,9 +27,9 @@ ThunkConfig<ParamsDocument>
 
 		try {
 			const response = await extra.api.get<Documents>(
-				'/request', {
+				'/request', params ? {
 					params,
-				},
+				} : {},
 			);
 
 			if (!response.data) {

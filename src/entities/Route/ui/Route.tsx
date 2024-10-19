@@ -79,6 +79,7 @@ export const Route  = ({ setToggle, methods, initialValues }: RouteProps) => {
 						doubleClick={DOUBLE_CLICK}
 						onWheel={updateXarrow}
 						onWheelStop={updateXarrow}
+						onPanning={updateXarrow}
 					>
 						<TransformComponent wrapperClass={cls.panContainer}>
 							<div className={cls.pan}>

@@ -17,36 +17,51 @@ export const AppRouter = () => {
 
 	return (
 		<BrowserRouter>
-			<Suspense fallback={<Loader />}>
-				<Routes>
-					<Route element={<RequireAuth children={<Container />} />}>
-						{routes.map(route => (
-					     	<Route
-						 		key={route.path}
-						 		path={route.path}
-						 		element={!route.nestedRoutes && <route.component />}
-					 		>
-								{/* {route.nestedRoutes && <NestedRoutes nestedRoutes={route.nestedRoutes} route={route}/>} */}
-								{route.nestedRoutes && route.nestedRoutes.map((nestedRoute, i) => (
-									<Fragment key={i}>
-										{i === 0 && <Route key={`${route.path}_${nestedRoute.path}`} index element={<route.component />} />}
+			<Routes>
+				<Route element={<Container />}>
+					{routes.map(route => (
+						<Route
+							key={route.path}
+							path={route.path}
+							element={
+								!route.nestedRoutes && 
+									<Suspense fallback={<Loader />}>
+										<RequireAuth>
+											<route.component />
+										</RequireAuth>
+									</Suspense>
+							}
+						>
+							{/* {route.nestedRoutes && <NestedRoutes nestedRoutes={route.nestedRoutes} route={route}/>} */}
+							{route.nestedRoutes?.map((nestedRoute, i) => (
+								<Fragment key={i}>
+									{i === 0 &&
 										<Route
-											key={nestedRoute.path}
-											path={nestedRoute.path}
-											element={<nestedRoute.component />}
+											key={`${route.path}_${nestedRoute.path}`}
+											index
+											element={<route.component />}
 										/>
-									</Fragment>
-								))}
-							</Route>
-						))}
-					</Route>
-					<Route
-						path={authConfig.REDIRECT_URI_RELATIVE}
-						element={<AuthRoute />}
-					/>
-					<Route path={'*'} element={<NotFound />} />
-				</Routes>
-			</Suspense>
+									}
+									<Route
+										key={nestedRoute.path}
+										path={nestedRoute.path}
+										element={
+											<Suspense fallback={<Loader />}>
+												<nestedRoute.component />
+											</Suspense>
+										}
+									/>
+								</Fragment>
+							))}
+						</Route>
+					))}
+				</Route>
+				<Route
+					path={authConfig.REDIRECT_URI_RELATIVE}
+					element={<Suspense fallback={<Loader />}><AuthRoute /></Suspense>}
+				/>
+				<Route path={'*'} element={<NotFound />} />
+			</Routes>
 		</BrowserRouter>
 	);
 };
