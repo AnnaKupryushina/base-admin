@@ -11,7 +11,7 @@ export const AuthButton = () => {
 	const isAuthorized = useSelector(getAuthorized);
 
 	const onLogin = () => {
-		dispatch(login());
+		login();
 	};
 
 	const onLogOut = () => {

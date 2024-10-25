@@ -26,8 +26,13 @@ $api.interceptors.response.use((config) => {
 
     return config;
 }, (error) => {
-    if (error.response.status === 401) {
-        store.dispatch(logout());
+    console.log(error);
+    if (error.response.status === 401 && 
+        error.request.responseURL !== `${__API__}/logout`) {
+        //TODO handle this error
+        //console.log(401, error.request.responseURL, `${__API__}logout`);
+
+        //store.dispatch(logout());
     }
 
     return Promise.reject(error);

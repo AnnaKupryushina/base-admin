@@ -1,4 +1,7 @@
-export interface AuthSchema {
-    isAuthorized: boolean;
-    isAuthChecked: boolean;
+export enum AuthStatus {
+    LOGIN = 'login',
+    LOADING = 'loading',
+    AUTHORIZED = 'authorized',
+    LOGOUT = 'logout',
+    UNKNOWN = 'unknown',
 }

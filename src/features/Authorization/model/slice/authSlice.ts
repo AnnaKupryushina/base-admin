@@ -1,50 +1,40 @@
 import { PayloadAction, createSlice } from '@reduxjs/toolkit';
 
 import { TokenService } from '../services/tokenService';
-import { AuthSchema } from '../types/authSchema';
+import { AuthStatus } from '../types/authSchema';
 import { fetchToken, logout } from '../services/authService';
-
-const initialState: AuthSchema = {
-    isAuthorized: false,
-    isAuthChecked: false,
-};
 
 export const authorizationSlice = createSlice({
     name: 'auth',
-    initialState,
+    initialState: AuthStatus.UNKNOWN,
     reducers: {
-        setAuthState(state, action: PayloadAction<AuthSchema>) {
-            state.isAuthorized = action.payload.isAuthorized;
-            state.isAuthChecked = action.payload.isAuthChecked;
+        setAuthState(_, action: PayloadAction<AuthStatus>) {
+            return action.payload;
         },
     },
     extraReducers: (builder) => {
         builder
-            .addCase(fetchToken.fulfilled, (state, action) => {
+            .addCase(fetchToken.fulfilled, (_, action) => {
                 const accessToken = action.payload.access_token;
 
                 if (accessToken) {
                     TokenService.set(accessToken);
 
-                    state.isAuthorized = true;
-                    state.isAuthChecked = true;
+                    return AuthStatus.AUTHORIZED;
+                } else {
+                    return AuthStatus.LOGOUT;
                 }
             })
-            .addCase(fetchToken.rejected, (state) => {
-                state.isAuthorized = false;
-                state.isAuthChecked = true;
-            })
-            .addCase(logout.fulfilled, (state) => {
-                state.isAuthorized = false;
-                state.isAuthChecked = false;
-
+            .addCase(fetchToken.rejected, () => AuthStatus.LOGOUT)
+            .addCase(logout.fulfilled, () => {
                 TokenService.remove();
-            })
-            .addCase(logout.rejected, (state) => {
-                state.isAuthorized = false;
-                state.isAuthChecked = false;
 
+                return AuthStatus.LOGOUT;
+            })
+            .addCase(logout.rejected, () => {
                 TokenService.remove();
+
+                return AuthStatus.LOGOUT;
             });
 
     }

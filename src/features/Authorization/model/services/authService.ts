@@ -53,6 +53,14 @@ const getAuthorizationUrl = async (): Promise<string> => {
     });
 };
 
+export const login = async () => {
+    const authUrl = await getAuthorizationUrl();
+
+    window.location.href = authUrl;
+
+    return;
+};
+
 interface TokenResponse {
     access_token: string;
 }
@@ -65,6 +73,8 @@ export const fetchToken = createAsyncThunk<TokenResponse, string>(
         try {
             const response = await axios.post(`${authConfig.AUTH_SERVER_URL}/token?${params}`);
             const data: TokenResponse = response.data;
+
+            //console.log('fetch token');
 
             if (!data.access_token) {
                 return rejectWithValue('Not authorized');
@@ -79,26 +89,16 @@ export const fetchToken = createAsyncThunk<TokenResponse, string>(
     }
 );
 
-export const login = createAsyncThunk<void, null, ThunkConfig<string>>(
-    'auth/login',
-    async (_, { rejectWithValue }) => {
-        try {
-            const authUrl = await getAuthorizationUrl();
-            window.location.href = authUrl;
-        } catch (error) {
-            return rejectWithValue(error instanceof Error ? error.message : 'Not authorized');
-        }
-    }
-);
 
 export const logout = createAsyncThunk<boolean, null, ThunkConfig<string>>(
     'auth/logout',
     async (_, { rejectWithValue, extra }) => {
         try {
-            await extra.api.get('/connect/logout');
+            await axios.get('http://localhost:8080/logout');
 
             return true;
         } catch (error) {
+            console.log(error);
             return rejectWithValue(error instanceof Error ? error.message : 'Logout unsuccessful');
         }
     }

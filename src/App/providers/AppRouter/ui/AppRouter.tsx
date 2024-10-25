@@ -7,10 +7,11 @@ import { Loader } from 'shared/ui/Loader';
 // import { User, userActions } from 'entities/User';
 import { Container } from 'layouts/User';
 import { RequireAuth } from 'features/Authorization/ui/RequireAuth';
-import { AuthRoute } from 'features/Authorization/ui/AuthRoute';
 import { authConfig } from 'features/Authorization/model/authConfig';
+import { AlignedLoader } from 'shared/ui/Loader/AlignedLoader/AlignedLoader';
 
 const NotFound = lazy(() => import('pages/NotFound'));
+const AuthRoute = lazy(() => import('features/Authorization/ui/AuthRoute'));
 
 export const AppRouter = () => {
 	//useData<User>(userActions.initAuthData());
@@ -39,7 +40,11 @@ export const AppRouter = () => {
 										<Route
 											key={`${route.path}_${nestedRoute.path}`}
 											index
-											element={<route.component />}
+											element={
+												<Suspense fallback={<Loader />}>
+													<route.component />
+												</Suspense>
+											}
 										/>
 									}
 									<Route

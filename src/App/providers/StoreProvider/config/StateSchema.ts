@@ -1,7 +1,7 @@
 import { AnyAction, CombinedState, EnhancedStore, Reducer, ReducersMapObject } from '@reduxjs/toolkit';
 import { AxiosInstance } from 'axios';
 
-import { AuthSchema } from 'features/Authorization/model/types/authSchema';
+import { AuthStatus } from 'features/Authorization/model/types/authSchema';
 import { Arrows } from 'entities/Arrow/model/slice/ArrowSlice';
 import { PageAbleSchema } from 'entities/Pagination/model/slice/paginationSlice';
 import { TemplateSchema } from 'entities/Template';
@@ -17,7 +17,7 @@ export interface StateSchema {
 	documents: DocumentsSchema;
 	pagination: PageAbleSchema;
 	arrows: Arrows;
-	auth: AuthSchema;
+	auth: AuthStatus;
 }
 
 export type StateSchemaKey = keyof StateSchema;
