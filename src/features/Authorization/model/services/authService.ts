@@ -74,8 +74,6 @@ export const fetchToken = createAsyncThunk<TokenResponse, string>(
             const response = await axios.post(`${authConfig.AUTH_SERVER_URL}/token?${params}`);
             const data: TokenResponse = response.data;
 
-            //console.log('fetch token');
-
             if (!data.access_token) {
                 return rejectWithValue('Not authorized');
             }

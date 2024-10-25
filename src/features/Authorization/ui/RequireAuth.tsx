@@ -24,7 +24,6 @@ export const RequireAuth = ({ children }: PropsWithChildren) => {
             dispatch(authActions.setAuthState(AuthStatus.AUTHORIZED));
         } else {
             if (authStatus === AuthStatus.LOGIN || authStatus === AuthStatus.UNKNOWN) {
-                console.log('login');
                 dispatch(authActions.setAuthState(AuthStatus.LOADING));
                 login(); 
             }
