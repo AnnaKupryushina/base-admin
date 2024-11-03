@@ -7,10 +7,9 @@ export class TokenService {
         const token = localStorage.getItem(this.ACCESS_TOKEN_KEY);
 
         if (token) {
-            const expirationUTC = (jwtDecode(token)?.exp ?? '').toString();
-        
-            const expired = Date.parse(expirationUTC) < Date.now();
-    
+            const expirationUTC = jwtDecode(token)?.exp * 1000;
+            const expired = expirationUTC < Date.now();
+
             if (expired) {
                 this.remove();
     
