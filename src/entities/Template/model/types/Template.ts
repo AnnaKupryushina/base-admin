@@ -146,6 +146,7 @@ export interface Template extends TemplateTitle {
 	createdAt?: Dayjs;
 	order: string[];
 	fields: Record<string, Block>;
+	active: boolean;
 }
 
 export interface TemplateTitle {

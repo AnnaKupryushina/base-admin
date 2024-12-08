@@ -32,6 +32,7 @@ export const BusinessProcessPage = () => {
 	const [templateId, setTemplateId] = useState<number | null>(null);
 	const [templateIdForList, setTemplateIdForList] = useState<number | null>(null);
 
+
 	const [isChooseElTypeModalOpen, toggleChooseElTypeModal, setToggle] = useToggle(false);
 	const [isOpenTemplate, setOpenTemplate] = useToggle(false);
 
@@ -45,6 +46,7 @@ export const BusinessProcessPage = () => {
 				<>
 					<div className={cls.header}>
 						<SelectTemplate
+							active={false}
 							className={cls.select}
 							value={templateIdForList}
 							setValue={setTemplateIdForList}
