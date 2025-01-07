@@ -22,7 +22,7 @@ export function createReduxStore(
 		user: userReducer,
 		template: templateReducer,
 		templatesPage: templatesReducer,
-		templatesSelect: templateTitleReducer, 
+		templateTitle: templateTitleReducer, 
 		documents: DocumentsReducer,
 		pagination: paginationReducer,
 		arrows: arrowsReducer,

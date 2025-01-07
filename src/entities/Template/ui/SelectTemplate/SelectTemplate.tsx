@@ -6,7 +6,8 @@ import { Select } from 'shared/ui/Select/ControlledSelect';
 
 import { TemplateType } from '../../model/types/Type';
 import { fetchTemplatesTitles } from 'entities/Template/model/services/fetchTemplateTitles';
-import { getTemplatesSelect, templateTitleActions } from '../../model/slice/templatesTitleSlice';
+import { selectActiveTemplates, selectAllTemplates } from '../../model/slice/templatesTitleSlice';
+import { StateSchema } from 'app/providers/StoreProvider/config/StateSchema';
 
 interface SelectTemplateProps {
 	className: string;
@@ -16,22 +17,19 @@ interface SelectTemplateProps {
 	active?: boolean;
 }
 
-export const SelectTemplate = ({ 
-	className, 
-	value, 
-	setValue, 
-	type, 
-	active 
-}: SelectTemplateProps) => {
+export const SelectTemplate = ({ className, value, setValue, active }: SelectTemplateProps) => {
 	const dispatch = useAppDispatch();
-
-	const templates = useSelector(getTemplatesSelect);
-
-	useEffect(() => {
-		dispatch(templateTitleActions.reset()); 
-		dispatch(fetchTemplatesTitles(active ? { active: true } : undefined));
-	}, [dispatch, active, type]); 
-
+  
+	const templates = useSelector((state: StateSchema) =>
+	active === undefined
+	  ? selectAllTemplates(state)
+	  : selectActiveTemplates(state)
+  );
+  
+  useEffect(() => {
+	dispatch(fetchTemplatesTitles({ active }));
+  }, [dispatch, active]);
+  
 
 	return (
 		<Select<number | null>

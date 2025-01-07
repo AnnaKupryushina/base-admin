@@ -17,9 +17,11 @@ export interface TemplatesSchema extends EntityState<Template> {
 	error?: string;
 }
 
-export interface TemplatesTitleSchema extends EntityState<TemplateTitle> {
-	data: TemplateTitle[];
+export interface TemplatesTitleSchema {
+	allTemplates: EntityState<TemplateTitle>;
+	activeTemplates: EntityState<TemplateTitle>;
 	isLoading: boolean;
 	error?: string;
-}
+  }
+  
 

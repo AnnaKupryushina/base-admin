@@ -46,11 +46,11 @@ export const BusinessProcessPage = () => {
 				<>
 					<div className={cls.header}>
 						<SelectTemplate
-							active={false}
 							className={cls.select}
 							value={templateIdForList}
 							setValue={setTemplateIdForList}
 							type={activeTab.type}
+
 						/>
 						<div className={cls.createButtonContainer}>
 							<Button

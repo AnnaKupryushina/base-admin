@@ -13,7 +13,7 @@ export interface Templates extends PageAble { //TODO
 
 export const fetchTemplatesTitles = createAsyncThunk<
 TemplateTitle[],
-{ active?: boolean } | void,
+{ active?: boolean },
 ThunkConfig<string>
 >(
 	'template/fetchTemplatesTitles',
