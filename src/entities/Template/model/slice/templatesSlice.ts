@@ -37,7 +37,7 @@ const templatesSlice = createSlice({
 			})
 			.addCase(fetchTemplates.fulfilled, (
 				state,
-				action: PayloadAction<Templates, string>, // Update the type of the 'action' parameter
+				action: PayloadAction<Templates, string>,
 			) => {
 				state.isLoading = false;
 				templatesAdapter.setAll(state, action.payload.content);

@@ -5,6 +5,7 @@ import { authReducer } from 'features/Authorization/model/slice/authSlice'
 import { userReducer } from 'entities/User';
 import { templateReducer } from 'entities/Template/model/slice/templateSlice';
 import { templatesReducer } from 'entities/Template/model/slice/templatesSlice';
+import { templateTitleReducer } from 'entities/Template/model/slice/templatesTitleSlice';
 import { DocumentsReducer } from 'entities/Template/model/slice/documentsSlice';
 import { paginationReducer } from 'entities/Pagination/model/slice/paginationSlice';
 import { arrowsReducer } from 'entities/Arrow/model/slice/ArrowSlice';
@@ -21,6 +22,7 @@ export function createReduxStore(
 		user: userReducer,
 		template: templateReducer,
 		templatesPage: templatesReducer,
+		templateTitle: templateTitleReducer, 
 		documents: DocumentsReducer,
 		pagination: paginationReducer,
 		arrows: arrowsReducer,

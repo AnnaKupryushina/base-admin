@@ -151,4 +151,5 @@ export interface Template extends TemplateTitle {
 export interface TemplateTitle {
 	id: number;
 	title: string;
+	active: boolean;
 }

@@ -43,6 +43,7 @@ export const BusinessProcessModal = ({
 					setTemplateId(value);
 				}}
 				type={type}
+				active={true}
 			/>
 			<div className={cls.buttonsContainer}>
 				<Button variant={ButtonVariant.Outlined} onClick={onCancel}>

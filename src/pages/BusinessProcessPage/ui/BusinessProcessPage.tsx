@@ -32,6 +32,7 @@ export const BusinessProcessPage = () => {
 	const [templateId, setTemplateId] = useState<number | null>(null);
 	const [templateIdForList, setTemplateIdForList] = useState<number | null>(null);
 
+
 	const [isChooseElTypeModalOpen, toggleChooseElTypeModal, setToggle] = useToggle(false);
 	const [isOpenTemplate, setOpenTemplate] = useToggle(false);
 
@@ -49,6 +50,7 @@ export const BusinessProcessPage = () => {
 							value={templateIdForList}
 							setValue={setTemplateIdForList}
 							type={activeTab.type}
+
 						/>
 						<div className={cls.createButtonContainer}>
 							<Button
