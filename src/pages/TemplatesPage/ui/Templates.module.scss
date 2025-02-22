@@ -1,36 +1,36 @@
 @import 'App/styles/mixins';
 
 .items {
-    width: 100%;
+  width: 100%;
 }
 
 .item {
-    position: relative;
-    padding: 15px;
-    text-decoration: none;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    color: var(--dark-color);
-    cursor: pointer;
+  position: relative;
+  padding: 15px;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--dark-color);
+  cursor: pointer;
 
-    &:hover {
-        color: rgba(var(--accent-color-transparent), .9); 
-        background-color: rgba(var(--dark-color-transparent), .02);
-        font-weight: 700;
-    }
+  &:hover {
+    color: rgba(var(--accent-color-transparent), 0.9);
+    background-color: rgba(var(--dark-color-transparent), 0.02);
+    font-weight: 700;
+  }
 }
 
 .itemTitle {
-    margin-right: 10px;
+  margin-right: 10px;
 
-    @include add-elipsis-string;
+  @include add-elipsis-string;
 }
 
 .divider {
-    border-color: rgba(var(--dark-color-transparent), .04);
+  border-color: rgba(var(--dark-color-transparent), 0.04);
 }
 
 .delete {
-    top: unset;
+  top: unset;
 }

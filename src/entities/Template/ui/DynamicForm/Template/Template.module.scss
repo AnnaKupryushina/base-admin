@@ -1,14 +1,14 @@
 .container {
-    display: flex;
-    flex-direction: column;
-    width: var(--template-block-width);
+  display: flex;
+  flex-direction: column;
+  width: var(--template-block-width);
 }
 
 .title {
-    position: relative;
-    margin-bottom: 30px;
+  position: relative;
+  margin-bottom: 30px;
 }
 
 .fieldsGroup {
-    padding-bottom: 30px;
+  padding-bottom: 30px;
 }

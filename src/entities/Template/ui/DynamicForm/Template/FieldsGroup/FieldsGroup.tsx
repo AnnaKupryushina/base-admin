@@ -16,75 +16,74 @@ import { Template } from '../../../../model/types/Template';
 
 import cls from './FieldsGroup.module.scss';
 
-export const FieldsGroup = ({ className, initialValues }: { className: string, initialValues: Template}) => {
-	const { register, setValue, formState: { errors } } = useFormContext();
+export const FieldsGroup = ({ className, initialValues }: { className: string; initialValues: Template }) => {
+  const {
+    register,
+    setValue,
+    formState: { errors },
+  } = useFormContext();
 
-	const [order, setOrder] = useState<string[]>(initialValues.order);
-	const [newBlockKey, setNewBlockKey] = useState('');
-	const [index, setIndex] = useState<number>(order.length);
+  const [order, setOrder] = useState<string[]>(initialValues.order);
+  const [newBlockKey, setNewBlockKey] = useState('');
+  const [index, setIndex] = useState<number>(order.length);
 
-	const hasItems = order.length;
+  const hasItems = order.length;
 
-	const [isOpen, toggleIsOpen, setToggle] = useToggle(false);
+  const [isOpen, toggleIsOpen, setToggle] = useToggle(false);
 
-	const onAddButtonClick = useCallback((index: number) => {
-		const keyOfBlock = getKey();
+  const onAddButtonClick = useCallback(
+    (index: number) => {
+      const keyOfBlock = getKey();
 
-		setNewBlockKey(keyOfBlock);
-		setIndex(index);
-		toggleIsOpen();
-	}, [toggleIsOpen]);
+      setNewBlockKey(keyOfBlock);
+      setIndex(index);
+      toggleIsOpen();
+    },
+    [toggleIsOpen],
+  );
 
-	const draggable = useDragDrop(order);
+  const draggable = useDragDrop(order);
 
-	useEffect(() => {
-		register(BlockPath.Order);
-		setValue(BlockPath.Order, order);
-	}, [order, register, setValue]);
+  useEffect(() => {
+    register(BlockPath.Order);
+    setValue(BlockPath.Order, order);
+  }, [order, register, setValue]);
 
-	useEffect(() => {
-		register(BlockPath.Title);
-		setValue(BlockPath.Title, initialValues.title);
-	}, [initialValues.title, register, setValue]);
+  useEffect(() => {
+    register(BlockPath.Title);
+    setValue(BlockPath.Title, initialValues.title);
+  }, [initialValues.title, register, setValue]);
 
-	return (
-		<>
-			<div className={className}>
-				{!hasItems &&
-					<div className={cls.buttonContainer}>
-						<AddButtonIcon
-							className={cls.add}
-							onClick={() => onAddButtonClick(-1)}
-						/>
-					</div>
-				}
-				{draggable.items.map((keyOfBlock, index) => (
-					<Draggable tag='div' key={keyOfBlock} index={index} {...draggable}>
-						<RenderElement
-							keyOfBlock={keyOfBlock}
-							onAddButtonClick={onAddButtonClick}
-							index={index}
-							setOrder={setOrder}
-							initialStatus={Status.Editing}
-							type={TemplateView.Template}
-						/>
-					</Draggable>
-				))}
-				<ChooseElementTypeModal
-					index={index}
-					keyOfBlock={newBlockKey}
-					setOrder={setOrder}
-					isOpen={isOpen}
-					setToggle={setToggle}
-					key={String(isOpen)}
-				/>
-			</div>
-			{!hasItems &&
-				<Error
-					error={errors?.[BlockPath.Order]?.message as string}
-					className={cls.error}
-				/>
-			}
-		</>
-	);
+  return (
+    <>
+      <div className={className}>
+        {!hasItems && (
+          <div className={cls.buttonContainer}>
+            <AddButtonIcon className={cls.add} onClick={() => onAddButtonClick(-1)} />
+          </div>
+        )}
+        {draggable.items.map((keyOfBlock, index) => (
+          <Draggable tag="div" key={keyOfBlock} index={index} {...draggable}>
+            <RenderElement
+              keyOfBlock={keyOfBlock}
+              onAddButtonClick={onAddButtonClick}
+              index={index}
+              setOrder={setOrder}
+              initialStatus={Status.Editing}
+              type={TemplateView.Template}
+            />
+          </Draggable>
+        ))}
+        <ChooseElementTypeModal
+          index={index}
+          keyOfBlock={newBlockKey}
+          setOrder={setOrder}
+          isOpen={isOpen}
+          setToggle={setToggle}
+          key={String(isOpen)}
+        />
+      </div>
+      {!hasItems && <Error error={errors?.[BlockPath.Order]?.message as string} className={cls.error} />}
+    </>
+  );
 };

@@ -1,23 +1,23 @@
 @import 'App/styles/mixins';
 
 .container {
-    display: flex;
-    flex-direction: column;
-    width: var(--template-block-width);
+  display: flex;
+  flex-direction: column;
+  width: var(--template-block-width);
 }
 
 .title {
-    margin: 0 0 10px 14px;
+  margin: 0 0 10px 14px;
 
-    @include add-elipsis-string;
+  @include add-elipsis-string;
 }
 
 .document {
-    padding-bottom: 27px;
+  padding-bottom: 27px;
 
-    .block {
-        position: relative;
-        display: flex;
-        flex-direction: column;
-    }
+  .block {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
 }

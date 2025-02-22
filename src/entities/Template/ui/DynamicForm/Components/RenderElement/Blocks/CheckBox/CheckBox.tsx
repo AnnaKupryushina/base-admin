@@ -10,49 +10,43 @@ import { Status, TemplateView } from '../../../../../../model/types/Status';
 import { Validation } from '../../Validation/Validation';
 
 interface CheckBoxProps {
-	name: string;
+  name: string;
 }
 
-export const CheckBox = ({
-	name,
-	...restProps
-}: CheckBoxProps) => {
-	const { status, type } = useContext(EditingContext);
+export const CheckBox = ({ name, ...restProps }: CheckBoxProps) => {
+  const { status, type } = useContext(EditingContext);
 
-	return (
-		<>
-			<FormCheckBoxGroup
-				{ ...restProps }
-				name={`${BlockPath.Values}.${name}`}
-				formPath={name}
-				hidden={status === Status.Editing}
-				disabled={status === Status.Preview}
-				isRegister={type === TemplateView.Implementation}
-			/>
-			<ChangeBlockTypeSelect
-				name={name}
-				defaultValue={BlockType.CheckBox}
-				hidden={status !== Status.Editing}
-				isRegister={type === TemplateView.Template}
-			/>
-			<FormInput
-				label={Labels.Label}
-				name={`${name}.${BlockPath.Label}`}
-				hidden={status !== Status.Editing}
-				isRegister={type === TemplateView.Template}
-			/>
-			<FormMultiSelect
-				label={Labels.Options}
-				name={`${name}.${BlockPath.Options}`}
-				initialOptions={[]}
-				isMulti={true}
-				hidden={status !== Status.Editing}
-				isRegister={type === TemplateView.Template}
-			/>
-			<Validation
-				name={name}
-				validation={{ required: true }}
-			/>
-		</>
-	);
+  return (
+    <>
+      <FormCheckBoxGroup
+        {...restProps}
+        name={`${BlockPath.Values}.${name}`}
+        formPath={name}
+        hidden={status === Status.Editing}
+        disabled={status === Status.Preview}
+        isRegister={type === TemplateView.Implementation}
+      />
+      <ChangeBlockTypeSelect
+        name={name}
+        defaultValue={BlockType.CheckBox}
+        hidden={status !== Status.Editing}
+        isRegister={type === TemplateView.Template}
+      />
+      <FormInput
+        label={Labels.Label}
+        name={`${name}.${BlockPath.Label}`}
+        hidden={status !== Status.Editing}
+        isRegister={type === TemplateView.Template}
+      />
+      <FormMultiSelect
+        label={Labels.Options}
+        name={`${name}.${BlockPath.Options}`}
+        initialOptions={[]}
+        isMulti={true}
+        hidden={status !== Status.Editing}
+        isRegister={type === TemplateView.Template}
+      />
+      <Validation name={name} validation={{ required: true }} />
+    </>
+  );
 };

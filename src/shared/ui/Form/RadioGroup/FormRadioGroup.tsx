@@ -9,55 +9,61 @@ import { getLabel, getOptions } from '../utils';
 import cls from '../Form.module.scss';
 
 export interface FormRadioGroupProps<T extends OptionValue> extends RadioGroupProps<T> {
-	name: string;
-	label?: string;
-	isRegister?: boolean;
-	formPath?: string;
+  name: string;
+  label?: string;
+  isRegister?: boolean;
+  formPath?: string;
 }
 
 export const FormRadioGroup = <T extends OptionValue>({
-	name,
-	label,
-	formPath,
-	isRegister = true,
-	className,
-	options,
-	...rest
+  name,
+  label,
+  formPath,
+  isRegister = true,
+  className,
+  options,
+  ...rest
 }: FormRadioGroupProps<T>): JSX.Element => {
-	const { control, register, getValues, formState: { errors }, trigger } = useFormContext();
+  const {
+    control,
+    register,
+    getValues,
+    formState: { errors },
+    trigger,
+  } = useFormContext();
 
-	const path = `${formPath}.` ?? name;
+  const path = `${formPath}.` ?? name;
 
-	return (
-		isRegister
-			? <Controller
-				name={name}
-				control={control}
-				render={({ field, fieldState: { error } }) => {
-					return (
-						<RadioGroup
-							{...rest}
-							{...register(name)}
-							{...field}
-							onChange={(value: string) => {
-								field.onChange(value);
-								trigger();
-							}}
-							label={label ?? getLabel(getValues, path)}
-							error={error?.message}
-							className={cn(className, { [cls.indents]: !rest.hidden })}
-							options={options ?? getOptions(getValues, path)}
-						/>
-					);
-				}}
-			/>
-			: 	<RadioGroup
-				{...rest}
-				onChange={undefined}
-				label={label ?? getLabel(getValues, path)}
-				error={errors?.[name]?.message as string}
-				className={cn(className, { [cls.indents]: !rest.hidden })}
-				options={options ?? getOptions(getValues, path)}
-			/>
-	);
+  return isRegister ? (
+    <Controller
+      name={name}
+      control={control}
+      render={({ field, fieldState: { error } }) => {
+        return (
+          <RadioGroup
+            {...rest}
+            {...register(name)}
+            {...field}
+            onChange={(value: string) => {
+              field.onChange(value);
+              trigger();
+            }}
+            label={label ?? getLabel(getValues, path)}
+            error={error?.message}
+            className={cn(className, { [cls.indents]: !rest.hidden })}
+            options={options ?? getOptions(getValues, path)}
+          />
+        );
+      }}
+    />
+  ) : (
+    <RadioGroup
+      {...rest}
+      onChange={undefined}
+      label={label ?? getLabel(getValues, path)}
+      error={errors?.[name]?.message as string}
+      className={cn(className, { [cls.indents]: !rest.hidden })}
+      options={options ?? getOptions(getValues, path)}
+    />
+  );
 };

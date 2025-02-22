@@ -1,16 +1,16 @@
 .buttonContainer {
-    position: relative;
-    display: flex;
-    justify-content: center;
+  position: relative;
+  display: flex;
+  justify-content: center;
 }
 
 .add {
-    z-index: 0;
-    position: absolute;
-    left: -17px;
-    bottom: -30px;
+  z-index: 0;
+  position: absolute;
+  left: -17px;
+  bottom: -30px;
 }
 
 .error {
-    position: relative;    
+  position: relative;
 }

@@ -11,93 +11,92 @@ import { authConfig } from '../authConfig';
 const FULL_REDIRECT_URI = `${authConfig.REDIRECT_URI_HOST}/${authConfig.REDIRECT_URI_RELATIVE}`;
 
 const getFetchParams = async (code: string) => {
-    const codeVerifier = localStorage.getItem(authConfig.CODE_VERIFIER);
+  const codeVerifier = localStorage.getItem(authConfig.CODE_VERIFIER);
 
-    if (codeVerifier) {
-        const params = queryString.stringify({
-            grant_type: 'authorization_code',
-            client_id: authConfig.CLIENT_ID,
-            code: code,
-            redirect_uri: FULL_REDIRECT_URI,
-            code_verifier: codeVerifier
-        });
-    
-        return params;
-    }
+  if (codeVerifier) {
+    const params = queryString.stringify({
+      grant_type: 'authorization_code',
+      client_id: authConfig.CLIENT_ID,
+      code: code,
+      redirect_uri: FULL_REDIRECT_URI,
+      code_verifier: codeVerifier,
+    });
 
-    return '';
+    return params;
+  }
+
+  return '';
 };
 
 const getAuthorizationUrl = async (): Promise<string> => {
-    return new Promise((resolve, reject) => {
-        getPkce(43, (error, { verifier, challenge }) => {
-            if (error) {
-                reject(error);
-                return;
-            }
+  return new Promise((resolve, reject) => {
+    getPkce(43, (error, { verifier, challenge }) => {
+      if (error) {
+        reject(error);
+        return;
+      }
 
-            localStorage.setItem(authConfig.CODE_VERIFIER, verifier);
+      localStorage.setItem(authConfig.CODE_VERIFIER, verifier);
 
-            const params = queryString.stringify({
-                client_id: authConfig.CLIENT_ID,
-                response_type: 'code',
-                scope: 'openid',
-                redirect_uri: FULL_REDIRECT_URI,
-                code_challenge: challenge,
-                code_challenge_method: 'S256'
-            });
+      const params = queryString.stringify({
+        client_id: authConfig.CLIENT_ID,
+        response_type: 'code',
+        scope: 'openid',
+        redirect_uri: FULL_REDIRECT_URI,
+        code_challenge: challenge,
+        code_challenge_method: 'S256',
+      });
 
-            const authUrl = `${authConfig.AUTH_SERVER_URL}/authorize?${params}`;
-            resolve(authUrl);
-        });
+      const authUrl = `${authConfig.AUTH_SERVER_URL}/authorize?${params}`;
+      resolve(authUrl);
     });
+  });
 };
 
 export const login = async () => {
-    const authUrl = await getAuthorizationUrl();
+  const authUrl = await getAuthorizationUrl();
 
-    window.location.href = authUrl;
+  window.location.href = authUrl;
 
-    return;
+  return;
 };
 
 interface TokenResponse {
-    access_token: string;
+  access_token: string;
 }
 
 export const fetchToken = createAsyncThunk<TokenResponse, string>(
-    'auth/fetchToken',
-    async (code, { rejectWithValue }) => {
-        const params = await getFetchParams(code);
+  'auth/fetchToken',
+  async (code, { rejectWithValue }) => {
+    const params = await getFetchParams(code);
 
-        try {
-            const response = await axios.post(`${authConfig.AUTH_SERVER_URL}/token?${params}`);
-            const data: TokenResponse = response.data;
+    try {
+      const response = await axios.post(`${authConfig.AUTH_SERVER_URL}/token?${params}`);
+      const data: TokenResponse = response.data;
 
-            if (!data.access_token) {
-                return rejectWithValue('Not authorized');
-            }
+      if (!data.access_token) {
+        return rejectWithValue('Not authorized');
+      }
 
-            return data;
-        } catch (error) {
-            showErrorNotification(error);
+      return data;
+    } catch (error) {
+      showErrorNotification(error);
 
-            return rejectWithValue(error instanceof Error ? error.message : 'Not authorized');
-        }
+      return rejectWithValue(error instanceof Error ? error.message : 'Not authorized');
     }
+  },
 );
 
-
 export const logout = createAsyncThunk<boolean, null, ThunkConfig<string>>(
-    'auth/logout',
-    async (_, { rejectWithValue, extra }) => {
-        try {
-            await axios.get('http://localhost:8080/logout');
+  'auth/logout',
+  async (_, { rejectWithValue, extra }) => {
+    try {
+      await axios.get('http://localhost:8080/logout');
 
-            return true;
-        } catch (error) {
-            console.log(error);
-            return rejectWithValue(error instanceof Error ? error.message : 'Logout unsuccessful');
-        }
+      return true;
+    } catch (error) {
+      console.log(error);
+      return rejectWithValue(error instanceof Error ? error.message : 'Logout unsuccessful');
     }
+  },
 );

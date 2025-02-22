@@ -13,61 +13,54 @@ import { Validation } from '../../Validation/Validation';
 type InputType = BlockType.Input | BlockType.Date | BlockType.DateTime | BlockType.Number | BlockType.File;
 
 const getBlockType: Record<InputType, string> = {
-	[BlockType.Input]: 'text',
-	[BlockType.Date]: 'date',
-	[BlockType.DateTime]: 'datetime-local',
-	[BlockType.Number]: 'number',
-	[BlockType.File]: 'file',
+  [BlockType.Input]: 'text',
+  [BlockType.Date]: 'date',
+  [BlockType.DateTime]: 'datetime-local',
+  [BlockType.Number]: 'number',
+  [BlockType.File]: 'file',
 };
 
 const getPlaceholderText: Record<InputType, string> = {
-	[BlockType.Input]: 'Введите текст',
-	[BlockType.Date]: '',
-	[BlockType.DateTime]: '',
-	[BlockType.Number]: 'Введите число',
-	[BlockType.File]: '',
+  [BlockType.Input]: 'Введите текст',
+  [BlockType.Date]: '',
+  [BlockType.DateTime]: '',
+  [BlockType.Number]: 'Введите число',
+  [BlockType.File]: '',
 };
 
 interface InputProps extends Omit<InputPropsShared, 'type'> {
-	name: string;
-	type?: InputType;
+  name: string;
+  type?: InputType;
 }
 
-export const Input = ({
-	name,
-	type = BlockType.Input,
-	...restProps
-}: InputProps) => {
-	const { status, type: templateType } = useContext(EditingContext);
+export const Input = ({ name, type = BlockType.Input, ...restProps }: InputProps) => {
+  const { status, type: templateType } = useContext(EditingContext);
 
-	return (
-		<>
-			<FormInput
-				{ ...restProps }
-				name={`${BlockPath.Values}.${name}`}
-				formPath={name}
-				type={getBlockType[type]}
-				hidden={status === Status.Editing}
-				readOnly={status === Status.Preview}
-				isRegister={templateType === TemplateView.Implementation}
-				placeholder={getPlaceholderText[type]}
-			/>
-			<ChangeBlockTypeSelect
-				name={name}
-				defaultValue={type}
-				hidden={status !== Status.Editing}
-				isRegister={templateType === TemplateView.Template}
-			/>
-			<FormInput
-				label={Labels.Label}
-				name={`${name}.${BlockPath.Label}`}
-				hidden={status !== Status.Editing}
-				isRegister={templateType === TemplateView.Template}
-			/>
-			<Validation
-				name={name}
-				validation={{ required: true }}
-			/>
-		</>
-	);
+  return (
+    <>
+      <FormInput
+        {...restProps}
+        name={`${BlockPath.Values}.${name}`}
+        formPath={name}
+        type={getBlockType[type]}
+        hidden={status === Status.Editing}
+        readOnly={status === Status.Preview}
+        isRegister={templateType === TemplateView.Implementation}
+        placeholder={getPlaceholderText[type]}
+      />
+      <ChangeBlockTypeSelect
+        name={name}
+        defaultValue={type}
+        hidden={status !== Status.Editing}
+        isRegister={templateType === TemplateView.Template}
+      />
+      <FormInput
+        label={Labels.Label}
+        name={`${name}.${BlockPath.Label}`}
+        hidden={status !== Status.Editing}
+        isRegister={templateType === TemplateView.Template}
+      />
+      <Validation name={name} validation={{ required: true }} />
+    </>
+  );
 };

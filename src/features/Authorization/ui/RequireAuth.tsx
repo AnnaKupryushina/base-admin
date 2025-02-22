@@ -12,30 +12,29 @@ import { AuthStatus } from '../model/types/authSchema';
 import { getAuthorized, getAuthStatus } from '../model/slice/selectors';
 
 export const RequireAuth = ({ children }: PropsWithChildren) => {
-    const dispatch = useAppDispatch();
+  const dispatch = useAppDispatch();
 
-    const authStatus = useSelector(getAuthStatus);
-    const isAuthorized = useSelector(getAuthorized);
+  const authStatus = useSelector(getAuthStatus);
+  const isAuthorized = useSelector(getAuthorized);
 
-    useEffect(() => {
-        const token = TokenService.get();
-       
-        if (token) {
-            dispatch(authActions.setAuthState(AuthStatus.AUTHORIZED));
-        } else {
-            if (authStatus === AuthStatus.LOGIN || authStatus === AuthStatus.UNKNOWN) {
-                dispatch(authActions.setAuthState(AuthStatus.LOADING));
-                login(); 
-            }
-            else if (authStatus === AuthStatus.LOGOUT) {
-                //dispatch(logout());
-            }
-        }
-    }, [location.pathname, authStatus]);
+  useEffect(() => {
+    const token = TokenService.get();
 
-    if (!isAuthorized) {
-        return <AlignedLoader />;
+    if (token) {
+      dispatch(authActions.setAuthState(AuthStatus.AUTHORIZED));
+    } else {
+      if (authStatus === AuthStatus.LOGIN || authStatus === AuthStatus.UNKNOWN) {
+        dispatch(authActions.setAuthState(AuthStatus.LOADING));
+        login();
+      } else if (authStatus === AuthStatus.LOGOUT) {
+        //dispatch(logout());
+      }
     }
-    
-    return children;
+  }, [location.pathname, authStatus]);
+
+  if (!isAuthorized) {
+    return <AlignedLoader />;
+  }
+
+  return children;
 };

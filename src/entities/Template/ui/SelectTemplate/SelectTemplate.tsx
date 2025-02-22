@@ -10,31 +10,28 @@ import { fetchTemplates } from '../../model/services/fetchTemplates';
 import { getTemplatesSelect } from '../../model/slice/templatesTitleSlice';
 
 interface SelectTemplateProps {
-	className: string;
-	value: number | null;
-	setValue: React.Dispatch<React.SetStateAction<number>>;
-	type: TemplateType;
+  className: string;
+  value: number | null;
+  setValue: (prevState: number) => void;
+  type: TemplateType;
 }
 
 export const SelectTemplate = ({ className, value, setValue, type }: SelectTemplateProps) => {
-	const dispatch = useAppDispatch();
+  const dispatch = useAppDispatch();
 
-	const templates = useSelector(getTemplatesSelect);
+  const templates = useSelector(getTemplatesSelect);
 
-	useEffect(() => {
-		dispatch(fetchTemplates(type));
-	}, [dispatch, type]);
+  useEffect(() => {
+    dispatch(fetchTemplates(type));
+  }, [dispatch, type]);
 
-	return (
-		<Select<number | null>
-			className={className}
-			label='Выберите шаблон'
-			options={[
-				{ value: null, label: '' },
-				...templates,
-			]}
-			onChange={setValue}
-			value={value}
-		/>
-	);
+  return (
+    <Select<number | null>
+      className={className}
+      label="Выберите шаблон"
+      options={[{ value: null, label: '' }, ...templates]}
+      onChange={setValue}
+      value={value}
+    />
+  );
 };

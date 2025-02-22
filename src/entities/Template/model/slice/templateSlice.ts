@@ -6,37 +6,34 @@ import { fetchTemplate } from '../services/fetchTemplate';
 import { initial } from '../selectors';
 
 const initialState: TemplateSchema = {
-	isLoading: false,
-	error: undefined,
-	data: initial
+  isLoading: false,
+  error: undefined,
+  data: initial,
 };
 
 export const templateSlice = createSlice({
-	name: 'template',
-	initialState,
-	reducers: {
-		reset(state) {
-			state.data = initial;
-		},
-	},
-	extraReducers: (builder) => {
-		builder
-			.addCase(fetchTemplate.pending, (state) => {
-				state.error = undefined;
-				state.isLoading = true;
-			})
-			.addCase(fetchTemplate.fulfilled, (
-				state,
-				action: PayloadAction<Template>,
-			) => {
-				state.isLoading = false;
-				state.data = action.payload;
-			})
-			.addCase(fetchTemplate.rejected, (state, action) => {
-				state.isLoading = false;
-				state.error = action.payload;
-			});
-	},
+  name: 'template',
+  initialState,
+  reducers: {
+    reset(state) {
+      state.data = initial;
+    },
+  },
+  extraReducers: builder => {
+    builder
+      .addCase(fetchTemplate.pending, state => {
+        state.error = undefined;
+        state.isLoading = true;
+      })
+      .addCase(fetchTemplate.fulfilled, (state, action: PayloadAction<Template>) => {
+        state.isLoading = false;
+        state.data = action.payload;
+      })
+      .addCase(fetchTemplate.rejected, (state, action) => {
+        state.isLoading = false;
+        state.error = action.payload;
+      });
+  },
 });
 
 export const { actions: templateActions } = templateSlice;

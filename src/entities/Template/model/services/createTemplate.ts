@@ -6,36 +6,29 @@ import { showErrorNotification, showSuccessNotification } from 'shared/lib/helpe
 import { Template } from '../types/Template';
 import { fetchTemplates } from './fetchTemplates';
 
-export const createTemplate = createAsyncThunk<
-Template,
-Template,
-ThunkConfig<string>
->(
-	'template/createTemplate',
-	async (formData, thunkApi) => {
-		const { extra, rejectWithValue, dispatch } = thunkApi;
+export const createTemplate = createAsyncThunk<Template, Template, ThunkConfig<string>>(
+  'template/createTemplate',
+  async (formData, thunkApi) => {
+    const { extra, rejectWithValue, dispatch } = thunkApi;
 
-		//const formData = getTemplate(getState());
+    //const formData = getTemplate(getState());
 
-		try {
-			const response = await extra.api.post<Template>(
-				'/template',
-				formData,
-			);
+    try {
+      const response = await extra.api.post<Template>('/template', formData);
 
-			if (!response.data) {
-				throw new Error();
-			}
+      if (!response.data) {
+        throw new Error();
+      }
 
-			dispatch(fetchTemplates());
+      dispatch(fetchTemplates());
 
-			showSuccessNotification({ message: 'Новый шаблон создан' });
+      showSuccessNotification({ message: 'Новый шаблон создан' });
 
-			return response.data;
-		} catch (e) {
-			showErrorNotification(e);
+      return response.data;
+    } catch (e) {
+      showErrorNotification(e);
 
-			return rejectWithValue(e.message);
-		}
-	},
+      return rejectWithValue(e.message);
+    }
+  },
 );

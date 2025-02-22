@@ -1,19 +1,19 @@
 .label {
-    display: inline-block;
-    margin-left: 8px;
-    margin-bottom: 2px;
+  display: inline-block;
+  margin-left: 8px;
+  margin-bottom: 2px;
 }
 
 .textarea {
-    width: 100% !important;
-    padding: var(--padding-top-bottom) var(--padding-left-right);
-    
-    border: 1px solid rgba(var(--dark-color-transparent), .2);
-    border-radius: var(--border-radius-min);
+  width: 100% !important;
+  padding: var(--padding-top-bottom) var(--padding-left-right);
+
+  border: 1px solid rgba(var(--dark-color-transparent), 0.2);
+  border-radius: var(--border-radius-min);
 }
 
 .hideBorders {
-    border: none;
-    overflow: hidden;
-    resize: none;
+  border: none;
+  overflow: hidden;
+  resize: none;
 }

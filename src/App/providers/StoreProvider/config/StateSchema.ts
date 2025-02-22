@@ -10,37 +10,37 @@ import { TemplatesSchema, TemplatesTitleSchema } from 'entities/Template/model/t
 import { UserSchema } from 'entities/User';
 
 export interface StateSchema {
-	user: UserSchema;
-	template?: TemplateSchema;
-	templatesPage: TemplatesSchema;
-	templatesSelect: TemplatesTitleSchema;
-	documents: DocumentsSchema;
-	pagination: PageAbleSchema;
-	arrows: Arrows;
-	auth: AuthStatus;
+  user: UserSchema;
+  template?: TemplateSchema;
+  templatesPage: TemplatesSchema;
+  templatesSelect: TemplatesTitleSchema;
+  documents: DocumentsSchema;
+  pagination: PageAbleSchema;
+  arrows: Arrows;
+  auth: AuthStatus;
 }
 
 export type StateSchemaKey = keyof StateSchema;
 export type MountedReducers = OptionalRecord<StateSchemaKey, boolean>;
 
 export interface ReducerManager {
-	getReducerMap: () => ReducersMapObject<StateSchema>;
-	reduce: (state: StateSchema, action: AnyAction) => CombinedState<StateSchema>;
-	add: (key: StateSchemaKey, reducer: Reducer) => void;
-	remove: (key: StateSchemaKey) => void;
-	getMountedReducers: () => MountedReducers;
+  getReducerMap: () => ReducersMapObject<StateSchema>;
+  reduce: (state: StateSchema, action: AnyAction) => CombinedState<StateSchema>;
+  add: (key: StateSchemaKey, reducer: Reducer) => void;
+  remove: (key: StateSchemaKey) => void;
+  getMountedReducers: () => MountedReducers;
 }
 
 export interface ReduxStoreWithManager extends EnhancedStore<StateSchema> {
-	reducerManager: ReducerManager;
+  reducerManager: ReducerManager;
 }
 
 export interface ThunkExtraArg {
-	api: AxiosInstance;
+  api: AxiosInstance;
 }
 
 export interface ThunkConfig<T> {
-	rejectValue: T;
-	extra: ThunkExtraArg;
-	state: StateSchema;
+  rejectValue: T;
+  extra: ThunkExtraArg;
+  state: StateSchema;
 }

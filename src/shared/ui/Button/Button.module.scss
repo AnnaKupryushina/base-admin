@@ -1,76 +1,76 @@
 .button {
-    cursor: pointer;
-    border-radius: var(--border-radius-min);
-    height: fit-content;
+  cursor: pointer;
+  border-radius: var(--border-radius-min);
+  height: fit-content;
 
-    &:hover {
-        background-color: rgba(var(--accent-color-transparent), 0.5);
-        color: var(--light-color);
+  &:hover {
+    background-color: rgba(var(--accent-color-transparent), 0.5);
+    color: var(--light-color);
 
-        transition: 
-            color .15s ease-in-out, 
-            background-color .15s ease-in-out, 
-            border-color .15s ease-in-out,
-            box-shadow .15s ease-in-out;
-    }
+    transition:
+      color 0.15s ease-in-out,
+      background-color 0.15s ease-in-out,
+      border-color 0.15s ease-in-out,
+      box-shadow 0.15s ease-in-out;
+  }
 }
 
-.clear, 
+.clear,
 .clearInverted {
-    border: none;
-    background: none;
-    outline: none;
-    color: rgb(var(--accent-color-transparent) 0.8);
+  border: none;
+  background: none;
+  outline: none;
+  color: rgb(var(--accent-color-transparent) 0.8);
 
-    &:hover {
-        color: var(--accent-color);
-    }
+  &:hover {
+    color: var(--accent-color);
+  }
 }
 
 .clearInverted {
-    color: rgb(var(--accent-color-transparent) 0.5);
+  color: rgb(var(--accent-color-transparent) 0.5);
 }
 
 .outlined {
-    color: var(--accent-color);
-    border: 1px solid var(--accent-color);
-    background: none;
+  color: var(--accent-color);
+  border: 1px solid var(--accent-color);
+  background: none;
 }
 
 .contained {
-    background: var(--accent-color);
-    color: var(--light-color);
-    border: none;
+  background: var(--accent-color);
+  color: var(--light-color);
+  border: none;
 }
 
 .containedInverted {
-    background: var(--dark-color);
-    color: var(--light-color);
-    border: none;
+  background: var(--dark-color);
+  color: var(--light-color);
+  border: none;
 }
 
 .size {
-    &_l {
-        font-size: var(--font-size-l);
-        padding: 12px 20px;
-    }
+  &_l {
+    font-size: var(--font-size-l);
+    padding: 12px 20px;
+  }
 
-    &_m {
-        font-size: var(--font-size-m);
-        padding: var(--padding-top-bottom) var(--padding-left-right);
-    }
+  &_m {
+    font-size: var(--font-size-m);
+    padding: var(--padding-top-bottom) var(--padding-left-right);
+  }
 
-    &_s {
-        font-size: var(--font-size-s);
-        padding: 3px 7px;
-    }
+  &_s {
+    font-size: var(--font-size-s);
+    padding: 3px 7px;
+  }
 }
 
 .disabled {
-    opacity: .5;
+  opacity: 0.5;
 }
 
 .circle {
-    border-radius: 50%;
-    padding: 3px;
+  border-radius: 50%;
+  padding: 3px;
 }

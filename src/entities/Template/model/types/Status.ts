@@ -1,10 +1,10 @@
 export enum Status {
-	Editing = 'editing',
-	Preview = 'preview',
-	User = 'user',
+  Editing = 'editing',
+  Preview = 'preview',
+  User = 'user',
 }
 
 export enum TemplateView {
-	Implementation = 'implementation',
-	Template = 'template',
+  Implementation = 'implementation',
+  Template = 'template',
 }
