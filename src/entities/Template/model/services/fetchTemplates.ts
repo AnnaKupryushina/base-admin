@@ -8,30 +8,9 @@ import { Template, TemplateTitle } from '../types/Template';
 import { TemplateType } from '../types/Type';
 
 export interface Templates extends PageAble {
-  //TODO
+  // TODO
   content: Template[];
 }
-
-export const fetchTemplatesTitle = createAsyncThunk<TemplateTitle[], TemplateType | void, ThunkConfig<string>>(
-  'template/fetchTemplatesTitles',
-  async (type, thunkApi) => {
-    const { extra, rejectWithValue } = thunkApi;
-
-    try {
-      const response = await extra.api.get<TemplateTitle[]>('/template/titles', { params: { active: true } }); //TODO add type
-
-      if (!response.data) {
-        throw new Error();
-      }
-
-      return response.data;
-    } catch (e) {
-      showErrorNotification(e);
-
-      return rejectWithValue(e.message);
-    }
-  },
-);
 
 export const fetchTemplates = createAsyncThunk<Templates, TemplateType | void, ThunkConfig<string>>(
   'template/fetchTemplates',
@@ -39,7 +18,7 @@ export const fetchTemplates = createAsyncThunk<Templates, TemplateType | void, T
     const { extra, rejectWithValue } = thunkApi;
 
     try {
-      const response = await extra.api.get<Templates>('/template', { params: { active: true } }); //TODO add type
+      const response = await extra.api.get<Templates>('/template', { params: { active: true } }); // TODO add type
 
       if (!response.data) {
         throw new Error();

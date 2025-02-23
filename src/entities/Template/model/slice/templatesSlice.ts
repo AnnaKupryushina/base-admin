@@ -1,4 +1,4 @@
-import { createEntityAdapter, createSelector, createSlice, PayloadAction } from '@reduxjs/toolkit';
+import { createEntityAdapter, createSlice, PayloadAction } from '@reduxjs/toolkit';
 
 import { StateSchema } from 'app/providers/StoreProvider/config/StateSchema';
 
@@ -35,16 +35,10 @@ const templatesSlice = createSlice({
         state.error = '';
         state.isLoading = true;
       })
-      .addCase(
-        fetchTemplates.fulfilled,
-        (
-          state,
-          action: PayloadAction<Templates, string>, // Update the type of the 'action' parameter
-        ) => {
-          state.isLoading = false;
-          templatesAdapter.setAll(state, action.payload.content);
-        },
-      )
+      .addCase(fetchTemplates.fulfilled, (state, action: PayloadAction<Templates, string>) => {
+        state.isLoading = false;
+        templatesAdapter.setAll(state, action.payload.content);
+      })
       .addCase(fetchTemplates.rejected, (state, action) => {
         state.isLoading = false;
         state.error = action.payload ?? 'Error';

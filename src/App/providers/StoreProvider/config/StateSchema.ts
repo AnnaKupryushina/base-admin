@@ -13,7 +13,7 @@ export interface StateSchema {
   user: UserSchema;
   template?: TemplateSchema;
   templatesPage: TemplatesSchema;
-  templatesSelect: TemplatesTitleSchema;
+  templateTitle: TemplatesTitleSchema;
   documents: DocumentsSchema;
   pagination: PageAbleSchema;
   arrows: Arrows;
