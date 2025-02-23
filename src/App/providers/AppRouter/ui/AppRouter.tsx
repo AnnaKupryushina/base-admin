@@ -19,7 +19,7 @@ export const AppRouter = () => {
   return (
     <BrowserRouter>
       <Routes>
-        <Route path={'/chat'} element={<Chat />} />
+        {/* <Route path={'/chat'} element={<Chat />} /> */}
         <Route element={<Container />}>
           {routes.map(route => (
             <Route
