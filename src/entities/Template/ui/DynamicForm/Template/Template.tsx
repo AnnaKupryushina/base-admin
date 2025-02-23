@@ -7,19 +7,16 @@ import { Template as TemplateI } from '../../../model/types/Template';
 import cls from './Template.module.scss';
 
 interface TemplateProps {
-	methods: UseFormReturn<FormData>;
-	initialValues: TemplateI;
+  methods: UseFormReturn<FormData>;
+  initialValues: TemplateI;
 }
 
-export const Template = ({ methods, initialValues }: TemplateProps ) => {
-	return (
-		<FormProvider {...methods}>
-			<div className={cls.container}>
-				<FieldsGroup
-					className={cls.fieldsGroup}
-					initialValues={initialValues}
-				/>
-			</div>
-		</FormProvider>
-	);
+export const Template = ({ methods, initialValues }: TemplateProps) => {
+  return (
+    <FormProvider {...methods}>
+      <div className={cls.container}>
+        <FieldsGroup className={cls.fieldsGroup} initialValues={initialValues} />
+      </div>
+    </FormProvider>
+  );
 };

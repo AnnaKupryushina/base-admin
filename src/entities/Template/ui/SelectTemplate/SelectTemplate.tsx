@@ -10,37 +10,31 @@ import { selectActiveTemplates, selectAllTemplates } from '../../model/slice/tem
 import { StateSchema } from 'app/providers/StoreProvider/config/StateSchema';
 
 interface SelectTemplateProps {
-	className: string;
-	value: number | null;
-	setValue: React.Dispatch<React.SetStateAction<number>>;
-	type: TemplateType;
-	active?: boolean;
+  className: string;
+  value: number | null;
+  setValue: (prevState: number) => void;
+  type: TemplateType;
+  active?: boolean;
 }
 
 export const SelectTemplate = ({ className, value, setValue, active }: SelectTemplateProps) => {
-	const dispatch = useAppDispatch();
-  
-	const templates = useSelector((state: StateSchema) =>
-	active === undefined
-	  ? selectAllTemplates(state)
-	  : selectActiveTemplates(state)
-  );
-  
-  useEffect(() => {
-	dispatch(fetchTemplatesTitles({ active }));
-  }, [dispatch, active]);
-  
+  const dispatch = useAppDispatch();
 
-	return (
-		<Select<number | null>
-			className={className}
-			label='Выберите шаблон'
-			options={[
-				{ value: null, label: ''},
-				...templates
-			]}
-			onChange={setValue}
-			value={value}
-		/>
-	);
+  const templates = useSelector((state: StateSchema) =>
+    active === undefined ? selectAllTemplates(state) : selectActiveTemplates(state),
+  );
+
+  useEffect(() => {
+    dispatch(fetchTemplatesTitles({ active }));
+  }, [dispatch, active]);
+
+  return (
+    <Select<number | null>
+      className={className}
+      label="Выберите шаблон"
+      options={[{ value: null, label: '' }, ...templates]}
+      onChange={setValue}
+      value={value}
+    />
+  );
 };

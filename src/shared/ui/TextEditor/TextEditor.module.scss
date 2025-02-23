@@ -1,27 +1,27 @@
 .label {
-    display: inline-block;
-    position: relative;
-    margin-left: 16px;
-    top: 10px;
+  display: inline-block;
+  position: relative;
+  margin-left: 16px;
+  top: 10px;
 }
 
 .textEditor {
-    background-color: var(--light-color);
+  background-color: var(--light-color);
 
-    div {
-        border-radius: 10px; 
-    }
+  div {
+    border-radius: 10px;
+  }
 }
 
 .hidden {
-    position: absolute;
-    opacity: 0;
-    height: 0;
-    z-index: -10;
+  position: absolute;
+  opacity: 0;
+  height: 0;
+  z-index: -10;
 }
 
 .error {
-    position: absolute;
-    bottom: -16px;
-    margin-left: 16px;
+  position: absolute;
+  bottom: -16px;
+  margin-left: 16px;
 }

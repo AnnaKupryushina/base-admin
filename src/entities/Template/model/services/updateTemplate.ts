@@ -7,36 +7,29 @@ import { Template } from '../types/Template';
 import { FormData } from '../types/FormData';
 import { fetchTemplates } from './fetchTemplates';
 
-export const updateTemplate = createAsyncThunk<
-Template,
-Template,
-ThunkConfig<string>
->(
-	'template/updateTemplate',
-	async (formData, thunkApi) => {
-		const { extra, rejectWithValue, getState, dispatch } = thunkApi;
+export const updateTemplate = createAsyncThunk<Template, Template, ThunkConfig<string>>(
+  'template/updateTemplate',
+  async (formData, thunkApi) => {
+    const { extra, rejectWithValue, getState, dispatch } = thunkApi;
 
-		//const formData = getTemplate(getState());
+    //const formData = getTemplate(getState());
 
-		try {
-			const response = await extra.api.put<Template>(
-				`/template/${formData?.id}`,
-				formData,
-			);
+    try {
+      const response = await extra.api.put<Template>(`/template/${formData?.id}`, formData);
 
-			if (!response.data) {
-				throw new Error();
-			}
+      if (!response.data) {
+        throw new Error();
+      }
 
-			showSuccessNotification({ message: 'Шаблон обновлен' });
+      showSuccessNotification({ message: 'Шаблон обновлен' });
 
-			dispatch(fetchTemplates());
+      dispatch(fetchTemplates());
 
-			return response.data;
-		} catch (e) {
-			showErrorNotification(e);
+      return response.data;
+    } catch (e) {
+      showErrorNotification(e);
 
-			return rejectWithValue(e.message);
-		}
-	},
+      return rejectWithValue(e.message);
+    }
+  },
 );

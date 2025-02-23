@@ -6,26 +6,21 @@ import { ButtonProps, ButtonSize, Button, ButtonShape, ButtonVariant } from 'sha
 import cls from './IconButton.module.scss';
 
 export interface EditButtonIconProps extends Omit<ButtonProps, 'name'> {
-	onClick?: () => void;
-	className?: string;
+  onClick?: () => void;
+  className?: string;
 }
 
-export const EditButtonIcon = ({
-	onClick,
-	className,
-	...restProps
-}: EditButtonIconProps) => {
-	return (
-		<Button
-			{...restProps}
-			className={cn(cls.iconButton, cls.edit, className)}
-			onClick={onClick}
-			aria-label='edit'
-			size={ButtonSize.XS}
-			shape={ButtonShape.Circle}
-			variant={ButtonVariant.Outlined}
-		>
-			<EditIcon width={24} height={24} />
-		</Button>
-	);
+export const EditButtonIcon = ({ onClick, className, ...restProps }: EditButtonIconProps) => {
+  return (
+    <Button
+      {...restProps}
+      className={cn(cls.iconButton, cls.edit, className)}
+      onClick={onClick}
+      aria-label="edit"
+      size={ButtonSize.XS}
+      shape={ButtonShape.Circle}
+      variant={ButtonVariant.Outlined}>
+      <EditIcon width={24} height={24} />
+    </Button>
+  );
 };

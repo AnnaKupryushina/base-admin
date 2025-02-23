@@ -6,19 +6,15 @@ import { Button, ButtonVariant } from 'shared/ui/Button';
 import cls from './ThemeSwitcher.module.scss';
 
 interface ThemeSwitcherProps {
-	className?: string;
+  className?: string;
 }
 
 export const ThemeSwitcher = ({ className }: ThemeSwitcherProps) => {
-	const { theme, toggleTheme } = useTheme();
+  const { theme, toggleTheme } = useTheme();
 
-	return (
-		<Button
-			onClick={toggleTheme}
-			className={cn(cls.themeSwitcher, className)}
-			variant={ButtonVariant.Clear}
-		>
-			{theme === Theme.Dark ? 'Dark theme' : 'Light theme'}
-		</Button>
-	);
+  return (
+    <Button onClick={toggleTheme} className={cn(cls.themeSwitcher, className)} variant={ButtonVariant.Clear}>
+      {theme === Theme.Dark ? 'Dark theme' : 'Light theme'}
+    </Button>
+  );
 };

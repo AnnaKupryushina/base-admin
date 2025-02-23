@@ -10,19 +10,19 @@ import { OutletWrapper } from './OutletWrapper/OutletWrapper';
 import cls from './Container.module.scss';
 
 export const Container = () => {
-	const { theme } = useTheme();
+  const { theme } = useTheme();
 
-	return (
-		<div className={cn(cls.baseAdmin, theme)}>
-			<div id='portal-target' className={cls.portalTarget} />
-			<SideBar/>
-			<div className={cls.contentPage}>
-				<Header />
-				<OutletWrapper>
-					<Outlet />
-				</OutletWrapper>
-				{/* <Footer /> */}
-			</div>
-		</div>
-	);
+  return (
+    <div className={cn(cls.baseAdmin, theme)}>
+      <div id="portal-target" className={cls.portalTarget} />
+      <SideBar />
+      <div className={cls.contentPage}>
+        <Header />
+        <OutletWrapper>
+          <Outlet />
+        </OutletWrapper>
+        {/* <Footer /> */}
+      </div>
+    </div>
+  );
 };

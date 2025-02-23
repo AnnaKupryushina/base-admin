@@ -8,28 +8,28 @@ import { Template } from '../../../model/types/Template';
 import cls from './Implementation.module.scss';
 
 interface ImplementationProps {
-	methods: UseFormReturn<FormData>;
-	initialValues: Template;
+  methods: UseFormReturn<FormData>;
+  initialValues: Template;
 }
 
 export const Implementation = ({ methods, initialValues }: ImplementationProps) => {
-	return (
-		<FormProvider {...methods}>
-			<div className={cls.container}>
-				<div className={cls.title}>{initialValues.title}</div>
-				<div className={cls.document}>
-					{/* <ScrollToError /> */}
-					{initialValues.order.map((keyOfBlock, index) => (
-						<RenderElement
-							key={keyOfBlock}
-							keyOfBlock={keyOfBlock}
-							index={index}
-							initialStatus={Status.User}
-							type={TemplateView.Implementation}
-						/>
-					))}
-				</div>
-			</div>
-		</FormProvider>
-	);
+  return (
+    <FormProvider {...methods}>
+      <div className={cls.container}>
+        <div className={cls.title}>{initialValues.title}</div>
+        <div className={cls.document}>
+          {/* <ScrollToError /> */}
+          {initialValues.order.map((keyOfBlock, index) => (
+            <RenderElement
+              key={keyOfBlock}
+              keyOfBlock={keyOfBlock}
+              index={index}
+              initialStatus={Status.User}
+              type={TemplateView.Implementation}
+            />
+          ))}
+        </div>
+      </div>
+    </FormProvider>
+  );
 };

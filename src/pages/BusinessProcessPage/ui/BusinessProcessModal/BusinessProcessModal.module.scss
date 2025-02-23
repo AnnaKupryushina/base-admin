@@ -1,12 +1,12 @@
 .select {
-    display: flex;
-    flex-direction: column;
-    margin-bottom: 16px;
-    width: var(--template-block-width);
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 16px;
+  width: var(--template-block-width);
 }
 
 .buttonsContainer {
-    display: flex;
-    justify-content: space-between;
-    gap: 20px;
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
 }

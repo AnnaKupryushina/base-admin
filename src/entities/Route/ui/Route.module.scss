@@ -1,103 +1,102 @@
 .container {
-    position: fixed;
-    padding: 20px;
-    width: 100vw;
-    height: 100vh;
-    top: 0;
-    left: 0;
-    z-index: 1;
-    background-color: var(--light-color);
+  position: fixed;
+  padding: 20px;
+  width: 100vw;
+  height: 100vh;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  background-color: var(--light-color);
 }
 
 .close {
-    position: absolute;
-    top: 10px;
-    right: 10px;
+  position: absolute;
+  top: 10px;
+  right: 10px;
 }
 
 .buttonsContainer {
-    display: flex;
-    gap: 15px;
+  display: flex;
+  gap: 15px;
 }
 
 .board {
-    width: 100%;
-    height: calc(100vh - 100px);
-    border: 1px solid var(--dark-color);
-    margin: 20px 0;
-    border-radius: var(--border-radius-min);
+  width: 100%;
+  height: calc(100vh - 100px);
+  border: 1px solid var(--dark-color);
+  margin: 20px 0;
+  border-radius: var(--border-radius-min);
 }
 
-.panContainer{
-    width: 100%;
-    height: 100%;
+.panContainer {
+  width: 100%;
+  height: 100%;
 }
 
 .pan {
-    width: 100%;
-    height: 100%;
-    display: flex;
-    flex-direction: row;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: row;
 }
 
 .routeTitle {
-    width: 80%;
+  width: 80%;
 }
 
 .stepContainer {
-    display: flex;
-    flex-direction: column;
-    gap: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
 }
 
 .step {
-    position: relative;
-    margin: 30px;
-    padding: 30px;
-    border: 1px solid var(--dark-color);
-    border-radius: var(--border-radius-min);
-    min-width: 350px;
-    min-height: calc(100vh - 122px);
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-    
-    .deleteButton {
-        position: absolute;
-        top: -5px;
-        right: -5px;
-        background-color: var(--light-color);
-        
-        &:hover {
-            background-color: rgba(var(--light-color-transparent), 0.2);
-            color: rgba(var(--accent-color-transparent), 0.8);
-        }
+  position: relative;
+  margin: 30px;
+  padding: 30px;
+  border: 1px solid var(--dark-color);
+  border-radius: var(--border-radius-min);
+  min-width: 350px;
+  min-height: calc(100vh - 122px);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+
+  .deleteButton {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background-color: var(--light-color);
+
+    &:hover {
+      background-color: rgba(var(--light-color-transparent), 0.2);
+      color: rgba(var(--accent-color-transparent), 0.8);
     }
+  }
 }
 
 .stepMove {
-    background-color: var(--light-color);
-    border: 1px solid var(--dark-color);
-    border-radius: 50%;
-    width: fit-content;
-    cursor: move;
+  background-color: var(--light-color);
+  border: 1px solid var(--dark-color);
+  border-radius: 50%;
+  width: fit-content;
+  cursor: move;
 }
 
 .statusContainer {
-    position: relative;
-    min-width: 200px;
-    min-height: 100px;
-    width: fit-content;
-    height: fit-content;
-    border: 1px solid var(--dark-color);
-    border-radius: var(--border-radius-min);
+  position: relative;
+  min-width: 200px;
+  min-height: 100px;
+  width: fit-content;
+  height: fit-content;
+  border: 1px solid var(--dark-color);
+  border-radius: var(--border-radius-min);
 }
 
-
 .addStatusButton {
-    margin-bottom: 30px;
+  margin-bottom: 30px;
 }
 
 .statusTitle {
-    margin: 4px;
+  margin: 4px;
 }

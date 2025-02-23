@@ -1,15 +1,15 @@
 .container {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
 }
 
 .select {
-    width: 300px;
+  width: 300px;
 }
 
 .buttons {
-    margin-top: 5px;
-    display: flex;
-    justify-content: space-between;
+  margin-top: 5px;
+  display: flex;
+  justify-content: space-between;
 }

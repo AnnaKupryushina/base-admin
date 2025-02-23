@@ -1,10 +1,10 @@
 .label {
-    display: inline-block;
+  display: inline-block;
 }
 
 .input {
-    padding: var(--padding-top-bottom) var(--padding-left-right);
-    
-    border: 1px solid var(--accent-color);
-    border-radius: var(--border-radius-min);
+  padding: var(--padding-top-bottom) var(--padding-left-right);
+
+  border: 1px solid var(--accent-color);
+  border-radius: var(--border-radius-min);
 }

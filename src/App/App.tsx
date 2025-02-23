@@ -7,18 +7,17 @@ import { StoreProvider } from './providers/StoreProvider';
 
 import 'react-notifications-component/dist/theme.css';
 
-
 export const App = () => {
-	return (
-		<>
-			<ReactNotifications />
-			<StoreProvider>
-				<ErrorBoundary>
-					<ThemeProvider>
-						<AppRouter />
-					</ThemeProvider>
-				</ErrorBoundary>
-			</StoreProvider>
-		</>
-	);
+  return (
+    <>
+      <ReactNotifications />
+      <StoreProvider>
+        <ErrorBoundary>
+          <ThemeProvider>
+            <AppRouter />
+          </ThemeProvider>
+        </ErrorBoundary>
+      </StoreProvider>
+    </>
+  );
 };

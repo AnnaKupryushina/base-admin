@@ -1,25 +1,24 @@
 .Text {
-
 }
 
 .title {
-    font: var(--font-l);
-    color: var(--light-color);
+  font: var(--font-l);
+  color: var(--light-color);
 }
 
 .text {
-    font: var(--font-m);
-    color: var(--dark-color);
+  font: var(--font-m);
+  color: var(--dark-color);
 }
 
 .error {
-    font-size: var(--font-s);
+  font-size: var(--font-s);
 
-    .title {
-        color: var(--red-light);
-    }
-    
-    .text {
-        color: var(--red-dark);
-    }
+  .title {
+    color: var(--red-light);
+  }
+
+  .text {
+    color: var(--red-dark);
+  }
 }

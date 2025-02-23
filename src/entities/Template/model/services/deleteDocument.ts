@@ -6,31 +6,27 @@ import { showErrorNotification, showSuccessNotification } from 'shared/lib/helpe
 import { Document } from '../types/Document';
 import { fetchDocuments } from './fetchDocuments';
 
-export const deleteDocument = createAsyncThunk<
-Document,
-string,
-ThunkConfig<string>
->(
-	'Document/delete',
-	async (DocumentId, thunkApi) => {
-		const { extra, rejectWithValue, dispatch } = thunkApi;
+export const deleteDocument = createAsyncThunk<Document, string, ThunkConfig<string>>(
+  'Document/delete',
+  async (DocumentId, thunkApi) => {
+    const { extra, rejectWithValue, dispatch } = thunkApi;
 
-		try {
-			const response = await extra.api.delete<Document>(`/Document/${DocumentId}`, { params: { fully: true } });
+    try {
+      const response = await extra.api.delete<Document>(`/Document/${DocumentId}`, { params: { fully: true } });
 
-			if (response.status !== 200) {
-				throw new Error();
-			}
+      if (response.status !== 200) {
+        throw new Error();
+      }
 
-			showSuccessNotification({ message: 'Документ удален' });
+      showSuccessNotification({ message: 'Документ удален' });
 
-			dispatch(fetchDocuments());
+      dispatch(fetchDocuments());
 
-			return response.data;
-		} catch (e) {
-			showErrorNotification(e);
+      return response.data;
+    } catch (e) {
+      showErrorNotification(e);
 
-			return rejectWithValue(e.message);
-		}
-	},
+      return rejectWithValue(e.message);
+    }
+  },
 );

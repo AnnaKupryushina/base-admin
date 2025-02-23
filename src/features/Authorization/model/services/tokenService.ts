@@ -1,34 +1,32 @@
-import { jwtDecode } from "jwt-decode";
+import { jwtDecode } from 'jwt-decode';
 
 export class TokenService {
-    static ACCESS_TOKEN_KEY: string = 'access_token';
+  static ACCESS_TOKEN_KEY: string = 'access_token';
 
-    static get(): string | null {
-        const token = localStorage.getItem(this.ACCESS_TOKEN_KEY);
+  static get(): string | null {
+    const token = localStorage.getItem(this.ACCESS_TOKEN_KEY);
 
-        if (token) {
-            const expirationUTC = (jwtDecode(token)?.exp ?? '').toString();
-        
-            const expired = Date.parse(expirationUTC) < Date.now();
-    
-            if (expired) {
-                this.remove();
-    
-                return null;
-            } else {
-                
-                return token;
-            }
-        }
+    if (token) {
+      const expirationUTC = jwtDecode(token)?.exp * 1000;
+      const expired = expirationUTC < Date.now();
+
+      if (expired) {
+        this.remove();
 
         return null;
-    };
+      } else {
+        return token;
+      }
+    }
 
-    static set(token: string): void {
-        localStorage.setItem(this.ACCESS_TOKEN_KEY, token);
-    };
+    return null;
+  }
 
-    static remove(): void {
-        localStorage.removeItem(this.ACCESS_TOKEN_KEY);
-    };
+  static set(token: string): void {
+    localStorage.setItem(this.ACCESS_TOKEN_KEY, token);
+  }
+
+  static remove(): void {
+    localStorage.removeItem(this.ACCESS_TOKEN_KEY);
+  }
 }

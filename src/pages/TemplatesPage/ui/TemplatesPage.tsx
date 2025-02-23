@@ -11,48 +11,45 @@ import { MainContainer, LoadingContainer } from 'layouts/User';
 import cls from './Templates.module.scss';
 
 const HEADER = {
-	title: 'Шаблоны',
-	primaryButton: {
-		text: 'Добавить шаблон',
-		route: '0',
-	},
+  title: 'Шаблоны',
+  primaryButton: {
+    text: 'Добавить шаблон',
+    route: '0',
+  },
 };
 
 export const TemplatesPage = () => {
-	const dispatch = useAppDispatch();
+  const dispatch = useAppDispatch();
 
-	const templates = useSelector(getTemplates.selectAll);
+  const templates = useSelector(getTemplates.selectAll);
 
-	useEffect(() => {
-		dispatch(fetchTemplates());
-	}, [dispatch]);
+  useEffect(() => {
+    dispatch(fetchTemplates());
+  }, [dispatch]);
 
-	return (
-		<MainContainer header={HEADER}>
-			<div className={cls.items}>
-				<LoadingContainer getElements={getTemplateslsIsLoading}>
-					<>
-						{templates.map(element => (
-							<Fragment key={element.id}>
-								<Link
-									className={cls.item}
-									to={`/${Route.Templates}/${element.id}`}
-								>
-									<div className={cls.itemTitle}>{element.title}</div>
-									<DeleteButtonIcon
-										className={cls.delete}
-										onClick={(event: MouseEvent) => {
-											event.preventDefault();
-											dispatch(deleteTemplate({ templateId: element.id, fully: false }));
-										}}
-									/>
-								</Link>
-								<hr className={cls.divider} />
-							</Fragment>
-						))}
-					</>
-				</LoadingContainer>
-			</div>
-		</MainContainer>
-	);
+  return (
+    <MainContainer header={HEADER}>
+      <div className={cls.items}>
+        <LoadingContainer getElements={getTemplateslsIsLoading}>
+          <>
+            {templates.map(element => (
+              <Fragment key={element.id}>
+                <Link className={cls.item} to={`/${Route.Templates}/${element.id}`}>
+                  <div className={cls.itemTitle}>{element.title}</div>
+                  <DeleteButtonIcon
+                    className={cls.delete}
+                    onClick={(event: MouseEvent) => {
+                      event.preventDefault();
+                      dispatch(deleteTemplate({ templateId: element.id, fully: false }));
+                    }}
+                  />
+                </Link>
+                <hr className={cls.divider} />
+              </Fragment>
+            ))}
+          </>
+        </LoadingContainer>
+      </div>
+    </MainContainer>
+  );
 };

@@ -6,31 +6,25 @@ import { getAuthorized } from 'features/Authorization/model/slice/selectors';
 import { login, logout } from 'features/Authorization/model/services/authService';
 
 export const AuthButton = () => {
-	const dispatch = useAppDispatch();
+  const dispatch = useAppDispatch();
 
-	const isAuthorized = useSelector(getAuthorized);
+  const isAuthorized = useSelector(getAuthorized);
 
-	const onLogin = () => {
-		login();
-	};
+  const onLogin = () => {
+    login();
+  };
 
-	const onLogOut = () => {
-		dispatch(logout());
-	};
+  const onLogOut = () => {
+    dispatch(logout());
+  };
 
-	return (
-		isAuthorized
-			?  <Button
-				variant={ButtonVariant.Outlined}
-				onClick={onLogOut}
-			>
-				Выйти
-			</Button>
-			:  <Button
-				variant={ButtonVariant.Outlined}
-				onClick={onLogin}
-			>
-				Войти
-			</Button>
-	);
+  return isAuthorized ? (
+    <Button variant={ButtonVariant.Outlined} onClick={onLogOut}>
+      Выйти
+    </Button>
+  ) : (
+    <Button variant={ButtonVariant.Outlined} onClick={onLogin}>
+      Войти
+    </Button>
+  );
 };

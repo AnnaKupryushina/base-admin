@@ -5,12 +5,10 @@ import { Content } from './Content/Content';
 import { ContentHeader, ContentHeaderProps } from './ContentHeader/ContentHeader';
 
 export const MainContainer = ({ header, children }: PropsWithChildren<{ header: ContentHeaderProps }>) => {
-	return (
-		<Container>
-			<ContentHeader {...header} />
-			<Content>
-				{children}
-			</Content>
-		</Container>
-	);
+  return (
+    <Container>
+      <ContentHeader {...header} />
+      <Content>{children}</Content>
+    </Container>
+  );
 };

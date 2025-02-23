@@ -1,5 +1,5 @@
 export const getSubstrBeforeLastDot = (value: string) => {
-	const regexp = /.\w+$/;
+  const regexp = /.\w+$/;
 
-	return value.replace(regexp, '');
+  return value.replace(regexp, '');
 };
