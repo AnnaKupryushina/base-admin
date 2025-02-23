@@ -7,6 +7,7 @@ import { showErrorNotification } from 'shared/lib/helpers/notification';
 import { ThunkConfig } from 'app/providers/StoreProvider';
 
 import { authConfig } from '../authConfig';
+import { TokenService } from './tokenService';
 
 const FULL_REDIRECT_URI = `${authConfig.REDIRECT_URI_HOST}/${authConfig.REDIRECT_URI_RELATIVE}`;
 
@@ -63,6 +64,7 @@ export const login = async () => {
 
 interface TokenResponse {
     access_token: string;
+    id_token: string;
 }
 
 export const fetchToken = createAsyncThunk<TokenResponse, string>(
@@ -78,6 +80,9 @@ export const fetchToken = createAsyncThunk<TokenResponse, string>(
                 return rejectWithValue('Not authorized');
             }
 
+            TokenService.setIdToken(data.id_token);
+
+
             return data;
         } catch (error) {
             showErrorNotification(error);
@@ -87,17 +92,43 @@ export const fetchToken = createAsyncThunk<TokenResponse, string>(
     }
 );
 
-
-export const logout = createAsyncThunk<boolean, null, ThunkConfig<string>>(
-    'auth/logout',
+export const logout = createAsyncThunk<boolean, null, ThunkConfig<string>>( 
+    'auth/logout', 
     async (_, { rejectWithValue, extra }) => {
-        try {
-            await axios.get('http://localhost:8080/logout');
+        const accessToken = TokenService.get();
+        const idToken = TokenService.getIdToken();
 
-            return true;
-        } catch (error) {
-            console.log(error);
-            return rejectWithValue(error instanceof Error ? error.message : 'Logout unsuccessful');
+        if (accessToken && idToken) {
+            const logoutUrl = `http://authorization:8080/logout?post_logout_redirect_uri=http://authorization:8080/login&id_token_hint=${idToken}`;
+            console.log('logout', logoutUrl);
+
+            TokenService.remove();
+            TokenService.removeIdToken();
+
+            try {
+                const response = await axios.get(logoutUrl, {
+                    headers: {
+                        'Authorization': `Bearer ${accessToken}`,
+                    },
+                });
+
+                if (response.status === 200) {
+                    console.log('responseOK');
+                    TokenService.remove();
+                    TokenService.removeIdToken();
+                    console.log('Tokens after logout:', TokenService.get(), TokenService.getIdToken());
+    
+                    return true;
+                } else {
+                    throw new Error('Logout failed');
+                }
+            } catch (error) {
+                console.error(error);
+                return rejectWithValue(error.response?.data?.message || 'Logout unsuccessful');
+            }
         }
+
+        return rejectWithValue('No valid token found');
     }
 );
+

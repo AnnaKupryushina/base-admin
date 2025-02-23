@@ -21,7 +21,7 @@ export default (env: BuildEnv) => {
 		paths,
 		isDev,
 		port: PORT,
-		apiUrl: 'http://localhost:8081/'
+		apiUrl: 'http://communication:8081'
 	});
 
 	return config;
