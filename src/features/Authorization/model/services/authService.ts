@@ -8,6 +8,7 @@ import { ThunkConfig } from 'app/providers/StoreProvider';
 
 import { authConfig } from '../authConfig';
 import { TokenService } from './tokenService';
+import { $api } from 'shared/api/api';
 
 const FULL_REDIRECT_URI = `${authConfig.REDIRECT_URI_HOST}/${authConfig.REDIRECT_URI_RELATIVE}`;
 
@@ -95,10 +96,9 @@ export const fetchToken = createAsyncThunk<TokenResponse, string>(
 export const logout = createAsyncThunk<boolean, null, ThunkConfig<string>>( 
     'auth/logout', 
     async (_, { rejectWithValue, extra }) => {
-        const accessToken = TokenService.get();
         const idToken = TokenService.getIdToken();
 
-        if (accessToken && idToken) {
+        if (idToken) {
             const logoutUrl = `http://authorization:8080/logout?post_logout_redirect_uri=http://authorization:8080/login&id_token_hint=${idToken}`;
             console.log('logout', logoutUrl);
 
@@ -106,30 +106,22 @@ export const logout = createAsyncThunk<boolean, null, ThunkConfig<string>>(
             TokenService.removeIdToken();
 
             try {
-                const response = await axios.get(logoutUrl, {
-                    headers: {
-                        'Authorization': `Bearer ${accessToken}`,
-                        withCredentials: true, 
-                    },
-                });
+                const response = await $api.get(logoutUrl);
+            
 
                 if (response.status === 200) {
                     console.log('responseOK');
                     TokenService.remove();
                     TokenService.removeIdToken();
                     console.log('Tokens after logout:', TokenService.get(), TokenService.getIdToken());
-    
-                    return true;
                 } else {
                     throw new Error('Logout failed');
                 }
             } catch (error) {
                 console.error(error);
-                return rejectWithValue(error.response?.data?.message || 'Logout unsuccessful');
+        
+                return rejectWithValue(error instanceof Error ? error.message : 'Not logout');
             }
         }
-
-        return rejectWithValue('No valid token found');
     }
 );
-
