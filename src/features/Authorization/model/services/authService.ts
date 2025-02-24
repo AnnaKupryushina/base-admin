@@ -109,6 +109,7 @@ export const logout = createAsyncThunk<boolean, null, ThunkConfig<string>>(
                 const response = await axios.get(logoutUrl, {
                     headers: {
                         'Authorization': `Bearer ${accessToken}`,
+                        withCredentials: true, 
                     },
                 });
 
