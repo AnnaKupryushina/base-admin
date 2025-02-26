@@ -4,4 +4,5 @@ export const authConfig = {
     REDIRECT_URI_HOST: 'http://localhost:3000',
     REDIRECT_URI_RELATIVE: 'auth',
     CODE_VERIFIER: 'code_verifier',
+    LOGOUT_URL: 'http://localhost:8080'
 };

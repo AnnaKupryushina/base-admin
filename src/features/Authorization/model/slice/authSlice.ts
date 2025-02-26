@@ -16,9 +16,11 @@ export const authorizationSlice = createSlice({
         builder
             .addCase(fetchToken.fulfilled, (_, action) => {
                 const accessToken = action.payload.access_token;
+                const idToken = action.payload.id_token;
 
                 if (accessToken) {
                     TokenService.set(accessToken);
+                    TokenService.setIdToken(idToken)
 
                     return AuthStatus.AUTHORIZED;
                 } else {

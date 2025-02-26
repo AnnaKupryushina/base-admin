@@ -8,7 +8,6 @@ import { ThunkConfig } from 'app/providers/StoreProvider';
 
 import { authConfig } from '../authConfig';
 import { TokenService } from './tokenService';
-import { $api } from 'shared/api/api';
 
 const FULL_REDIRECT_URI = `${authConfig.REDIRECT_URI_HOST}/${authConfig.REDIRECT_URI_RELATIVE}`;
 
@@ -29,6 +28,10 @@ const getFetchParams = async (code: string) => {
 
     return '';
 };
+
+const getLogoutUrl = (idToken: string) => {
+    return `${authConfig.LOGOUT_URL}/logout?post_logout_redirect_uri=http://localhost:3000&id_token_hint=${idToken}`;
+}
 
 const getAuthorizationUrl = async (): Promise<string> => {
     return new Promise((resolve, reject) => {
@@ -81,9 +84,6 @@ export const fetchToken = createAsyncThunk<TokenResponse, string>(
                 return rejectWithValue('Not authorized');
             }
 
-            TokenService.setIdToken(data.id_token);
-
-
             return data;
         } catch (error) {
             showErrorNotification(error);
@@ -92,19 +92,28 @@ export const fetchToken = createAsyncThunk<TokenResponse, string>(
         }
     }
 );
-export const logout = createAsyncThunk<boolean, null, ThunkConfig<string>>( 
-    'auth/logout', 
-    async () => {
-        const idToken = TokenService.getIdToken();
 
-        if (idToken) {
-            const logoutUrl = `http://localhost:8080/logout?post_logout_redirect_uri=http://localhost:3000&id_token_hint=${idToken}`;
-            
+export const logout = createAsyncThunk<boolean, null, ThunkConfig<string>>(
+    'auth/logout',
+    async (_, { rejectWithValue }) => {
+        try {
+            const idToken = TokenService.getIdToken();
+
+            if (!idToken) {
+                throw new Error('No ID token found');
+            }
+
+           const logoutUrl = getLogoutUrl(idToken);
+
             console.log('Redirecting to logout:', logoutUrl);
-            
+
             window.location.href = logoutUrl;
-            
+
             return true;
+        } catch (error) {
+            console.error('Logout failed:', error);
+            
+            return rejectWithValue(error instanceof Error ? error.message : 'Logout failed');
         }
     }
 );

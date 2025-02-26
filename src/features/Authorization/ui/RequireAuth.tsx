@@ -28,9 +28,7 @@ export const RequireAuth = ({ children }: PropsWithChildren) => {
                 login(); 
             }
             else if (authStatus === AuthStatus.LOGOUT) {
-                dispatch(logout()).then(() => {
-                    dispatch(authActions.setAuthState(AuthStatus.LOGOUT));
-                });
+                dispatch(logout(null));
             }
         }
     }, [location.pathname, authStatus]);
