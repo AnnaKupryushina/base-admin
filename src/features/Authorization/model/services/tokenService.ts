@@ -29,11 +29,11 @@ export class TokenService {
         localStorage.setItem(this.ACCESS_TOKEN_KEY, token);
     };
 
-    static getIdToken() {
+    static getIdToken(): string | null {
         return localStorage.getItem(this.ID_TOKEN_KEY);
     }
 
-    static setIdToken(idToken: string) {
+    static setIdToken(idToken: string): void {
         localStorage.setItem(this.ID_TOKEN_KEY, idToken);
     }
 
@@ -41,7 +41,7 @@ export class TokenService {
         localStorage.removeItem(this.ACCESS_TOKEN_KEY);
     };
 
-    static removeIdToken() {
+    static removeIdToken(): void {
         localStorage.removeItem(this.ID_TOKEN_KEY);
     }
 }

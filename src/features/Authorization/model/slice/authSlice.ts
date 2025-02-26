@@ -15,8 +15,7 @@ export const authorizationSlice = createSlice({
     extraReducers: (builder) => {
         builder
             .addCase(fetchToken.fulfilled, (_, action) => {
-                const accessToken = action.payload.access_token;
-                const idToken = action.payload.id_token;
+                const { access_token: accessToken, id_token: idToken } = action.payload;
 
                 if (accessToken) {
                     TokenService.set(accessToken);
