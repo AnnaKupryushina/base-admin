@@ -92,36 +92,21 @@ export const fetchToken = createAsyncThunk<TokenResponse, string>(
         }
     }
 );
-
 export const logout = createAsyncThunk<boolean, null, ThunkConfig<string>>( 
     'auth/logout', 
-    async (_, { rejectWithValue, extra }) => {
+    async () => {
         const idToken = TokenService.getIdToken();
 
         if (idToken) {
-            const logoutUrl = `http://authorization:8080/logout?post_logout_redirect_uri=http://authorization:8080/login&id_token_hint=${idToken}`;
-            console.log('logout', logoutUrl);
-
-            TokenService.remove();
-            TokenService.removeIdToken();
-
-            try {
-                const response = await $api.get(logoutUrl);
+            const logoutUrl = `http://localhost:8080/logout?post_logout_redirect_uri=http://localhost:3000&id_token_hint=${idToken}`;
             
-
-                if (response.status === 200) {
-                    console.log('responseOK');
-                    TokenService.remove();
-                    TokenService.removeIdToken();
-                    console.log('Tokens after logout:', TokenService.get(), TokenService.getIdToken());
-                } else {
-                    throw new Error('Logout failed');
-                }
-            } catch (error) {
-                console.error(error);
-        
-                return rejectWithValue(error instanceof Error ? error.message : 'Not logout');
-            }
+            console.log('Redirecting to logout:', logoutUrl);
+            
+            window.location.href = logoutUrl;
+            
+            return true;
         }
     }
 );
+
+
