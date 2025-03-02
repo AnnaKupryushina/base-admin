@@ -18,8 +18,7 @@ export const authorizationSlice = createSlice({
                 const { access_token: accessToken, id_token: idToken } = action.payload;
 
                 if (accessToken) {
-                    TokenService.set(accessToken);
-                    TokenService.setIdToken(idToken)
+                    TokenService.set(accessToken, idToken);
 
                     return AuthStatus.AUTHORIZED;
                 } else {

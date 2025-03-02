@@ -1,47 +1,38 @@
 import { jwtDecode } from "jwt-decode";
 
 export class TokenService {
-    static ACCESS_TOKEN_KEY: string = 'access_token';
-    static ID_TOKEN_KEY:string = 'id_token'
+    static TOKEN_STORAGE_KEY: string = 'auth_tokens';
 
     static get(): string | null {
-        const token = localStorage.getItem(this.ACCESS_TOKEN_KEY);
-
-        if (token) {
-            const expirationUTC = (jwtDecode(token)?.exp ?? '').toString();
-        
+        const tokens = this.getTokens();
+        if (tokens?.accessToken) {
+            const expirationUTC = (jwtDecode(tokens.accessToken)?.exp ?? '').toString();
             const expired = Date.parse(expirationUTC) < Date.now();
-    
             if (expired) {
                 this.remove();
-    
                 return null;
             } else {
-                
-                return token;
+                return tokens.accessToken;
             }
         }
-
         return null;
-    };
-
-    static set(token: string): void {
-        localStorage.setItem(this.ACCESS_TOKEN_KEY, token);
-    };
-
-    static getIdToken(): string | null {
-        return localStorage.getItem(this.ID_TOKEN_KEY);
     }
 
-    static setIdToken(idToken: string): void {
-        localStorage.setItem(this.ID_TOKEN_KEY, idToken);
+    static getIdToken(): string | null {
+        return this.getTokens()?.idToken ?? null;
+    }
+
+    static set(accessToken: string, idToken: string): void {
+        const tokens = { accessToken, idToken };
+        localStorage.setItem(this.TOKEN_STORAGE_KEY, JSON.stringify(tokens));
     }
 
     static remove(): void {
-        localStorage.removeItem(this.ACCESS_TOKEN_KEY);
-    };
+        localStorage.removeItem(this.TOKEN_STORAGE_KEY);
+    }
 
-    static removeIdToken(): void {
-        localStorage.removeItem(this.ID_TOKEN_KEY);
+   static getTokens(): { accessToken: string; idToken: string } | null {
+        const storedTokens = localStorage.getItem(this.TOKEN_STORAGE_KEY);
+        return storedTokens ? JSON.parse(storedTokens) : null;
     }
 }
