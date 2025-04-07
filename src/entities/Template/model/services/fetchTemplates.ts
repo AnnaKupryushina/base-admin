@@ -36,11 +36,3 @@ ThunkConfig<string>
 		}
 	},
 );
-      return response.data;
-    } catch (e) {
-      showErrorNotification(e);
-
-      return rejectWithValue(e.message);
-    }
-  },
-);
