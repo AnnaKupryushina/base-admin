@@ -5,38 +5,39 @@ import { AuthStatus } from '../types/authSchema';
 import { fetchToken, logout } from '../services/authService';
 
 export const authorizationSlice = createSlice({
-  name: 'auth',
-  initialState: AuthStatus.UNKNOWN,
-  reducers: {
-    setAuthState(_, action: PayloadAction<AuthStatus>) {
-      return action.payload;
+    name: 'auth',
+    initialState: AuthStatus.UNKNOWN,
+    reducers: {
+        setAuthState(_, action: PayloadAction<AuthStatus>) {
+            return action.payload;
+        },
     },
-  },
-  extraReducers: builder => {
-    builder
-      .addCase(fetchToken.fulfilled, (_, action) => {
-        const accessToken = action.payload.access_token;
+    extraReducers: (builder) => {
+        builder
+            .addCase(fetchToken.fulfilled, (_, action) => {
+                const { access_token: accessToken, id_token: idToken } = action.payload;
 
-        if (accessToken) {
-          TokenService.set(accessToken);
+                if (accessToken) {
+                    TokenService.set(accessToken, idToken);
 
-          return AuthStatus.AUTHORIZED;
-        } else {
-          return AuthStatus.LOGOUT;
-        }
-      })
-      .addCase(fetchToken.rejected, () => AuthStatus.LOGOUT)
-      .addCase(logout.fulfilled, () => {
-        TokenService.remove();
+                    return AuthStatus.AUTHORIZED;
+                } else {
+                    return AuthStatus.LOGOUT;
+                }
+            })
+            .addCase(fetchToken.rejected, () => AuthStatus.LOGOUT)
+            .addCase(logout.fulfilled, () => {
+                TokenService.remove();
 
-        return AuthStatus.LOGOUT;
-      })
-      .addCase(logout.rejected, () => {
-        TokenService.remove();
+                return AuthStatus.LOGOUT;
+            })
+            .addCase(logout.rejected, () => {
+                TokenService.remove();
 
-        return AuthStatus.LOGOUT;
-      });
-  },
+                return AuthStatus.LOGOUT;
+            });
+
+    }
 });
 
 export const { actions: authActions } = authorizationSlice;

@@ -1,32 +1,39 @@
 import { jwtDecode } from 'jwt-decode';
 
 export class TokenService {
-  static ACCESS_TOKEN_KEY: string = 'access_token';
+    static TOKEN_STORAGE_KEY: string = 'auth_tokens';
 
-  static get(): string | null {
-    const token = localStorage.getItem(this.ACCESS_TOKEN_KEY);
-
-    if (token) {
-      const expirationUTC = jwtDecode(token)?.exp * 1000;
-      const expired = expirationUTC < Date.now();
-
-      if (expired) {
-        this.remove();
-
+    static getAccessToken(): string | null {
+        const tokens = this.get();
+        if (tokens?.accessToken) {
+            const expirationUTC = (jwtDecode(tokens.accessToken)?.exp ?? '').toString();
+            const expired = Date.parse(expirationUTC) < Date.now();
+            if (expired) {
+                this.remove();
+                return null;
+            } else {
+                return tokens.accessToken;
+            }
+        }
         return null;
-      } else {
-        return token;
-      }
     }
 
-    return null;
-  }
+    static getIdToken(): string | null {
+        return this.get()?.idToken ?? null;
+    }
 
-  static set(token: string): void {
-    localStorage.setItem(this.ACCESS_TOKEN_KEY, token);
-  }
+    static set(accessToken: string, idToken: string): void {
+        const tokens = { accessToken, idToken };
+        localStorage.setItem(this.TOKEN_STORAGE_KEY, JSON.stringify(tokens));
+    }
 
-  static remove(): void {
-    localStorage.removeItem(this.ACCESS_TOKEN_KEY);
-  }
+    static remove(): void {
+        localStorage.removeItem(this.TOKEN_STORAGE_KEY);
+    }
+
+   static get(): { accessToken: string; idToken: string } | null {
+        const storedTokens = localStorage.getItem(this.TOKEN_STORAGE_KEY);
+        return storedTokens ? JSON.parse(storedTokens) : null;
+    }
 }
+  

@@ -12,18 +12,30 @@ export interface Templates extends PageAble {
   content: Template[];
 }
 
-export const fetchTemplates = createAsyncThunk<Templates, TemplateType | void, ThunkConfig<string>>(
-  'template/fetchTemplates',
-  async (type, thunkApi) => {
-    const { extra, rejectWithValue } = thunkApi;
+export const fetchTemplates = createAsyncThunk<
+Templates,
+TemplateType | void, 
+ThunkConfig<string>
+>(
+	'template/fetchTemplates',
+	async (type , thunkApi)  => {
+		const { extra, rejectWithValue } = thunkApi;
 
-    try {
-      const response = await extra.api.get<Templates>('/template', { params: { active: true } }); // TODO add type
+		try {
+			const response = await extra.api.get<Templates>('/template', { params: { active: true } }); //TODO add type
 
-      if (!response.data) {
-        throw new Error();
-      }
+			if (!response.data) {
+				throw new Error();
+			}
 
+			return response.data;
+		} catch (e) {
+			showErrorNotification(e);
+
+			return rejectWithValue(e.message);
+		}
+	},
+);
       return response.data;
     } catch (e) {
       showErrorNotification(e);

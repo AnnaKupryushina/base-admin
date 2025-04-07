@@ -7,6 +7,7 @@ import { showErrorNotification } from 'shared/lib/helpers/notification';
 import { ThunkConfig } from 'app/providers/StoreProvider';
 
 import { authConfig } from '../authConfig';
+import { TokenService } from './tokenService';
 
 const FULL_REDIRECT_URI = `${authConfig.REDIRECT_URI_HOST}/${authConfig.REDIRECT_URI_RELATIVE}`;
 
@@ -27,6 +28,10 @@ const getFetchParams = async (code: string) => {
 
   return '';
 };
+
+const getLogoutUrl = (idToken: string) => {
+    return `${authConfig.LOGOUT_URL}/logout?post_logout_redirect_uri=http://localhost:3000&id_token_hint=${idToken}`;
+}
 
 const getAuthorizationUrl = async (): Promise<string> => {
   return new Promise((resolve, reject) => {
@@ -62,7 +67,8 @@ export const login = async () => {
 };
 
 interface TokenResponse {
-  access_token: string;
+    access_token: string;
+    id_token: string;
 }
 
 export const fetchToken = createAsyncThunk<TokenResponse, string>(
@@ -88,15 +94,26 @@ export const fetchToken = createAsyncThunk<TokenResponse, string>(
 );
 
 export const logout = createAsyncThunk<boolean, null, ThunkConfig<string>>(
-  'auth/logout',
-  async (_, { rejectWithValue, extra }) => {
-    try {
-      await axios.get('http://localhost:8080/logout');
+    'auth/logout',
+    async (_, { rejectWithValue }) => {
+        try {
+            const idToken = TokenService.getIdToken();
 
-      return true;
-    } catch (error) {
-      console.log(error);
-      return rejectWithValue(error instanceof Error ? error.message : 'Logout unsuccessful');
-    }
-  },
+            if (!idToken) {
+                throw new Error('No ID token found');
+            }
+
+           const logoutUrl = getLogoutUrl(idToken);
+
+            window.location.href = logoutUrl;
+
+            return true;
+        } catch (error) {
+            console.error('Logout failed:', error);
+            
+            return rejectWithValue(error instanceof Error ? error.message : 'Logout failed');
+        }
+  }
 );
+
+

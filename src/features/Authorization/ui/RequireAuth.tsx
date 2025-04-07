@@ -1,7 +1,6 @@
 import { PropsWithChildren, useEffect } from 'react';
 import { useSelector } from 'react-redux';
 
-import { StateSchema } from 'app/providers/StoreProvider/config/StateSchema';
 import { AlignedLoader } from 'shared/ui/Loader/AlignedLoader/AlignedLoader';
 import { useAppDispatch } from 'shared/lib/hooks/useAppDispatch';
 
@@ -12,29 +11,31 @@ import { AuthStatus } from '../model/types/authSchema';
 import { getAuthorized, getAuthStatus } from '../model/slice/selectors';
 
 export const RequireAuth = ({ children }: PropsWithChildren) => {
-  const dispatch = useAppDispatch();
+    const dispatch = useAppDispatch();
 
-  const authStatus = useSelector(getAuthStatus);
-  const isAuthorized = useSelector(getAuthorized);
+    const authStatus = useSelector(getAuthStatus);
+    const isAuthorized = useSelector(getAuthorized);
 
-  useEffect(() => {
-    const token = TokenService.get();
+    useEffect(() => {
+        const token = TokenService.getAccessToken();
+       
+        if (token) {
+            dispatch(authActions.setAuthState(AuthStatus.AUTHORIZED));
+        } else {
+            if (authStatus === AuthStatus.LOGIN || authStatus === AuthStatus.UNKNOWN) {
+                dispatch(authActions.setAuthState(AuthStatus.LOADING));
+                login(); 
+            }
+            else if (authStatus === AuthStatus.LOGOUT) {
+                dispatch(logout(null));
+            }
+        }
+    }, [location.pathname, authStatus]);
 
-    if (token) {
-      dispatch(authActions.setAuthState(AuthStatus.AUTHORIZED));
-    } else {
-      if (authStatus === AuthStatus.LOGIN || authStatus === AuthStatus.UNKNOWN) {
-        dispatch(authActions.setAuthState(AuthStatus.LOADING));
-        login();
-      } else if (authStatus === AuthStatus.LOGOUT) {
-        //dispatch(logout());
-      }
+    if (!isAuthorized) {
+        return <AlignedLoader />;
     }
-  }, [location.pathname, authStatus]);
-
-  if (!isAuthorized) {
-    return <AlignedLoader />;
-  }
-
-  return children;
+    
+    return children;
 };
+
