@@ -1,60 +1,60 @@
 .sidebar {
-    position: relative;
-    width: var(--sidebar-width);
-    flex-shrink: 0;
-    padding: 25px 25px 10px;
-    display: flex;
-    flex-direction: column;
-    background: var(--middle-light-color);
-    transition: width .3s;
+  position: relative;
+  width: var(--sidebar-width);
+  flex-shrink: 0;
+  padding: 25px 25px 10px;
+  display: flex;
+  flex-direction: column;
+  background: var(--middle-light-color);
+  transition: width 0.3s;
 }
 
 .logoContainer {
-    height: var(--header-height);
-    width: 100%;
+  height: var(--header-height);
+  width: 100%;
 }
 
 .menu {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
 .item {
-    display: flex;
-    align-items: center;
+  display: flex;
+  align-items: center;
 
-    &:hover {
-        color: var(--accent-color);
+  &:hover {
+    color: var(--accent-color);
 
-        .icon {
-            color: var(--accent-color);
-        }
+    .icon {
+      color: var(--accent-color);
     }
+  }
 }
 
 .icon {
-    color: var(--dark-color);
+  color: var(--dark-color);
 }
 
-.link {  
-    margin-left: 10px;
-    transition: display .5 ease-in-out;
+.link {
+  margin-left: 10px;
+  transition: display 0.5 ease-in-out;
 }
 
 .collapsed {
-    width: var(--sidebar-width-collapsed);
-    align-items: center;
+  width: var(--sidebar-width-collapsed);
+  align-items: center;
 
-    .link {
-        display: none;
-    }
+  .link {
+    display: none;
+  }
 }
 
 .collapsedBtn {
-    position: absolute;
-    right: 5px;
-    bottom: 30px;
-    width: 30px;
-    height: 30px;
+  position: absolute;
+  right: 5px;
+  bottom: 30px;
+  width: 30px;
+  height: 30px;
 }

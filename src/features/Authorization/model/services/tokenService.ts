@@ -1,4 +1,4 @@
-import { jwtDecode } from "jwt-decode";
+import { jwtDecode } from 'jwt-decode';
 
 export class TokenService {
     static TOKEN_STORAGE_KEY: string = 'auth_tokens';
@@ -36,3 +36,4 @@ export class TokenService {
         return storedTokens ? JSON.parse(storedTokens) : null;
     }
 }
+  

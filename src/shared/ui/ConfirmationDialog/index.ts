@@ -5,18 +5,18 @@ import { ConfirmationDialog } from './ConfirmationDialog';
 const confirmation = createConfirmation(ConfirmationDialog);
 
 interface AsyncConfirmationDialogOptions {
-    title?: string;
-    confirmationText: string;
+  title?: string;
+  confirmationText: string;
 }
 
 export async function AsyncConfirmationDialog(options: AsyncConfirmationDialogOptions) {
-    try {
-        await confirmation({
-            ...options,
-        });
+  try {
+    await confirmation({
+      ...options,
+    });
 
-        return true;
-    } catch {
-        return false;
-    }
+    return true;
+  } catch {
+    return false;
+  }
 }

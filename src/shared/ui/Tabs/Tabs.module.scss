@@ -1,21 +1,22 @@
 .tab {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    flex: 1;
-    padding: 20px;
-    cursor: pointer;
-    text-align: center;
-    border-radius: 15px;
-    color: #524f4f; //TODO заменить цвета переменными
-    transition: background-color 0.3s, color 0.3s;
-    background-color: #f1f1f1; 
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  padding: 20px;
+  cursor: pointer;
+  text-align: center;
+  border-radius: 15px;
+  color: #524f4f; //TODO заменить цвета переменными
+  transition:
+    background-color 0.3s,
+    color 0.3s;
+  background-color: #f1f1f1;
 }
 
 .tab.active {
-    background-color: var(--background-color);
-    color: var(--accent-color);
-    font-size: 20px;
-}  
-  
+  background-color: var(--background-color);
+  color: var(--accent-color);
+  font-size: 20px;
+}

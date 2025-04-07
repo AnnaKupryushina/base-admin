@@ -6,8 +6,8 @@
     "target": "es2020",
     "jsx": "react-jsx",
     "importHelpers": true,
-    //"strict": true,
-    //"strictNullChecks": true,
+    "strict": true,
+    "strictNullChecks": false,
     "baseUrl": ".",
     "paths": {
       "*": ["./src/*"]
@@ -21,6 +21,5 @@
     "compilerOptions": {
       "module": "CommonJS"
     }
-  },
+  }
 }
-  

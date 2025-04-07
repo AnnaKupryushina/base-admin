@@ -1,3 +1,5 @@
+import { AxiosError } from 'axios';
+
 import { createAsyncThunk } from '@reduxjs/toolkit';
 
 import { ThunkConfig } from 'app/providers/StoreProvider';
@@ -7,34 +9,27 @@ import { Block } from '../types/Template';
 
 type Data = Record<string, Record<string, Block> | string>;
 
-export const createDocument = createAsyncThunk<
-Data,
-Data,
-ThunkConfig<string>
->(
-	'document/createDocument',
-	async (data, thunkApi) => {
-		const { extra, rejectWithValue } = thunkApi;
+export const createDocument = createAsyncThunk<Data, Data, ThunkConfig<string>>(
+  'document/createDocument',
+  async (data, thunkApi) => {
+    const { extra, rejectWithValue } = thunkApi;
 
-		try {
-			const response = await extra.api.post<Data>(
-				`/request?templateId=${data.templateId}`,
-				data.fields,
-			);
+    try {
+      const response = await extra.api.post<Data>(`/request?templateId=${data.templateId}`, data.fields);
 
-			if (!response.data) {
-				throw new Error();
-			}
+      if (!response.data) {
+        throw new Error();
+      }
 
-			showSuccessNotification({ message: 'Новый документ создан' });
+      showSuccessNotification({ message: 'Новый документ создан' });
 
-			//dispatch(fetchDocuments());
+      //dispatch(fetchDocuments());
 
-			return response.data;
-		} catch (e) {
-			showErrorNotification(e);
+      return response.data;
+    } catch (e) {
+      showErrorNotification(e);
 
-			return rejectWithValue(e.message);
-		}
-	},
+      return rejectWithValue(e.message);
+    }
+  },
 );

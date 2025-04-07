@@ -4,16 +4,14 @@ import { Container } from './Container/Container';
 import { Content } from './Content/Content';
 
 interface HeadlessContainerProps {
-	header: ReactNode;
+  header: ReactNode;
 }
 
 export const HeadlessContainer = ({ header, children }: PropsWithChildren<HeadlessContainerProps>) => {
-	return (
-		<Container>
-			{header}
-			<Content>
-				{children}
-			</Content>
-		</Container>
-	);
+  return (
+    <Container>
+      {header}
+      <Content>{children}</Content>
+    </Container>
+  );
 };

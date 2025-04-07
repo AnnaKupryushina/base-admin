@@ -5,28 +5,28 @@ import { USER_LOCAL_STORAGE_KEY } from 'shared/const/localstorage';
 import { User, userActions } from 'entities/User';
 
 interface LoginByUsernameProps {
-	userName: string;
-	password: string;
+  userName: string;
+  password: string;
 }
 
 export const loginByUsername = createAsyncThunk<User, LoginByUsernameProps, { rejectValue: string }>(
-	'login/loginByUsername',
-	async (authData, thunkAPI) => {
-		const { dispatch, rejectWithValue} = thunkAPI;
+  'login/loginByUsername',
+  async (authData, thunkAPI) => {
+    const { dispatch, rejectWithValue } = thunkAPI;
 
-		try {
-			const responce = await axios.post('/login', authData);
+    try {
+      const responce = await axios.post('/login', authData);
 
-			if (!responce.data) {
-				throw new Error();
-			}
+      if (!responce.data) {
+        throw new Error();
+      }
 
-			localStorage.setItem(USER_LOCAL_STORAGE_KEY, JSON.stringify(responce.data));
-			dispatch(userActions.setAuthData(responce.data));
+      localStorage.setItem(USER_LOCAL_STORAGE_KEY, JSON.stringify(responce.data));
+      dispatch(userActions.setAuthData(responce.data));
 
-			return responce.data;
-		} catch (e) {
-			return rejectWithValue(e.message ?? 'error');
-		}
-	}
+      return responce.data;
+    } catch (e) {
+      return rejectWithValue(e.message ?? 'error');
+    }
+  },
 );

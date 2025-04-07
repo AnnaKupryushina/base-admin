@@ -7,32 +7,28 @@ import { showErrorNotification } from 'shared/lib/helpers/notification';
 import { Template, TemplateTitle } from '../types/Template';
 import { TemplateType } from '../types/Type';
 
-export interface Templates extends PageAble { //TODO
-	content: Template[];
+export interface Templates extends PageAble {
+  // TODO
+  content: Template[];
 }
 
-export const fetchTemplatesTitles = createAsyncThunk<
-TemplateTitle[],
-{ active?: boolean },
-ThunkConfig<string>
->(
-	'template/fetchTemplatesTitles',
-	async (params, thunkApi) => {
-		const { extra, rejectWithValue } = thunkApi;
+export const fetchTemplatesTitles = createAsyncThunk<TemplateTitle[], { active?: boolean }, ThunkConfig<string>>(
+  'template/fetchTemplatesTitles',
+  async (params, thunkApi) => {
+    const { extra, rejectWithValue } = thunkApi;
 
-		try {
-			
-			const response = await extra.api.get<TemplateTitle[]>('/template/titles', { params: params || {} });//TODO add type
-			console.log('fetchTemplateTitles', response)
-			if (!response.data) {
-				throw new Error();
-			}
+    try {
+      const response = await extra.api.get<TemplateTitle[]>('/template/titles', { params: params || {} }); // TODO add type
+      console.log('fetchTemplateTitles', response);
+      if (!response.data) {
+        throw new Error();
+      }
 
-			return response.data;
-		} catch (e) {
-			showErrorNotification(e);
+      return response.data;
+    } catch (e) {
+      showErrorNotification(e);
 
-			return rejectWithValue(e.message);
-		}
-	},
+      return rejectWithValue(e.message);
+    }
+  },
 );

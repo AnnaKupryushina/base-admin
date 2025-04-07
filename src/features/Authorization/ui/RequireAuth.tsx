@@ -38,3 +38,4 @@ export const RequireAuth = ({ children }: PropsWithChildren) => {
     
     return children;
 };
+

@@ -5,21 +5,20 @@ import { StateSchema } from 'app/providers/StoreProvider/config/StateSchema';
 import { Template } from './types/Template';
 
 export const initial: Template = {
-	id: 0,
-	title: '',
-	order: [] as string[],
-	fields: {},
+  id: 0,
+  title: '',
+  order: [] as string[],
+  fields: {},
 };
 
 export const getTemplate = createSelector(
-	(state: StateSchema) => state.template?.data,
-	(state) => state ??  { ...initial },
+  (state: StateSchema) => state.template?.data,
+  state => state ?? { ...initial },
 );
 
 export const getTemplatelsIsLoading = (state: StateSchema) => state.template?.isLoading || false;
 
 export const getTemplateError = (state: StateSchema) => state.template?.error;
-
 
 export const getTemplateslsIsLoading = (state: StateSchema) => state.templatesPage.isLoading || false;
 

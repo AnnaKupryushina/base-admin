@@ -1,23 +1,23 @@
 .pageError {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-direction: column;
-    margin-top: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  margin-top: 300px;
 
-    .text {
-        font-size: var(--font-size-l);
+  .text {
+    font-size: var(--font-size-l);
+  }
+
+  .button {
+    margin-top: 20px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+
+    &:hover {
+      background-color: var(--accent-color);
     }
-
-    .button {
-        margin-top: 20px;
-        padding: 10px 20px;
-        border: none;
-        border-radius: 8px;
-        cursor: pointer;
-
-        &:hover {
-            background-color: var(--accent-color);
-        }
-    }
+  }
 }

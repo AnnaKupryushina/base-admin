@@ -37,3 +37,4 @@ $api.interceptors.response.use((config) => {
 
     return Promise.reject(error);
 });
+

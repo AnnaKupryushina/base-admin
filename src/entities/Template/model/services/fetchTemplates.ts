@@ -7,8 +7,9 @@ import { showErrorNotification } from 'shared/lib/helpers/notification';
 import { Template, TemplateTitle } from '../types/Template';
 import { TemplateType } from '../types/Type';
 
-export interface Templates extends PageAble { //TODO
-	content: Template[];
+export interface Templates extends PageAble {
+  // TODO
+  content: Template[];
 }
 
 export const fetchTemplates = createAsyncThunk<
@@ -35,4 +36,11 @@ ThunkConfig<string>
 		}
 	},
 );
+      return response.data;
+    } catch (e) {
+      showErrorNotification(e);
 
+      return rejectWithValue(e.message);
+    }
+  },
+);
