@@ -10,7 +10,7 @@ export const $api = axios.create({
 });
 
 $api.interceptors.request.use((config) => {
-    const token = TokenService.get();
+    const token = TokenService.getAccessToken();
 
     if (token && config.headers) {
         config.headers.Authorization = `Bearer ${token}`;

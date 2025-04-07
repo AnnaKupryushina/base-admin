@@ -105,8 +105,6 @@ export const logout = createAsyncThunk<boolean, null, ThunkConfig<string>>(
 
            const logoutUrl = getLogoutUrl(idToken);
 
-            console.log('Redirecting to logout:', logoutUrl);
-
             window.location.href = logoutUrl;
 
             return true;

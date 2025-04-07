@@ -3,8 +3,8 @@ import { jwtDecode } from "jwt-decode";
 export class TokenService {
     static TOKEN_STORAGE_KEY: string = 'auth_tokens';
 
-    static get(): string | null {
-        const tokens = this.getTokens();
+    static getAccessToken(): string | null {
+        const tokens = this.get();
         if (tokens?.accessToken) {
             const expirationUTC = (jwtDecode(tokens.accessToken)?.exp ?? '').toString();
             const expired = Date.parse(expirationUTC) < Date.now();
@@ -19,7 +19,7 @@ export class TokenService {
     }
 
     static getIdToken(): string | null {
-        return this.getTokens()?.idToken ?? null;
+        return this.get()?.idToken ?? null;
     }
 
     static set(accessToken: string, idToken: string): void {
@@ -31,7 +31,7 @@ export class TokenService {
         localStorage.removeItem(this.TOKEN_STORAGE_KEY);
     }
 
-   static getTokens(): { accessToken: string; idToken: string } | null {
+   static get(): { accessToken: string; idToken: string } | null {
         const storedTokens = localStorage.getItem(this.TOKEN_STORAGE_KEY);
         return storedTokens ? JSON.parse(storedTokens) : null;
     }

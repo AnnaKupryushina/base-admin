@@ -1,7 +1,6 @@
 import { PropsWithChildren, useEffect } from 'react';
 import { useSelector } from 'react-redux';
 
-import { StateSchema } from 'app/providers/StoreProvider/config/StateSchema';
 import { AlignedLoader } from 'shared/ui/Loader/AlignedLoader/AlignedLoader';
 import { useAppDispatch } from 'shared/lib/hooks/useAppDispatch';
 
@@ -18,7 +17,7 @@ export const RequireAuth = ({ children }: PropsWithChildren) => {
     const isAuthorized = useSelector(getAuthorized);
 
     useEffect(() => {
-        const token = TokenService.get();
+        const token = TokenService.getAccessToken();
        
         if (token) {
             dispatch(authActions.setAuthState(AuthStatus.AUTHORIZED));
